@@ -2,7 +2,11 @@
 
 Electronic shelf label proof of concept: **one ESP32 drives two shelf LCDs**, and a **phone on the same Wi-Fi** changes prices from a web page.
 
-Status (18 Nov 2026): the Wi-Fi demo works end to end. Both displays are controlled from an Android phone (Chrome) over the phone's own hotspot.
+Status (18 Nov 2026): the Wi-Fi demo works end to end. Both displays are controlled from an Android phone (Chrome) over the phone's own hotspot. Next: a 4-label demo (2 LCD + 2 × 2.9" e-paper) in `firmware/esl_4labels`.
+
+📄 **Full project document, design decisions and rack plan: [docs/PROJECT.md](docs/PROJECT.md)**
+🔌 **All circuit diagrams (1 LCD, 2 LCDs, 4 LCDs, 1–2 e-papers, LCD + e-paper, RS-485): [docs/circuits/](docs/circuits/README.md)**
+🤖 **Picking this up (person or AI agent)? Start with [AGENTS.md](AGENTS.md), then log your work in [docs/LOG.md](docs/LOG.md).**
 
 ---
 
@@ -68,10 +72,13 @@ Fit a 120 Ω terminator only at the two ends of the bus.
 
 ```
 firmware/
-  esl_wifi_demo/   ← main demo: Wi-Fi + phone web page, 2 LCDs
+  esl_4labels/     ← 2 LCDs + 2 × 2.9" e-paper, one phone page (All / LCD / E-paper)
+  esl_wifi_demo/   ← Wi-Fi + phone web page, 2 LCDs (working)
+  lcd_test4/       ← wiring check for up to 4 LCDs
   lcd_price/       ← step 1: one LCD alternates "SALE" and 49.99
   lcd_test/        ← wiring check: LCD1 shows 111111, LCD2 shows 222222
   rs485_label/     ← RS-485 receiver label (compiled, not yet tested on hardware)
+docs/              ← PROJECT.md, LOG.md, circuits/ (all wiring diagrams), generate/ (diagram scripts)
 tools/
   send_price.py    ← send "01 12.49" etc. over the USB-RS485 converter
   serial_watch.py  ← read the ESP32's serial log (115200 baud, auto-reconnects)
