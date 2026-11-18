@@ -1,0 +1,10 @@
+# Wi-Fi credentials
+secrets.h
+# Python
+.venv/
+__pycache__/
+# Arduino build output
+build/
+*.bin
+*.elf
+.DS_Store
