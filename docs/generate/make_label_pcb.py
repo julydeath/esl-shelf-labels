@@ -165,7 +165,7 @@ DATA = dict(board=BOARD, parts=PARTS, testpads=TESTPADS, contacts=CONTACTS, hole
             netlist=NET, bom=BOM, mcu=MCU, tm=TM, cost_prod=round(cost_prod, 3), cost_proto=round(cost_proto, 3))
 tpl = open(os.path.join(os.path.dirname(__file__), 'label_pcb_template.html')).read()
 html = tpl.replace('/*DATA*/null', json.dumps(DATA))
-open(os.path.join(OUT, 'design.html'), 'w').write(html)
+open(os.path.join(OUT, 'design.html'), 'w').write('<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + html)
 bom_rows = '\n'.join(f"| {b['refs']} | {b['qty']} | {b['value']} | {b['package']} | {b['side']} | {b['lcsc']} | {b['mfr_pn']} ({b['maker']}) | {'yes' if b['production'] == 'fit' else b['production']} |" for b in BOM)
 place_rows = '\n'.join(f"| {p[0]} | {'Front' if p[3] == 'F' else 'Back'} | {p[4]:.2f} | {p[5]:.2f} | {p[6]}° | {p[13] or ''} |" for p in PARTS)
 readme = f"""# ESL-LED6 label PCB, revision A: design package

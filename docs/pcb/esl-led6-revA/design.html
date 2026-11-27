@@ -1,3 +1,6 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ESL-LED6 Label PCB</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -314,14 +317,14 @@ const txt=(x,y,s,size,fill,anchor)=>`<text x="${x}" y="${y}" font-size="${size||
  s+=section(16,16,560,250,'1 · CONTACTS AND POWER');
  for(const [r,n,y] of [['P1','+12V_IN',70],['P2','GND',120],['P3','DATA',170]]){s+=`<rect x="40" y="${y-10}" width="20" height="20" fill="#d4af37" stroke="#8a6d12"/>`+T(50,y-14,r,{a:'middle',size:10.5,w:700})+L(60,y,88,y)+NL(92,y,n)}
  // row A: +12V_IN -> F1 -> V12_F (D2) -> D1 -> V12_P (C1, C2)
- s+=NL(200,90,'+12V_IN')+L(262,90,280,90)+two(280,90,'F1','PTC 200mA')+L(310,90,350,90)+`<circle cx="350" cy="90" r="3" fill="var(--fg)"/>`+T(342,108,'V12_F',{size:10.5,fill:'var(--pwr)',a:'end',w:600});
+ s+=NL(200,90,'+12V_IN')+L(262,90,280,90)+two(280,90,'F1','PTC 200mA')+L(310,90,350,90)+`<circle cx="350" cy="90" r="3" fill="var(--fg)"/>`+T(344,82,'V12_F',{size:10.5,fill:'var(--pwr)',a:'end',w:600});
  s+=L(350,90,350,118)+two(350,118,'D2','SMAJ15A',true)+gnd(350,148);
  s+=L(350,90,380,90)+`<polygon points="380,82 380,98 394,90" fill="var(--fg)"/><line x1="395" y1="82" x2="395" y2="98" stroke="var(--fg)" stroke-width="1.8"/>`+T(388,74,'D1 B5819W',{a:'middle',size:10.5,w:700})+L(395,90,520,90)+`<circle cx="440" cy="90" r="3" fill="var(--fg)"/><circle cx="500" cy="90" r="3" fill="var(--fg)"/>`+NL(528,90,'V12_P');
  s+=L(440,90,440,116)+two(440,116,'C1','1µF 50V',true)+gnd(440,146);
  s+=L(500,90,500,116)+two(500,116,'C2','10µF 25V',true)+gnd(500,146);
  // row B: V12_P -> U3 78M05 -> +5V (C3)
- s+=NL(200,204,'V12_P')+L(250,204,290,204)+box(290,184,110,44,'U3','78M05 (TO-252)')+T(296,208,'1 IN',{size:10})+T(394,208,'OUT 3',{size:10,a:'end'})+gnd(345,228)+T(352,240,'tab',{size:9.5,fill:'var(--muted)'});
- s+=L(400,204,460,204)+`<circle cx="460" cy="204" r="3" fill="var(--fg)"/>`+L(460,204,500,204)+NL(504,204,'+5V')+L(460,204,460,214)+two(460,214,'C3','10µF',true)+gnd(460,244);
+ s+=NL(160,204,'V12_P')+L(205,204,230,204)+box(230,184,110,44,'U3','78M05 (TO-252)')+T(236,208,'1 IN',{size:10})+T(334,208,'OUT 3',{size:10,a:'end'})+gnd(285,228)+T(292,240,'tab',{size:9.5,fill:'var(--muted)'});
+ s+=L(340,204,440,204)+`<circle cx="400" cy="204" r="3" fill="var(--fg)"/>`+NL(444,204,'+5V')+L(400,204,400,214)+two(400,214,'C3','10µF',true)+gnd(400,244);
  // --- section 2: data line
  s+=section(16,282,560,170,'2 · DATA LINE PROTECTION');
  s+=NL(40,340,'DATA')+L(86,340,120,340)+two(120,340,'R3','470Ω 0805')+L(150,340,300,340)+`<circle cx="220" cy="340" r="3" fill="var(--fg)"/>`+NL(304,340,'DATA_MCU');
@@ -411,13 +414,13 @@ $('nets').innerHTML=Object.keys(nets).sort((a,b)=>a==='NC'?1:b==='NC'?-1:a.local
   const m=new THREE.Mesh(new THREE.BoxGeometry(body[0],body[1],p.ht),mat(colOf(p)));m.position.set(wx(xf),wy(p.y),-t/2-p.ht/2);back.add(m);
   if(/^U[12]$/.test(p.ref)){const n=10,pitch=p.ref==='U1'?.65:1.27;for(let i=0;i<n;i++)for(const sgn of [-1,1]){const o=(i-(n-1)/2)*pitch;const lead=new THREE.Mesh(new THREE.BoxGeometry(p.rot?1.2:.35,p.rot?.35:1.2,.25),mat(0xbfbfbf));
    if(p.rot)lead.position.set(wx(xf)+sgn*(w/2-0.6),wy(p.y)+o,-t/2-.13);else lead.position.set(wx(xf)+o,wy(p.y)+sgn*(h/2-0.6),-t/2-.13);back.add(lead)}}}
- for(const [ref,net,xb,y,w,h] of D.contacts){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.06),new THREE.MeshStandardMaterial({color:0xd4af37,metalness:.8,roughness:.25}));m.position.set(wx(W-xb),wy(y),-t/2-.03);back.add(m)}
- for(const [ref,net,xb,y,d] of D.testpads){const m=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,.05,16).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0xd4af37,metalness:.8,roughness:.3}));m.position.set(wx(W-xb),wy(y),-t/2-.03);back.add(m)}
+ for(const [ref,net,xb,y,w,h] of D.contacts){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.06),new THREE.MeshStandardMaterial({color:0xe6bd4a,metalness:.25,roughness:.35,emissive:0x3a2a00}));m.position.set(wx(W-xb),wy(y),-t/2-.03);back.add(m)}
+ for(const [ref,net,xb,y,d] of D.testpads){const m=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,.05,16).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0xe6bd4a,metalness:.25,roughness:.35,emissive:0x3a2a00}));m.position.set(wx(W-xb),wy(y),-t/2-.03);back.add(m)}
  scene.add(front,back);
  let proto=true,explode=false;
  const layout=()=>{sockets.visible=proto;displays.children.forEach(m=>{m.position.z=t/2+(proto?8.5:0)+m.userData.base+(explode?18:0)});sockets.children.forEach(m=>m.position.z=t/2+P('J2').ht/2+(explode?9:0));back.position.z=explode?-10:0};
  layout();
- const views={iso:[70,-85,95],front:[0,0,150],back:[0,0,-150],side:[0,-150,4]};
+ const views={iso:[55,60,115],front:[0,0,150],back:[0,0,-150],side:[0,-150,4]};
  const setView=v=>{const [x,y,z]=views[v];cam.position.set(x,y,z);cam.up.set(0,v==='side'?0:1,v==='side'?1:0);ctl.target.set(0,0,v==='side'?0:0);ctl.update()};
  setView('iso');
  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));setView(b.dataset.view)}));
