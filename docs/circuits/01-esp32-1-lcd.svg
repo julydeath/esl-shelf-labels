@@ -84,7 +84,7 @@
 <circle cx="750" cy="636" r="6" fill="#d4af37" stroke="#8a6d00"/>
 <text x="736" y="641" text-anchor="end" font-size="14" fill="#fff">GND</text>
 <rect x="345" y="691" width="22" height="14" rx="3" fill="#2f7d32"/><text x="375" y="703" font-size="13" fill="#333">LCD signal</text>
-<rect x="515" y="691" width="22" height="14" rx="3" fill="#c62828"/><text x="545" y="703" font-size="13" fill="#333">3.3V power</text>
+<rect x="515" y="691" width="22" height="14" rx="3" fill="#c62828"/><text x="545" y="703" font-size="13" fill="#333">Power</text>
 <rect x="685" y="691" width="22" height="14" rx="3" fill="#222222"/><text x="715" y="703" font-size="13" fill="#333">Ground</text>
 <text x="600" y="728" text-anchor="middle" font-size="13" fill="#555">"(both)" / "(shared)" = one wire from the ESP32 to a breadboard row, then one wire from that row to each display.</text>
 <rect x="465.0" y="752" width="270" height="222" rx="10" fill="#fafaf8" stroke="#2f7d32" stroke-width="2"/>

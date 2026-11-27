@@ -100,7 +100,7 @@
 <text x="736" y="641" text-anchor="end" font-size="14" fill="#fff">GND</text>
 <rect x="260" y="691" width="22" height="14" rx="3" fill="#2f7d32"/><text x="290" y="703" font-size="13" fill="#333">LCD signal</text>
 <rect x="430" y="691" width="22" height="14" rx="3" fill="#7b1fa2"/><text x="460" y="703" font-size="13" fill="#333">RS-485 signal</text>
-<rect x="600" y="691" width="22" height="14" rx="3" fill="#c62828"/><text x="630" y="703" font-size="13" fill="#333">3.3V power</text>
+<rect x="600" y="691" width="22" height="14" rx="3" fill="#c62828"/><text x="630" y="703" font-size="13" fill="#333">Power</text>
 <rect x="770" y="691" width="22" height="14" rx="3" fill="#222222"/><text x="800" y="703" font-size="13" fill="#333">Ground</text>
 <text x="600" y="728" text-anchor="middle" font-size="13" fill="#555">"(both)" / "(shared)" = one wire from the ESP32 to a breadboard row, then one wire from that row to each display.</text>
 <rect x="175.0" y="752" width="270" height="222" rx="10" fill="#fafaf8" stroke="#2f7d32" stroke-width="2"/>
@@ -161,7 +161,7 @@
 <line x1="831.0" y1="835" x2="865.0" y2="835" stroke="#7b1fa2" stroke-width="3"/>
 <text x="871.0" y="840" font-size="13" fill="#222">red board B</text>
 <rect x="767.0" y="852" width="64" height="22" rx="4" fill="#fff" stroke="#999"/><text x="799.0" y="868" text-anchor="middle" font-size="13" font-weight="700" fill="#222">GND</text>
-<line x1="831.0" y1="863" x2="865.0" y2="863" stroke="#222222" stroke-width="3"/>
+<line x1="831.0" y1="863" x2="865.0" y2="863" stroke="#7b1fa2" stroke-width="3"/>
 <text x="871.0" y="868" font-size="13" fill="#222">red board GND</text>
 <rect x="767.0" y="880" width="64" height="22" rx="4" fill="#fff" stroke="#999"/><text x="799.0" y="896" text-anchor="middle" font-size="13" font-weight="700" fill="#222">USB</text>
 <line x1="831.0" y1="891" x2="865.0" y2="891" stroke="#7b1fa2" stroke-width="3"/>

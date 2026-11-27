@@ -1,0 +1,245 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Price Display Shortlist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: a datasheet-style single column; every option card draws its label face on one shared mm scale. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --fg:#15171c; --muted:#5b616d; --line:#dcdfe5;
+  --led:#e3261c; --pick:#0a7a52; --pick-bg:#e5f4ee; --warn:#9a5b00; --warn-bg:#fbf1e1;
+  --strip:#d9dce2; --strip-edge:#c3c7cf;
+  --display:"Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1013; --surface:#16191e; --fg:#e8eaee; --muted:#9aa0ab; --line:#2a2f37;
+  --led:#ff4a3d; --pick:#40c48f; --pick-bg:#10271e; --warn:#f0b35a; --warn-bg:#2a2112;
+  --strip:#2b2f36; --strip-edge:#3a3f48; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1013; --surface:#16191e; --fg:#e8eaee; --muted:#9aa0ab; --line:#2a2f37;
+  --led:#ff4a3d; --pick:#40c48f; --pick-bg:#10271e; --warn:#f0b35a; --warn-bg:#2a2112;
+  --strip:#2b2f36; --strip-edge:#3a3f48; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+main{max-width:900px;margin:0 auto;display:grid;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(26px,4.4vw,38px);font-weight:700}
+h2{font-size:22px;font-weight:700}
+h3{font-size:18px;font-weight:700}
+p{margin:0;max-width:68ch}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--led);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:.92em}
+.muted{color:var(--muted)}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:grid;gap:10px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.pickbox{background:var(--pick-bg);border:1px solid var(--pick);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.pickbox h2{color:var(--pick)}
+.pickbox ul{margin:0;padding-left:20px;display:grid;gap:4px}
+section{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:14px;min-width:0}
+.card.is-pick{border-color:var(--pick);box-shadow:0 0 0 1px var(--pick)}
+.cardhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;justify-content:space-between}
+.tag{font:500 12px/1 var(--mono);padding:5px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.pick{border-color:var(--pick);color:var(--pick);background:var(--pick-bg)}
+.face{width:100%;height:auto;display:block;max-width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:2px}
+.stat b{font:600 17px/1.2 var(--body);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.cols ul{margin:4px 0 0;padding-left:18px;display:grid;gap:3px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.is-pick td{background:var(--pick-bg)}
+.note{background:var(--warn-bg);border-left:3px solid var(--warn);padding:12px 14px;border-radius:6px;display:grid;gap:6px}
+.note b{color:var(--warn)}
+.src{font-size:13px;color:var(--muted);display:grid;gap:4px}
+.src a{word-break:break-all}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted)}
+</style>
+
+<main>
+<header>
+  <span class="eyebrow">Cheapest label · display shortlist · 27 Nov 2026</span>
+  <h1>Which 7-segment display goes on the first 5 labels</h1>
+  <p class="muted">Every part below was read from LCSC's live catalogue today (the Shenzhen distributor that JLCPCB assembles from), filtered to <b>red, common anode, in stock</b>. Each label face is drawn on the same millimetre scale, sitting on a 39&nbsp;mm shelf-edge strip, showing the price <span class="mono">1299.50</span>.</p>
+  <div class="facts"><span>₹88 = $1</span><span>Prices change daily; recheck before ordering</span></div>
+  <div class="note" style="background:var(--surface);border-left-color:var(--pick)">
+    <b style="color:var(--pick)">How to read the costs (example: option C)</b>
+    <p>Every cost is <b>for one label</b>, and covers only the display parts, not the whole label.</p>
+    <p><b>Display, buying for 5 labels:</b> one label needs 2 × SP410561N. Bought in small numbers (10 pieces for 5 labels) each costs $0.56, so one label's display = 2 × $0.56 = <b>$1.12 ≈ ₹99</b>. All 5 labels: about ₹495.</p>
+    <p><b>Display, buying for 1,000 labels:</b> the same part costs $0.31 each when you buy 2,000, so one label's display = 2 × $0.31 = <b>$0.62 ≈ ₹55</b>.</p>
+    <p><b>Factory soldering:</b> each display pin is one solder joint. 2 parts × 12 pins = 24 joints × $0.0164 = <b>$0.39 ≈ ₹35</b> per label, plus about ₹315 once per order.</p>
+  </div>
+</header>
+
+<div class="pickbox">
+  <span class="eyebrow">Recommendation for the first 5 boards</span>
+  <h2>Two ARKLED SP410561N (0.56", 3 digits each) + one TM1637 driver</h2>
+  <ul>
+    <li>Same digit size as the 0.56" parts you already tested and the client approved.</li>
+    <li>One part number for all 6 digits, so one LCSC line and one JLCPCB "extended part" fee instead of two or six.</li>
+    <li>About 24 solder joints instead of 60 for six single digits, so through-hole assembly costs about $0.40 a board, not $1.</li>
+    <li>Display + driver: about <b>$1.37 (₹120)</b> per label for 5 labels, about <b>$0.74–0.81 (₹65–71)</b> at 1,000.</li>
+    <li>Runner-up: 4-digit + 2-digit (option B), nearly the same price. Cheapest overall: the 0.36" version (option E) if a smaller label is fine.</li>
+  </ul>
+</div>
+
+<section>
+  <h2>The six options, drawn to scale</h2>
+  <div class="legend"><span>Grey band: 39&nbsp;mm shelf-edge strip</span><span>Black: display body</span><span>Ruler: millimetres</span></div>
+  <div id="options" style="display:grid;gap:16px"></div>
+</section>
+
+<section>
+  <h2>Driver chip: what makes 6 digits light up</h2>
+  <p>The driver sits between the brain (CH32V003) and the digits. It scans the 6 digits by itself and needs only 2 wires from the brain. Our digits are <b>common anode</b>, which rules several popular chips out.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Chip</th><th>LCSC</th><th>Digits</th><th>Display type</th><th>Supply</th><th>Stock today</th><th>Price 5–60 pcs</th><th>Price 3k+</th><th>Fit</th></tr></thead>
+    <tbody id="drivers"></tbody>
+  </table></div>
+  <p class="muted">The TM1637 runs on 5&nbsp;V, so the whole label runs at 5&nbsp;V: the CH32V003 (2.7–5.5&nbsp;V) and the SIT3088 RS-485 chip (3–5.5&nbsp;V, 256 labels per cable, ±15&nbsp;kV ESD) both accept that.</p>
+</section>
+
+<section>
+  <h2>All options side by side</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Option</th><th>Digit</th><th>Face (mm)</th><th>Mount</th><th>Pins to solder</th><th>Bright.</th><th>Display per label (buying 5)</th><th>Soldering per label</th><th>Display per label (buying 1,000)</th></tr></thead>
+    <tbody id="summary"></tbody>
+  </table></div>
+  <p class="muted">Assembly column: JLCPCB's published through-hole rate, $0.0164 per joint (plus $3.58 once per order). Machine-placed (SMD) parts cost about $0.0016 per joint, so it rounds to a few cents.</p>
+</section>
+
+<div class="note">
+  <b>Still to check before the PCB is drawn</b>
+  <p>Exact pin numbers of the chosen part from its LCSC datasheet (3-digit 0.56" parts are usually 12 pins, one unused). Whether the client wants green: red has by far the most stock; green common-anode multi-digit parts are rare on LCSC. Real colour and face tint match between two parts from the same reel is normal; mixing brands can show a slightly different red.</p>
+  <p>Buying in China: these are standard Shenzhen parts (ARKLED is in Wuxi, ZHIHAO in Shenzhen). The same parts sell in Huaqiangbei market and on 1688. LCSC prices are a good ceiling for what to pay.</p>
+</div>
+
+<section class="src">
+  <h3 style="color:var(--fg)">Sources</h3>
+  <span>LCSC category "LED Character and Numeric": <a href="https://www.lcsc.com/category/407.html">lcsc.com/category/407.html</a> (read live, 300 in-stock parts, 93 red common anode)</span>
+  <span>LCSC category "Display Drivers": <a href="https://www.lcsc.com/category/1008.html">lcsc.com/category/1008.html</a></span>
+  <span>SIT3088EESA: <a href="https://www.lcsc.com/product-detail/C601074.html">lcsc.com/product-detail/C601074.html</a></span>
+  <span>TM1637 datasheet facts (6 digits × 8 segments, common anode, 5&nbsp;V): <a href="https://www.lcsc.com/product-detail/C2962580.html">LCSC C2962580</a>, <a href="https://jlcpcb.com/partdetail/3353299-TM1637/C2962580">JLCPCB</a></span>
+  <span>JLCPCB assembly prices: <a href="https://jlcpcb.com/help/article/pcb-assembly-price">jlcpcb.com/help/article/pcb-assembly-price</a></span>
+  <span>China wholesale comparison: <a href="https://www.lanpade.com/7-segment-led-dot-matrix/5161bs.html">Lanpade 5161BS</a> ($0.16 at 1,000), <a href="https://www.alibaba.com/product-detail/Common-anode-6-digits-super-red_60053772852.html">Alibaba 0.36" 6-digit</a> ($0.48–0.53 at 100+)</span>
+</section>
+</main>
+
+<script>
+const FX=88;
+const L=c=>`https://www.lcsc.com/product-detail/${c}.html`;
+// Option data: read from LCSC 27 Nov 2026. bodies = display parts left to right: [width mm, height mm, digits, char height mm]
+const OPTIONS=[
+ {id:'C',pick:true,title:'C. Two 3-digit 0.56" parts',size:'0.56"',mount:'Through-hole',mcd:'25 mcd',joints:24,
+  bodies:[[37.6,19,3,14.2],[37.6,19,3,14.2]],
+  parts:[{mpn:'SP410561N',c:'C98924',brand:'ARKLED',n:2,stock:'1,484',p5:0.5604,pk:0.3099,kq:'1,001+'}],
+  pros:['One part number, 2 per label','Same size as the approved bench digits','Few joints: cheap through-hole assembly'],
+  cons:['Through-hole: hand/selective soldering at the factory','Stock 1,484: fine for 5–700 labels, reorder later']},
+ {id:'B',title:'B. 4-digit + 2-digit 0.56"',size:'0.56"',mount:'Through-hole',mcd:'25 mcd',joints:22,
+  bodies:[[50.3,19,4,14.2],[25,19,2,14.2]],
+  parts:[{mpn:'SR410561N/32',c:'C33545970',brand:'ARKLED',n:1,stock:'944',p5:0.7007,pk:0.3922,kq:'1,000+'},
+         {mpn:'SN450561N',c:'C193143',brand:'ARKLED',n:1,stock:'2,761',p5:0.3276,pk:0.1827,kq:'11,000+',moq:'min 11'}],
+  pros:['Fewest joints (22)','Same brand for both parts'],
+  cons:['Two part numbers (two extended-part fees)','4-digit stock only 944']},
+ {id:'A',title:'A. Six single 0.56" digits (what is on the bench)',size:'0.56"',mount:'Through-hole',mcd:'25 mcd',joints:60,
+  bodies:[[12.6,19,1,14.2],[12.6,19,1,14.2],[12.6,19,1,14.2],[12.6,19,1,14.2],[12.6,19,1,14.2],[12.6,19,1,14.2]],
+  parts:[{mpn:'SM410561N',c:'C141368',brand:'ARKLED',n:6,stock:'5,455',p5:0.1743,pk:0.0887,kq:'5,060+'},
+         {mpn:'FJ5161BH',c:'C8092',brand:'ZHIHAO',n:0,alt:true,stock:'15,020',p5:0.2309,pk:0.1138,kq:'5,100+'}],
+  pros:['Cheapest digits per piece','Huge stock (FJ5161BH: 15,020)','Easy to change digit count later'],
+  cons:['60 joints: assembly costs ~$1 per board','Six parts to line up straight','Segment wires must be joined on the PCB (8 shared lines)']},
+ {id:'E',title:'E. Compact: two 3-digit 0.36" parts',size:'0.36"',mount:'Through-hole',mcd:'25 mcd',joints:24,
+  bodies:[[22,14,3,9.1],[22,14,3,9.1]],
+  parts:[{mpn:'SP410361N',c:'C98923',brand:'ARKLED',n:2,stock:'3,646',p5:0.3791,pk:0.2061,kq:'1,080+'}],
+  pros:['Cheapest label overall','Smaller PCB: cheaper board','Good stock'],
+  cons:['Digits 9 mm tall: readable at about 1 m, not across the aisle']},
+ {id:'F',title:'F. Bright SMD 0.39": 4-digit + 2-digit',size:'0.39"',mount:'SMD (machine)',mcd:'100 mcd',joints:22,
+  bodies:[[39.4,15,4,9.9],[19.9,15,2,9.9]],
+  parts:[{mpn:'XL-SB3491SRWC',c:'C49652880',brand:'XINGLIGHT',n:1,stock:'1,347',p5:1.6958,pk:0.9812,kq:'1,400+'},
+         {mpn:'XL-SB3291SRWC',c:'C49652876',brand:'XINGLIGHT',n:1,stock:'1,585',p5:0.9469,pk:0.5152,kq:'800+'}],
+  pros:['4× brighter (100 mcd)','Fully machine-assembled, flat board','Thin (3.7 mm)'],
+  cons:['About 2× the price of C','Smaller digits than 0.56"']},
+ {id:'D',title:'D. SMD 0.56": three 2-digit parts',size:'0.56"',mount:'SMD (machine)',mcd:'50 mcd',joints:30,
+  bodies:[[25.1,19,2,14.2],[25.1,19,2,14.2],[25.1,19,2,14.2]],
+  parts:[{mpn:'GS5624AR-G',c:'C27636716',brand:'Guangcai',n:3,stock:'842',p5:1.0352,pk:0.5193,kq:'1,000+'},
+         {mpn:'SLS0561FR1A1BD',c:'C2913079',brand:'single digit, 105 mcd',n:0,alt:true,stock:'555',p5:0.6597,pk:0.3274,kq:'1,170+'}],
+  pros:['Big 0.56" digits with no through-hole soldering','2× brighter than through-hole'],
+  cons:['Most expensive per label','Stock under 1,000']}
+];
+const DRIVERS=[
+ {chip:'TM1637 (TA2007)',c:'C5337160',dig:'6',type:'Common anode',v:'4.5–5.5 V',stock:'9,822',p:'$0.2485 (6+)',pk:'$0.1139',fit:'✅ Pick: 6 digits, our display type, 2 wires',pick:true},
+ {chip:'TM1640 (TA2103)',c:'C5337152',dig:'16',type:'Common cathode',v:'4.5–5.5 V',stock:'13,630',p:'$0.1971 (5+)',pk:'$0.0904',fit:'For 7–8 digit labels; needs CC digits (or swapped wiring)'},
+ {chip:'GN1650',c:'C427456',dig:'4',type:'—',v:'3–5.5 V',stock:'15,205',p:'$0.1157 (5+)',pk:'$0.0573',fit:'Only 4 digits'},
+ {chip:'CH455G (WCH)',c:'C89818',dig:'4',type:'—',v:'2.7–5 V',stock:'22,260',p:'$0.1564 (5+)',pk:'$0.0851',fit:'Only 4 digits'},
+ {chip:'MAX7219 clone (GR)',c:'C49443603',dig:'8',type:'Common cathode',v:'4–5.5 V',stock:'6,575',p:'$0.3321 (5+)',pk:'$0.1695',fit:'Wrong display type, dearer'},
+ {chip:'No driver chip',c:'',dig:'up to 7',type:'Either',v:'—',stock:'—',p:'6 transistors + 8 resistors ≈ $0.05',pk:'',fit:'Saves ~$0.07 but more parts and MCU pins'}
+];
+const per5=o=>o.parts.filter(p=>!p.alt).reduce((s,p)=>s+p.n*p.p5,0);
+const perK=o=>o.parts.filter(p=>!p.alt).reduce((s,p)=>s+p.n*p.pk,0);
+const asm=o=>o.mount.startsWith('SMD')?o.joints*0.0016:o.joints*0.0164;
+const usd=x=>'$'+x.toFixed(2), inr=x=>'₹'+Math.round(x*FX);
+const faceW=o=>o.bodies.reduce((s,b)=>s+b[0],0);
+
+// --- 7-segment drawing (mm units) ---
+const FONT={'0':0x3F,'1':0x06,'2':0x5B,'3':0x4F,'4':0x66,'5':0x6D,'6':0x7D,'7':0x07,'8':0x7F,'9':0x6F};
+const PRICE=['1','2','9','9','5','0'], DP_AFTER=3;
+function digitSVG(cx,cy,ch,ch2,lit,dp){
+  const w=ch*0.52, t=ch*0.12, h2=ch/2, x0=cx-w/2, y0=cy-h2, r=t/2;
+  const segs=[[x0+t*.6,y0,w-t*1.2,t],[x0+w-t,y0+t*.6,t,h2-t*.9],[x0+w-t,y0+h2+t*.3,t,h2-t*.9],[x0+t*.6,y0+ch-t,w-t*1.2,t],[x0,y0+h2+t*.3,t,h2-t*.9],[x0,y0+t*.6,t,h2-t*.9],[x0+t*.6,y0+h2-t/2,w-t*1.2,t]];
+  let s=`<g transform="translate(${(cy*Math.tan(8*Math.PI/180)).toFixed(3)} 0) skewX(-8)">`;
+  segs.forEach((g,i)=>{const on=(lit>>i)&1; s+=`<rect x="${g[0].toFixed(2)}" y="${g[1].toFixed(2)}" width="${g[2].toFixed(2)}" height="${g[3].toFixed(2)}" rx="${r.toFixed(2)}" fill="${on?'#ff3b2b':'#2a1714'}" ${on?'filter="url(#glow)"':''}/>`});
+  s+=`<circle cx="${(x0+w+t*0.9).toFixed(2)}" cy="${(y0+ch-t/2).toFixed(2)}" r="${(t*0.6).toFixed(2)}" fill="${dp?'#ff3b2b':'#2a1714'}" ${dp?'filter="url(#glow)"':''}/>`;
+  return s+'</g>';
+}
+function faceSVG(o){
+  const VW=100, stripH=39, top=6, H=top+stripH+10;
+  const fw=faceW(o); let x=(VW-fw)/2; let k=0;
+  let s=`<svg class="face" viewBox="0 0 ${VW} ${H}" role="img" aria-label="${o.title}, ${fw.toFixed(1)} mm wide, drawn to scale"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.35" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  s+=`<rect x="0" y="${top}" width="${VW}" height="${stripH}" rx="1.5" fill="var(--strip)" stroke="var(--strip-edge)" stroke-width="0.3"/>`;
+  const cy=top+stripH/2;
+  for(const [bw,bh,nd,ch] of o.bodies){
+    s+=`<rect x="${x.toFixed(2)}" y="${(cy-bh/2).toFixed(2)}" width="${bw}" height="${bh}" rx="0.6" fill="#0c0c0d" stroke="#2c2c30" stroke-width="0.25"/>`;
+    const pitch=bw/nd;
+    for(let d=0;d<nd;d++){const ch2=PRICE[k]; s+=digitSVG(x+pitch*(d+0.5)-ch*0.04,cy,ch,ch2,FONT[ch2],k===DP_AFTER); k++;}
+    x+=bw;
+  }
+  // ruler
+  const ry=top+stripH+2.5;
+  s+=`<line x1="0" y1="${ry}" x2="${VW}" y2="${ry}" stroke="var(--muted)" stroke-width="0.2"/>`;
+  for(let m=0;m<=VW;m+=5){const big=m%10===0; s+=`<line x1="${m}" y1="${ry}" x2="${m}" y2="${ry+(big?2:1)}" stroke="var(--muted)" stroke-width="0.2"/>`; if(big&&m<VW) s+=`<text x="${m+0.4}" y="${ry+4.6}" font-size="2.4" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${m}</text>`;}
+  s+=`<text x="${VW-0.4}" y="${ry+4.6}" font-size="2.4" fill="var(--muted)" text-anchor="end" font-family="IBM Plex Mono, monospace">mm</text>`;
+  s+=`<text x="1.2" y="${top+3.2}" font-size="2.3" fill="var(--muted)" font-family="IBM Plex Mono, monospace">shelf strip 39 mm</text>`;
+  s+=`<text x="${VW-1.2}" y="${top+3.2}" font-size="2.3" fill="var(--muted)" text-anchor="end" font-family="IBM Plex Mono, monospace">face ${fw.toFixed(1)} × ${Math.max(...o.bodies.map(b=>b[1]))} mm</text>`;
+  return s+'</svg>';
+}
+function card(o){
+  const parts=o.parts.map(p=>`<li><a href="${L(p.c)}"><span class="mono">${p.mpn}</span></a> <span class="mono muted">${p.c}</span> · ${p.brand}${p.alt?' · <i>alternative</i>':` · ×${p.n} per label`} · stock ${p.stock} · ${usd(p.p5)} small qty${p.moq?' ('+p.moq+')':''} → ${usd(p.pk)} at ${p.kq}</li>`).join('');
+  return `<article class="card ${o.pick?'is-pick':''}">
+   <div class="cardhead"><h3>${o.title}</h3><span class="tag ${o.pick?'pick':''}">${o.pick?'Recommended':o.size+' · '+o.mount}</span></div>
+   ${faceSVG(o)}
+   <div class="stats">
+     <div class="stat"><b>${usd(per5(o))} <span>(${inr(per5(o))})</span></b><span>display for 1 label, when buying for 5 labels</span></div>
+     <div class="stat"><b>${usd(asm(o))} <span>(${inr(asm(o))})</span></b><span>factory soldering for 1 label (${o.joints} pins, ${o.mount.startsWith('SMD')?'machine':'through-hole'})</span></div>
+     <div class="stat"><b>${usd(perK(o))} <span>(${inr(perK(o))})</span></b><span>display for 1 label, when buying for 1,000 labels</span></div>
+     <div class="stat"><b>${o.mcd}</b><span>brightness per segment</span></div>
+   </div>
+   <div><span class="eyebrow">Parts on LCSC</span><ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px">${parts}</ul></div>
+   <div class="cols"><div><span class="eyebrow">Good</span><ul>${o.pros.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><span class="eyebrow">Watch out</span><ul>${o.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+  </article>`;
+}
+document.getElementById('options').innerHTML=OPTIONS.map(card).join('');
+document.getElementById('summary').innerHTML=OPTIONS.map(o=>`<tr class="${o.pick?'is-pick':''}"><td>${o.title}</td><td>${o.size}</td><td class="num">${faceW(o).toFixed(1)} × ${Math.max(...o.bodies.map(b=>b[1]))}</td><td>${o.mount}</td><td class="num">${o.joints}</td><td class="num">${o.mcd}</td><td class="num">${usd(per5(o))} · ${inr(per5(o))}</td><td class="num">${usd(asm(o))}</td><td class="num">${usd(perK(o))} · ${inr(perK(o))}</td></tr>`).join('');
+document.getElementById('drivers').innerHTML=DRIVERS.map(d=>`<tr class="${d.pick?'is-pick':''}"><td>${d.chip}</td><td>${d.c?`<a class="mono" href="${L(d.c)}">${d.c}</a>`:'—'}</td><td>${d.dig}</td><td>${d.type}</td><td>${d.v}</td><td class="num">${d.stock}</td><td class="num">${d.p}</td><td class="num">${d.pk}</td><td>${d.fit}</td></tr>`).join('');
+</script>

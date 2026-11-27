@@ -1,0 +1,334 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shelf Label Display Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one report column (max 960px). Summary first, then the cost ladder, sizes, detail, history, sources. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --fg:#15171c; --muted:#5b616d; --line:#dcdfe5;
+  --led:#e3261c; --pick:#0a7a52; --pick-bg:#e5f4ee; --warn:#9a5b00; --warn-bg:#fbf1e1;
+  --t1:#e9f0fb; --t1-fg:#1f4f9a; --strip:#d9dce2; --strip-edge:#c3c7cf; --iso1:#cfd3da; --iso2:#b9bec8; --iso3:#e3e6eb;
+  --display:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1013; --surface:#16191e; --fg:#e8eaee; --muted:#9aa0ab; --line:#2a2f37;
+  --led:#ff4a3d; --pick:#40c48f; --pick-bg:#10271e; --warn:#f0b35a; --warn-bg:#2a2112;
+  --t1:#14213a; --t1-fg:#8db4f0; --strip:#2b2f36; --strip-edge:#3a3f48; --iso1:#3a404a; --iso2:#2c313a; --iso3:#4a515c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1013; --surface:#16191e; --fg:#e8eaee; --muted:#9aa0ab; --line:#2a2f37;
+  --led:#ff4a3d; --pick:#40c48f; --pick-bg:#10271e; --warn:#f0b35a; --warn-bg:#2a2112;
+  --t1:#14213a; --t1-fg:#8db4f0; --strip:#2b2f36; --strip-edge:#3a3f48; --iso1:#3a404a; --iso2:#2c313a; --iso3:#4a515c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 64px}
+main{max-width:960px;margin:0 auto;display:grid;gap:34px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(26px,4.4vw,40px);font-weight:700}
+h2{font-size:23px;font-weight:700}
+h3{font-size:18px;font-weight:700}
+p{margin:0;max-width:72ch}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--led);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:.92em}
+.muted{color:var(--muted)}
+.eyebrow{font:500 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+section{display:grid;gap:14px}
+header{display:grid;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.finding{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.finding b{font:700 22px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.finding span{font-size:14px;color:var(--muted)}
+.lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.rung{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface);display:grid;gap:4px;align-content:start}
+.rung .tier{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rung b{font-family:var(--display);font-size:16px}
+.rung .cost{font:600 15px/1.2 var(--body);font-variant-numeric:tabular-nums}
+.rung.pick{border-color:var(--pick);box-shadow:0 0 0 1px var(--pick)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.wide{min-width:980px}
+.mid{min-width:700px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11.5px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--bg);position:sticky;top:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.group td{background:var(--bg);font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr.is-pick td{background:var(--pick-bg)}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-block;font:500 11px/1 var(--mono);padding:4px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.pick{border-color:var(--pick);color:var(--pick);background:var(--pick-bg)}
+.chip.new{border-color:var(--t1-fg);color:var(--t1-fg);background:var(--t1)}
+.note{background:var(--warn-bg);border-left:3px solid var(--warn);padding:12px 14px;border-radius:6px;display:grid;gap:6px}
+.note b{color:var(--warn)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0}
+.face,.iso{width:100%;height:auto;display:block;max-width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+ul.tight{margin:0;padding-left:20px;display:grid;gap:4px}
+ol.tight{margin:0;padding-left:22px;display:grid;gap:6px}
+.history{display:grid;gap:10px}
+.round{border-left:3px solid var(--line);padding:4px 0 4px 14px;display:grid;gap:4px}
+.round.now{border-left-color:var(--pick)}
+.src{font-size:13px;color:var(--muted);display:grid;gap:4px}
+.src a{word-break:break-all}
+</style>
+
+<main>
+<header>
+  <span class="eyebrow">Electronic shelf label · display options · round 2 · 27 Nov 2026</span>
+  <h1>What each display option costs us, per finished label</h1>
+  <p>Goal: sell a label for <b>$2</b> where US labels sell for about $5–10, so the cheapest label must cost us <b>about $1 or less</b> to make. This page prices the <b>whole label</b> (display, brain, RS-485, power, connectors, PCB, factory soldering), not just the display, using live LCSC and JLCPCB prices read today. Stock is ignored: at our volumes we order from the factory.</p>
+  <div class="facts"><span>₹88 = $1</span><span>"1k" = per label when building 1,000 labels</span><span>"Volume tier" = LCSC's largest published price break (2,500–10,000 pcs)</span><span>Estimates are marked "est."</span></div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <div class="findings" id="findings"></div>
+  <div class="note">
+    <b>Straight answer on the $1 target</b>
+    <p>At 1,000 labels, no option gets under $1: the parts every label needs (brain, RS-485, power, connectors, PCB, soldering) already cost about <b id="basek"></b>. The display side then adds about $0.97 (0.96" colour screen) or $1.03 (smallest LEDs), up to $5–7 (e-paper). Getting to $1 needs mass-production pricing plus the design changes listed in "Path to under $1" below. Those are estimates until we have factory quotes.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Where the ₹178 for option C comes from</h2>
+  <p class="muted">Round 1 showed ₹55 for option C: that was the two display parts only. Round 2 shows ₹178: the whole finished label. Every label, 1,000 pcs.</p>
+  <div class="tablewrap"><table class="mid">
+    <thead><tr><th>Line</th><th>What it is</th><th>$</th><th>₹</th></tr></thead>
+    <tbody>
+      <tr class="is-pick"><td>2 × SP410561N</td><td>The two 3-digit displays (the round-1 ₹55)</td><td class="num">0.62</td><td class="num">55</td></tr>
+      <tr><td>TM1637 + machine soldering</td><td>Chip that lights the 6 digits</td><td class="num">0.22</td><td class="num">20</td></tr>
+      <tr><td>Hand soldering, 24 display pins</td><td>JLCPCB through-hole, $0.0164 per pin</td><td class="num">0.39</td><td class="num">35</td></tr>
+      <tr><td>CH32V003</td><td>Brain</td><td class="num">0.17</td><td class="num">15</td></tr>
+      <tr><td>SIT3088</td><td>RS-485 cable chip</td><td class="num">0.15</td><td class="num">13</td></tr>
+      <tr><td>78L05 + 2 connectors</td><td>Power from the cable, cable in/out</td><td class="num">0.07</td><td class="num">6</td></tr>
+      <tr><td>Protection + small parts (est.)</td><td>TVS, fuse, ~12 resistors/capacitors</td><td class="num">0.05</td><td class="num">4</td></tr>
+      <tr><td>PCB (est.)</td><td>Bare board, ~8 × 2.5 cm</td><td class="num">0.09</td><td class="num">8</td></tr>
+      <tr><td>Machine soldering + setup</td><td>All the small chips, JLCPCB SMT</td><td class="num">0.12</td><td class="num">11</td></tr>
+      <tr><td>Hand soldering, 8 connector pins</td><td>JLCPCB through-hole</td><td class="num">0.13</td><td class="num">12</td></tr>
+      <tr class="is-pick"><td><b>Whole label</b></td><td></td><td class="num"><b>2.02</b></td><td class="num"><b>178</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Hand soldering alone is ₹47 of the ₹178 (pins of the displays and connectors). That is the biggest thing machine (wave) soldering removes at volume.</p>
+</section>
+
+<section>
+  <h2>Proposed product line</h2>
+  <p class="muted">A ladder to show the client, from cheapest to best. Costs are the whole label at 1,000 pcs.</p>
+  <div class="lineup" id="lineup"></div>
+</section>
+
+<section>
+  <h2>Every option, by type</h2>
+  <p class="muted">Click a part number to open its LCSC page (photo, datasheet, stock). Sizes are the display only, in centimetres: width × height × depth.</p>
+  <div class="tablewrap"><table class="wide">
+    <thead><tr><th>Option</th><th>Shows</th><th>Display part</th><th>Display size (cm)</th><th>Display + its driver, 1k</th><th>Whole label, 1k</th><th>Whole label, volume tier</th><th>Power</th><th>Readable</th></tr></thead>
+    <tbody id="ladder"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Size: the recommended 0.56" LED label in 3D</h2>
+  <p>Display parts only are measured from LCSC data. The finished label (PCB + plastic case) is an estimate: 0.5&nbsp;cm border on each side, 0.16&nbsp;cm PCB, 0.35&nbsp;cm of parts behind it, 0.15&nbsp;cm case walls front and back.</p>
+  <div class="two">
+    <div class="card"><span class="eyebrow">Display only: 2 × SP410561N</span><svg class="iso" id="iso1" viewBox="0 0 420 260" role="img" aria-label="Display block 7.52 by 1.90 by 0.80 centimetres"></svg></div>
+    <div class="card"><span class="eyebrow">Finished label (estimate)</span><svg class="iso" id="iso2" viewBox="0 0 420 260" role="img" aria-label="Finished label about 8.5 by 2.9 by 1.6 centimetres"></svg></div>
+  </div>
+  <div class="tablewrap"><table class="mid">
+    <thead><tr><th>Option</th><th>Display only (cm)</th><th>Finished label, est. (cm)</th><th>Fits a 3.9 cm shelf strip?</th></tr></thead>
+    <tbody id="sizes"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Numbers-only LED options, drawn to scale</h2>
+  <p class="muted">Same millimetre scale for every drawing, on a 3.9&nbsp;cm shelf strip, showing 1299.50. These are the round-1 options, now with whole-label cost.</p>
+  <div id="faces" style="display:grid;gap:14px"></div>
+</section>
+
+<section>
+  <h2>What every label needs (the base)</h2>
+  <p class="muted">Same on every option. Screens and e-paper use a 3.3&nbsp;V regulator instead of 5&nbsp;V at the same price; e-paper swaps the brain for the bigger CH32V203.</p>
+  <div class="tablewrap"><table class="mid">
+    <thead><tr><th>Part</th><th>LCSC</th><th>Job</th><th>Stock today</th><th>1k price</th><th>Volume tier</th></tr></thead>
+    <tbody id="base"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Path to under $1</h2>
+  <ol class="tight">
+    <li><b>No hand soldering.</b> Through-hole parts cost $0.0164 per pin at JLCPCB: $0.39 for two 3-digit displays, $0.13 for the two cable connectors. A volume contract manufacturer wave-solders the whole board at once (est. a few cents), or we use SMD displays and side-entry SMD connectors.</li>
+    <li><b>Drop the TM1637.</b> The CH32V003 has 18 pins: 8 segments + 6 digits + 3 for RS-485 = 17. It can scan the digits itself with 6 small transistors. Saves about $0.15–0.19 per label, costs about $0.03 in transistors and resistors (est.).</li>
+    <li><b>Factory-direct prices.</b> LCSC's own volume tiers are already 10–45% below the 1k prices above; quotes at 1 lakh+ from ARKLED / ZHIHAO / WCH / SIT should be lower (quote needed).</li>
+    <li><b>Smaller, panelised PCB.</b> The board only has to be as big as the display; JLCPCB charges by area (about $43/m² in their 1,500-pc example).</li>
+    <li><b>Cheaper cable.</b> 4-pin XH connectors are about $0.01 each; a shelf rail with spring contacts would remove the per-label cable.</li>
+  </ol>
+  <p class="muted" id="levers"></p>
+</section>
+
+<section>
+  <h2>How we got here</h2>
+  <div class="history">
+    <div class="round"><span class="eyebrow">Bench, 18–26 Nov</span><p>Three working demos on an ESP32: HT1621 LCDs (readable only straight on), Waveshare e-papers (work, but cost), single 0.56" LED digits (bright, readable from any angle). Client picked LED digits for cost.</p></div>
+    <div class="round"><span class="eyebrow">Round 1, 27 Nov (earlier today)</span><p>Display-only shortlist of six red common-anode 7-segment layouts from LCSC. Pick: <b>option C, 2 × SP410561N + TM1637</b>, about $1.37 display + driver per label for the first 5 boards. That page is unchanged: <a href="https://claude.ai/artifact/6Fik7DrKRkfXvdSMq7n8rf">Price Display Shortlist</a>.</p></div>
+    <div class="round now"><span class="eyebrow">Round 2, 27 Nov (this page)</span><p>Stock ignored, whole-label cost added, screens and e-paper added, sizes in cm. Changes: C stays the pick for the first boards; for mass production with wave soldering, six single digits (A) become about $0.09 cheaper; the 0.96" colour screen costs about the same as six LED digits, so it is the natural "smart" step up; e-paper is $5+ until we get panel quotes.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Where to order</h2>
+  <ul class="tight">
+    <li><b>LCSC</b> (<a href="https://www.lcsc.com">lcsc.com</a>, Shenzhen): every LED, chip and small screen on this page. JLCPCB assembles straight from LCSC stock.</li>
+    <li><b>JLCPCB</b> (<a href="https://jlcpcb.com">jlcpcb.com</a>): PCB and assembly for the first 5 and the first 1,000.</li>
+    <li><b>Factories for volume:</b> ARKLED (Wuxi) and ZHIHAO (Shenzhen) make the LED displays; WCH makes the CH32V003; SIT makes the SIT3088. Ask each for a quote at 1 lakh.</li>
+    <li><b>E-paper:</b> Good Display (<a href="https://www.good-display.com/product/391.html">good-display.com</a>, also <a href="https://buyepaper.com/products/gdey0213b74-t11">buyepaper.com</a>); in India, <a href="https://evelta.com/2-13-inch-250x122-e-ink-screen-e-paper-display-black-and-white/">Evelta</a> (₹468 ex-GST for the 2.13").</li>
+    <li><b>Custom LCD glass with icons:</b> many Alibaba factories, e.g. <a href="https://www.alibaba.com/product-detail/6-digit-segment-lcd-china-glass_62383696985.html">6-digit scale LCD, $0.66 at 1,000+</a>.</li>
+    <li><b>In person in China:</b> Huaqiangbei market (Shenzhen) for samples; 1688.com for factory prices.</li>
+  </ul>
+</section>
+
+<section class="src">
+  <h3 style="color:var(--fg)">Sources (read 27 Nov 2026)</h3>
+  <span>LCSC LED displays: <a href="https://www.lcsc.com/category/407.html">category 407</a>; LCD/OLED/TFT: <a href="https://www.lcsc.com/category/405.html">category 405</a>; display drivers: <a href="https://www.lcsc.com/category/1008.html">category 1008</a>.</span>
+  <span>CH32V003F4P6 <a href="https://www.lcsc.com/product-detail/C5187096.html">C5187096</a> · SIT3088EESA <a href="https://www.lcsc.com/product-detail/C601074.html">C601074</a> · 78L05 <a href="https://www.lcsc.com/product-detail/C42395199.html">C42395199</a> · XH-4A <a href="https://www.lcsc.com/product-detail/C37815.html">C37815</a> · CH32V203C8T6 <a href="https://www.lcsc.com/product-image/C3001172.html">C3001172</a>.</span>
+  <span>JLCPCB assembly: <a href="https://jlcpcb.com/help/article/pcb-assembly-price">pcb-assembly-price</a>; PCB area pricing example: <a href="https://jlcpcb.com/blog/jlcpcb-discounts-for-large-pcb-orders">large-order discounts</a>.</span>
+  <span>E-paper: <a href="https://buy-lcd.com/products/gdey0213b74-t11">buy-lcd GDEY0213B74</a> ($4.78), <a href="https://buyepaper.com/products/154-inch-electronic-paper-display-200x200-partial-refresh-digital-price-tags-sreen-gdey0154d67">buyepaper GDEY0154D67</a> ($6.68), <a href="https://evelta.com/content/datasheets/496-GDEY0154D67.pdf">1.54" datasheet</a> (3.18 × 3.73 × 0.10 cm).</span>
+  <span>Custom glass and LED tooling: <a href="https://electronics.alibaba.com/buyingguides/simple-custom-lcd-guide-tn-vs-stn-vs-fstn-vs-va">Alibaba TN guide</a> ($1,200–1,800 NRE, $1.10–1.60/unit at 1k), <a href="https://www.opledtw.com/blog/how-much-and-how-to-reduce-tooling-cost-custom-led-display/">OPTO PLUS</a> ($3,000–10,000 LED tooling).</span>
+  <span>US label prices: <a href="https://www.supermarketnews.com/grocery-technology/tag-teams">Supermarket News</a> ($6–8 average), <a href="https://koronapos.com/blog/how-much-do-electronic-shelf-labels-cost/">KORONA</a> ($5–20).</span>
+  <span>OLED burn-in: <a href="https://hackaday.com/2019/04/23/a-year-long-experiment-in-oled-burn-in">Hackaday SSD1306 test</a>.</span>
+</section>
+</main>
+
+<script>
+const FX=88, THT1=0.0164, THTV=0.012, SMT=0.0016;
+const L=c=>`https://www.lcsc.com/product-detail/${c}.html`;
+const usd=x=>'$'+x.toFixed(2), inr=x=>'₹'+Math.round(x*FX);
+// ---------- base (every label) ----------
+const BASE=[
+ {part:'CH32V003F4P6 (brain)',c:'C5187096',job:'Listens to the cable, drives the display',stock:'15,770',k:0.1733,v:0.1473},
+ {part:'SIT3088EESA (RS-485)',c:'C601074',job:'Cable chip, 256 labels per cable, ±15 kV ESD, 3–5.5 V',stock:'52,000+',k:0.1533,v:0.1319},
+ {part:'78L05 regulator',c:'C42395199',job:'12 V cable → 5 V (35 V max in)',stock:'270 (many makers)',k:0.0421,v:0.0274},
+ {part:'2 × XH-4A connector',c:'C37815',job:'Cable in + cable out',stock:'367,000',k:0.028,v:0.013},
+ {part:'TVS, fuse, ~12 resistors/caps',c:'',job:'Protection and support parts (est.)',stock:'—',k:0.05,v:0.05},
+ {part:'PCB, ~8 × 2.5 cm, 2-layer',c:'',job:'JLCPCB area price (est. from $43/m²)',stock:'—',k:0.09,v:0.09},
+ {part:'Machine soldering, ~57 pins + setup',c:'',job:'JLCPCB SMT $0.0016/pin + $25/order',stock:'—',k:0.12,v:0.12},
+ {part:'Hand soldering, connectors 8 pins',c:'',job:'JLCPCB through-hole',stock:'—',k:8*THT1,v:8*THTV}];
+const BK=BASE.reduce((s,b)=>s+b.k,0), BV=BASE.reduce((s,b)=>s+b.v,0);
+const V203=0.4578-0.1733; // CH32V203 1k minus CH32V003
+// ---------- options ----------
+// dk/dv: display + its driver + its own soldering, at 1k and at volume tier
+const tm=(n)=>({k:0.1911+20*SMT, v:0.1139+20*SMT});
+const O=[
+ {g:'Numbers only: LED digits'},
+ {id:'E',name:'E. 0.36" LED, 2 × 3-digit',shows:'6 digits',part:'SP410361N',c:'C98923',stock:'3,646',size:[4.40,1.40,0.72],
+  dk:2*0.2061+tm().k+24*THT1, dv:2*0.2061+tm().v+24*THTV, pw:'20–40 mA, always on',rd:'~1 m, any angle',label:[5.4,2.4],tag:'cheapest'},
+ {id:'C',name:'C. 0.56" LED, 2 × 3-digit',shows:'6 digits',part:'SP410561N',c:'C98924',stock:'1,484',size:[7.52,1.90,0.80],
+  dk:2*0.3099+tm().k+24*THT1, dv:2*0.3099+tm().v+24*THTV, pw:'20–40 mA, always on',rd:'~2 m, any angle',label:[8.52,2.9],tag:'pick'},
+ {id:'B',name:'B. 0.56" LED, 4-digit + 2-digit',shows:'6 digits',part:'SR410561N/32 + SN450561N',c:'C33545970',stock:'944 / 2,761',size:[7.53,1.90,0.80],
+  dk:0.3922+0.254+tm().k+22*THT1, dv:0.3922+0.1827+tm().v+22*THTV, pw:'20–40 mA, always on',rd:'~2 m, any angle',label:[8.53,2.9]},
+ {id:'A',name:'A. 0.56" LED, 6 single digits',shows:'6 digits',part:'SM410561N',c:'C141368',stock:'5,455',size:[7.56,1.90,0.80],
+  dk:6*0.0887+tm().k+60*THT1, dv:6*0.0887+tm().v+60*THTV, pw:'20–40 mA, always on',rd:'~2 m, any angle',label:[8.56,2.9],note:'Cheapest 0.56" if wave-soldered'},
+ {id:'F',name:'F. 0.39" SMD LED, 4 + 2 digit',shows:'6 digits, 4× brighter',part:'XL-SB3491SRWC + XL-SB3291SRWC',c:'C49652880',stock:'1,347 / 1,585',size:[5.93,1.50,0.37],
+  dk:1.00+0.5152+tm().k+22*SMT, dv:0.9812+0.5152+tm().v+22*SMT, pw:'20–40 mA, always on',rd:'~1.3 m, any angle',label:[6.93,2.5]},
+ {id:'D',name:'D. 0.56" SMD LED, 3 × 2-digit',shows:'6 digits',part:'GS5624AR-G',c:'C27636716',stock:'842',size:[7.53,1.90,0.39],
+  dk:3*0.5193+tm().k+30*SMT, dv:3*0.5193+tm().v+30*SMT, pw:'20–40 mA, always on',rd:'~2 m, any angle',label:[8.53,2.9]},
+ {g:'Numbers only: LCD glass (low power)'},
+ {id:'G',name:'G. Stock 6-digit LCD glass + HT1621',shows:'6 digits (+ fixed icons)',part:'HT1621BDX + glass (Alibaba)',c:'C51927328',stock:'32,205 (chip)',size:null,sizeTxt:'varies; e.g. 11.2 × 3.45 (scale glass)',
+  dk:0.66+0.1257+48*SMT+16*THT1, dv:0.66+0.0858+48*SMT+16*THTV, pw:'< 1 mA (no backlight)',rd:'needs light; narrow angle (TN)',label:null,est:true,note:'Glass price from one Alibaba listing; pick a smaller FSTN glass'},
+ {g:'Text, symbols, colour: small screens'},
+ {id:'T1',name:'T1. 0.96" colour IPS screen, 160×80',shows:'name, price, ₹, SALE, colours',part:'N096-1608TBBIG09-C08 (ST7735S)',c:'C18723032',stock:'568',size:[2.17,1.08,0.15],
+  dk:0.9165+0.03+13*SMT, dv:0.9165+0.03+13*SMT, pw:'~20 mA backlight, always on',rd:'~0.5 m, any angle',label:[5.0,3.0],tag:'new'},
+ {id:'T2',name:'T2. 0.96" OLED, 128×64 white',shows:'name, price, symbols',part:'X096-2864KSWPG01-H30 (SSD1315)',c:'C18723026',stock:'329',size:[2.17,1.12,0.15],
+  dk:1.1425+0.03+30*SMT, dv:1.1425+0.03+30*SMT, pw:'5–20 mA',rd:'~0.5 m, any angle',label:[5.0,3.0],note:'Burn-in risk with a static price'},
+ {id:'T4',name:'T4. 1.77" colour screen, 160×128',shows:'name, price, logo, colours',part:'HS17QS178RX (ST7735)',c:'C5329581',stock:'171',size:[2.80,3.50,0.25],
+  dk:1.4817+0.03+20*SMT, dv:1.4817+0.03+20*SMT, pw:'~30 mA backlight',rd:'~1 m',label:[5.0,4.5],note:'Taller than a 3.9 cm strip'},
+ {id:'T3',name:'T3. 1.14" colour IPS, 240×135',shows:'name, price, colours (sharp)',part:'N114-2413THBIG01-H13 (ST7789V)',c:'C2890618',stock:'261',size:null,sizeTxt:'not listed on LCSC',
+  dk:1.5029+0.03+13*SMT, dv:1.5029+0.03+13*SMT, pw:'~20 mA backlight',rd:'~0.7 m, any angle',label:[5.0,3.0]},
+ {id:'T5',name:'T5. 1.9" mono LCD, 128×64',shows:'name, big price, icons',part:'HS12864TG10B (ST7567)',c:'C18198252',stock:'238',size:[4.17,2.04,0.30],
+  dk:2.336+0.03+20*SMT, dv:2.336+0.03+20*SMT, pw:'< 1 mA (no backlight)',rd:'~1 m, reflective, 6 o\'clock angle',label:[5.2,3.0],note:'Most like a real LCD shelf label'},
+ {g:'Custom glass with ₹ / SALE / per kg icons (one-time tooling)'},
+ {id:'U1',name:'U1. Custom LCD glass with icons',shows:'6 digits + icons',part:'Quote (Alibaba LCD factories)',c:'',stock:'made to order',size:null,sizeTxt:'our choice',
+  dk:1.35+0.1257+48*SMT, dv:1.35+0.0858+48*SMT, pw:'< 1 mA',rd:'choose FSTN/VA for wide angle',label:null,est:true,note:'+ $1,200–1,800 tooling once'},
+ {id:'U2',name:'U2. Custom LED display with icons',shows:'6 digits + lit icons',part:'Quote (e.g. OPTO PLUS)',c:'',stock:'made to order',size:null,sizeTxt:'our choice',
+  dk:null, dv:null, pw:'20–60 mA',rd:'any angle',label:null,est:true,note:'$3,000–10,000 tooling, MOQ ~3,000; unit price by quote'},
+ {g:'E-paper (keeps the picture with no power)'},
+ {id:'P2',name:'P2. 2.13" e-paper, 250×122',shows:'anything: text, barcode, QR',part:'GDEY0213B74 (Good Display)',c:'',stock:'Good Display',size:[5.92,2.92,0.10],sizeTxt:'≈ 5.9 × 2.9 × 0.1 (check datasheet)',
+  dk:4.78+0.20+V203+24*SMT, dv:4.78+0.20+V203+24*SMT, pw:'0 idle',rd:'like paper, any angle',label:[6.9,3.9],est:true,note:'Panel price is retail ($4.78); needs a volume quote'},
+ {id:'P1',name:'P1. 1.54" e-paper, 200×200',shows:'anything, square',part:'GDEY0154D67 (Good Display)',c:'',stock:'Good Display',size:[3.18,3.73,0.10],
+  dk:6.68+0.20+V203+24*SMT, dv:6.68+0.20+V203+24*SMT, pw:'0 idle',rd:'like paper, any angle',label:[4.2,4.7],est:true,note:'Retail price ($6.68); taller than a 3.9 cm strip'}
+];
+const opts=O.filter(o=>o.id);
+const tot=(o,k)=>o[k]==null?null:(k==='dk'?BK:BV)+o[k];
+// findings
+const C=opts.find(o=>o.id==='C'), E=opts.find(o=>o.id==='E'), T1=opts.find(o=>o.id==='T1'), A=opts.find(o=>o.id==='A');
+document.getElementById('basek').textContent=`${usd(BK)} (${inr(BK)})`;
+document.getElementById('findings').innerHTML=[
+ [usd(BK),`Base parts every label needs, at 1k (${inr(BK)}). This, not the display, is the biggest cost.`],
+ [usd(tot(E,'dk')),`Cheapest full label at 1k: 0.36" LED (${inr(tot(E,'dk'))}).`],
+ [usd(tot(C,'dk')),`Round-1 pick, 0.56" LED, full label at 1k (${inr(tot(C,'dk'))}).`],
+ [usd(tot(T1,'dk')),`0.96" colour screen, full label at 1k (${inr(tot(T1,'dk'))}): about the same as LEDs, but shows text and symbols.`]
+].map(([b,s])=>`<div class="finding"><b>${b}</b><span>${s}</span></div>`).join('');
+// lineup
+const LINE=[['Basic','E','0.36" LED, 6 digits'],['Basic+','C','0.56" LED, 6 digits'],['Smart','T1','0.96" colour screen'],['Smart+','T5','1.9" mono LCD, low power'],['Premium','P2','2.13" e-paper']];
+document.getElementById('lineup').innerHTML=LINE.map(([t,id,s])=>{const o=opts.find(x=>x.id===id);const v=tot(o,'dk');return `<div class="rung ${id==='C'?'pick':''}"><span class="tier">${t}</span><b>${s}</b><span class="cost">${usd(v)} · ${inr(v)}${o.est?' <span class="chip">est.</span>':''}</span><span class="muted" style="font-size:13px">${o.shows}</span></div>`}).join('');
+// ladder table
+const sz=o=>o.size?o.size.map(x=>x.toFixed(2)).join(' × '):(o.sizeTxt||'—');
+document.getElementById('ladder').innerHTML=O.map(o=>{
+ if(o.g) return `<tr class="group"><td colspan="9">${o.g}</td></tr>`;
+ const tags=(o.tag==='pick'?' <span class="chip pick">round-1 pick</span>':'')+(o.tag==='new'?' <span class="chip new">new</span>':'')+(o.tag==='cheapest'?' <span class="chip">cheapest</span>':'')+(o.est?' <span class="chip">est.</span>':'');
+ const k=tot(o,'dk'), v=tot(o,'dv');
+ return `<tr class="${o.tag==='pick'?'is-pick':''}"><td><b>${o.name}</b>${tags}${o.note?`<div class="muted" style="font-size:12.5px">${o.note}</div>`:''}</td><td>${o.shows}</td><td>${o.c?`<a class="mono" href="${L(o.c)}">${o.part}</a><div class="muted mono" style="font-size:11.5px">${o.c} · stock ${o.stock}</div>`:`${o.part}<div class="muted" style="font-size:11.5px">${o.stock}</div>`}</td><td class="num">${sz(o)}</td><td class="num">${o.dk==null?'quote':usd(o.dk)}</td><td class="num"><b>${k==null?'quote':usd(k)}</b>${k==null?'':' · '+inr(k)}</td><td class="num">${v==null?'quote':usd(v)+' · '+inr(v)}</td><td>${o.pw}</td><td>${o.rd}</td></tr>`}).join('');
+// sizes table (cm)
+const fin=o=>{if(!o.label)return null;const d=(o.size?o.size[2]:0.1)+0.81;return [o.label[0],o.label[1],d]};
+document.getElementById('sizes').innerHTML=opts.filter(o=>o.label).map(o=>{const f=fin(o);return `<tr class="${o.tag==='pick'?'is-pick':''}"><td>${o.name}</td><td class="num">${sz(o)}</td><td class="num">≈ ${f.map(x=>x.toFixed(1)).join(' × ')}</td><td>${f[1]<=3.9?'✅ yes':'❌ taller'}</td></tr>`}).join('');
+// ---------- isometric drawings (cm) ----------
+function iso(svgId, boxes, dimsFor){
+ const S=40, ang=Math.PI/6, cx=Math.cos(ang), sy=Math.sin(ang);
+ const P=(x,y,z)=>[60+ x*S*0.95 + z*S*cx*0.9, 200 - y*S*0.95 - x*0 + z*S*sy*0.9 - z*0];
+ // simple oblique: x right, y up, z (depth) back-right
+ const Q=(x,y,z)=>[40 + x*S + z*S*0.7, 205 - y*S - z*S*0.4];
+ let s='';
+ for(const b of boxes){const [x0,y0,z0,w,h,d,fill,lab]=b;
+  const f=[[x0,y0,z0],[x0+w,y0,z0],[x0+w,y0+h,z0],[x0,y0+h,z0]].map(p=>Q(...p));
+  const t=[[x0,y0+h,z0],[x0+w,y0+h,z0],[x0+w,y0+h,z0+d],[x0,y0+h,z0+d]].map(p=>Q(...p));
+  const r=[[x0+w,y0,z0],[x0+w,y0,z0+d],[x0+w,y0+h,z0+d],[x0+w,y0+h,z0]].map(p=>Q(...p));
+  const poly=(pts,c)=>`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${c}" stroke="var(--muted)" stroke-width="0.8"/>`;
+  s+=poly(t,'var(--iso3)')+poly(r,'var(--iso2)')+poly(f,fill);
+  if(lab) s+=`<text x="${(f[0][0]+f[1][0])/2}" y="${(f[0][1]+f[2][1])/2+4}" text-anchor="middle" font-size="12" fill="${fill==='#0c0c0d'?'#ff3b2b':'var(--fg)'}" font-family="IBM Plex Mono, monospace">${lab}</text>`;}
+ // dimensions
+ const [W,H,D]=dimsFor;
+ const a=Q(0,0,0), b=Q(W,0,0), c=Q(W,0,D), e=Q(0,H,0);
+ s+=`<line x1="${a[0]}" y1="${a[1]+14}" x2="${b[0]}" y2="${b[1]+14}" stroke="var(--led)" stroke-width="1.2"/><text x="${(a[0]+b[0])/2}" y="${a[1]+30}" text-anchor="middle" font-size="13" fill="var(--led)" font-family="IBM Plex Mono, monospace">width ${W.toFixed(2)} cm</text>`;
+ s+=`<line x1="${a[0]-12}" y1="${a[1]}" x2="${e[0]-12}" y2="${e[1]}" stroke="var(--led)" stroke-width="1.2"/><text x="${a[0]-16}" y="${(a[1]+e[1])/2}" text-anchor="end" font-size="13" fill="var(--led)" font-family="IBM Plex Mono, monospace" transform="rotate(-90 ${a[0]-16} ${(a[1]+e[1])/2})">height ${H.toFixed(2)} cm</text>`;
+ s+=`<line x1="${b[0]+8}" y1="${b[1]+6}" x2="${c[0]+8}" y2="${c[1]+6}" stroke="var(--led)" stroke-width="1.2"/><text x="${c[0]+10}" y="${c[1]+20}" font-size="13" fill="var(--led)" font-family="IBM Plex Mono, monospace">depth ${D.toFixed(2)} cm</text>`;
+ document.getElementById(svgId).innerHTML=s;
+}
+iso('iso1',[[0,0,0,3.76,1.90,0.80,'#0c0c0d','3 digits'],[3.76,0,0,3.76,1.90,0.80,'#0c0c0d','3 digits']],[7.52,1.90,0.80]);
+iso('iso2',[[0,0,0,8.52,2.9,1.61,'var(--iso1)',''],[0.5,0.5,-0.001,7.52,1.90,0,'#0c0c0d','1299.50']],[8.52,2.9,1.61]);
+// ---------- to-scale LED faces ----------
+const FONT={'0':0x3F,'1':0x06,'2':0x5B,'3':0x4F,'4':0x66,'5':0x6D,'6':0x7D,'7':0x07,'8':0x7F,'9':0x6F};
+const PRICE=['1','2','9','9','5','0'];
+function dig(cx,cy,ch,lit,dp){const w=ch*0.52,t=ch*0.12,h2=ch/2,x0=cx-w/2,y0=cy-h2,r=t/2;
+ const g=[[x0+t*.6,y0,w-t*1.2,t],[x0+w-t,y0+t*.6,t,h2-t*.9],[x0+w-t,y0+h2+t*.3,t,h2-t*.9],[x0+t*.6,y0+ch-t,w-t*1.2,t],[x0,y0+h2+t*.3,t,h2-t*.9],[x0,y0+t*.6,t,h2-t*.9],[x0+t*.6,y0+h2-t/2,w-t*1.2,t]];
+ let s=`<g transform="translate(${(cy*Math.tan(8*Math.PI/180)).toFixed(3)} 0) skewX(-8)">`;
+ g.forEach((q,i)=>{const on=(lit>>i)&1;s+=`<rect x="${q[0].toFixed(2)}" y="${q[1].toFixed(2)}" width="${q[2].toFixed(2)}" height="${q[3].toFixed(2)}" rx="${r.toFixed(2)}" fill="${on?'#ff3b2b':'#2a1714'}"/>`});
+ return s+`<circle cx="${(x0+w+t*0.9).toFixed(2)}" cy="${(y0+ch-t/2).toFixed(2)}" r="${(t*0.6).toFixed(2)}" fill="${dp?'#ff3b2b':'#2a1714'}"/></g>`}
+const FACES={E:[[22,14,3,9.1],[22,14,3,9.1]],C:[[37.6,19,3,14.2],[37.6,19,3,14.2]],B:[[50.3,19,4,14.2],[25,19,2,14.2]],A:Array(6).fill([12.6,19,1,14.2]),F:[[39.4,15,4,9.9],[19.9,15,2,9.9]],D:Array(3).fill([25.1,19,2,14.2])};
+function face(id){const bodies=FACES[id],VW=100,top=5,SH=39,H=top+SH+9;const fw=bodies.reduce((s,b)=>s+b[0],0);let x=(VW-fw)/2,k=0,cy=top+SH/2;
+ let s=`<svg class="face" viewBox="0 0 ${VW} ${H}" role="img" aria-label="Option ${id} drawn to scale"><rect x="0" y="${top}" width="${VW}" height="${SH}" rx="1.5" fill="var(--strip)" stroke="var(--strip-edge)" stroke-width="0.3"/>`;
+ for(const [bw,bh,nd,ch] of bodies){s+=`<rect x="${x.toFixed(2)}" y="${(cy-bh/2).toFixed(2)}" width="${bw}" height="${bh}" rx="0.6" fill="#0c0c0d" stroke="#2c2c30" stroke-width="0.25"/>`;const p=bw/nd;for(let d=0;d<nd;d++){s+=dig(x+p*(d+.5)-ch*.04,cy,ch,FONT[PRICE[k]],k===3);k++}x+=bw}
+ const ry=top+SH+2.2;s+=`<line x1="0" y1="${ry}" x2="${VW}" y2="${ry}" stroke="var(--muted)" stroke-width="0.2"/>`;
+ for(let m=0;m<=VW;m+=5){const big=m%10===0;s+=`<line x1="${m}" y1="${ry}" x2="${m}" y2="${ry+(big?2:1)}" stroke="var(--muted)" stroke-width="0.2"/>`;if(big&&m<VW)s+=`<text x="${m+0.4}" y="${ry+4.4}" font-size="2.3" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${m/10} cm</text>`}
+ return s+'</svg>'}
+document.getElementById('faces').innerHTML=['C','E','B','A','F','D'].map(id=>{const o=opts.find(x=>x.id===id);return `<div class="card ${id==='C'?'':''}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline"><h3>${o.name}</h3><span class="mono" style="font-size:13px">whole label ${usd(tot(o,'dk'))} · ${inr(tot(o,'dk'))} at 1k</span></div>${face(id)}<span class="muted" style="font-size:13px">Display ${sz(o)} cm · <a class="mono" href="${L(o.c)}">${o.part}</a> · ${o.note||o.rd}</span></div>`}).join('');
+// base table
+document.getElementById('base').innerHTML=BASE.map(b=>`<tr><td>${b.part}</td><td>${b.c?`<a class="mono" href="${L(b.c)}">${b.c}</a>`:'—'}</td><td>${b.job}</td><td class="num">${b.stock}</td><td class="num">${usd(b.k)}</td><td class="num">${usd(b.v)}</td></tr>`).join('')+`<tr class="is-pick"><td><b>Base total</b></td><td></td><td></td><td></td><td class="num"><b>${usd(BK)}</b> · ${inr(BK)}</td><td class="num"><b>${usd(BV)}</b> · ${inr(BV)}</td></tr>`;
+// lever estimate for C and E
+const lev=o=>tot(o,'dv') - 24*THTV - 8*THTV - (o===A?36*THTV:0) - (0.1139+20*SMT) + 0.03 + 0.02;
+document.getElementById('levers').textContent=`Rough effect (est.): taking the volume-tier prices and removing hand soldering (wave solder ≈ $0.02) and the TM1637 (+$0.03 transistors), the 0.36" LED label comes to about ${usd(lev(E))} and the 0.56" label to about ${usd(lev(C))}, before any factory discount. Factory quotes at 1 lakh are what take it under $1.`;
+</script>

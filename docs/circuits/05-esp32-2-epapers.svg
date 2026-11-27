@@ -99,12 +99,12 @@
 <circle cx="750" cy="636" r="6" fill="#d4af37" stroke="#8a6d00"/>
 <text x="736" y="641" text-anchor="end" font-size="14" fill="#fff">GND</text>
 <rect x="345" y="691" width="22" height="14" rx="3" fill="#1f5fbf"/><text x="375" y="703" font-size="13" fill="#333">E-paper signal</text>
-<rect x="515" y="691" width="22" height="14" rx="3" fill="#c62828"/><text x="545" y="703" font-size="13" fill="#333">3.3V power</text>
+<rect x="515" y="691" width="22" height="14" rx="3" fill="#c62828"/><text x="545" y="703" font-size="13" fill="#333">Power</text>
 <rect x="685" y="691" width="22" height="14" rx="3" fill="#222222"/><text x="715" y="703" font-size="13" fill="#333">Ground</text>
 <text x="600" y="728" text-anchor="middle" font-size="13" fill="#555">"(both)" / "(shared)" = one wire from the ESP32 to a breadboard row, then one wire from that row to each display.</text>
 <rect x="320.0" y="752" width="270" height="278" rx="10" fill="#fafaf8" stroke="#1f5fbf" stroke-width="2"/>
 <rect x="320.0" y="752" width="270" height="34" rx="10" fill="#1f5fbf"/><rect x="320.0" y="772" width="270" height="14" fill="#1f5fbf"/>
-<text x="455.0" y="775" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">E-paper 1  (2.9", 12956)</text>
+<text x="455.0" y="775" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">E-paper 1</text>
 <rect x="332.0" y="796" width="64" height="22" rx="4" fill="#fff" stroke="#999"/><text x="364.0" y="812" text-anchor="middle" font-size="13" font-weight="700" fill="#222">VCC</text>
 <line x1="396.0" y1="807" x2="430.0" y2="807" stroke="#c62828" stroke-width="3"/>
 <text x="436.0" y="812" font-size="13" fill="#222">3.3V</text>
@@ -131,7 +131,7 @@
 <text x="436.0" y="1008" font-size="13" fill="#222">RX (GPIO 20)</text>
 <rect x="610.0" y="752" width="270" height="278" rx="10" fill="#fafaf8" stroke="#1f5fbf" stroke-width="2"/>
 <rect x="610.0" y="752" width="270" height="34" rx="10" fill="#1f5fbf"/><rect x="610.0" y="772" width="270" height="14" fill="#1f5fbf"/>
-<text x="745.0" y="775" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">E-paper 2  (2.9", 12956)</text>
+<text x="745.0" y="775" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">E-paper 2</text>
 <rect x="622.0" y="796" width="64" height="22" rx="4" fill="#fff" stroke="#999"/><text x="654.0" y="812" text-anchor="middle" font-size="13" font-weight="700" fill="#222">VCC</text>
 <line x1="686.0" y1="807" x2="720.0" y2="807" stroke="#c62828" stroke-width="3"/>
 <text x="726.0" y="812" font-size="13" fill="#222">3.3V</text>

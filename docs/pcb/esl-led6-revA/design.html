@@ -1,0 +1,430 @@
+<title>ESL-LED6 Label PCB</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: engineering design package, one column (max 1040px). 3D first, then drawings, schematic, tables, notes. */
+:root{
+  --bg:#f2f3f5; --surface:#ffffff; --fg:#14161b; --muted:#5a606c; --line:#d9dce3;
+  --accent:#0b6b46; --accent-bg:#e4f3ec; --warn:#9a5b00; --warn-bg:#fbf1e1;
+  --pcb:#1d6b3c; --pcb-edge:#124a29; --copper:#c8a03a; --pwr:#c62828; --data:#1f5fbf; --gnd:#30343c; --keep:#e0a200;
+  --display:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1013; --surface:#16191e; --fg:#e8eaee; --muted:#9aa0ab; --line:#2a2f37; --accent:#3cc48d; --accent-bg:#0f271d; --warn:#f0b35a; --warn-bg:#2a2112;
+  --gnd:#c9ced6; --data:#5ea2ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1013; --surface:#16191e; --fg:#e8eaee; --muted:#9aa0ab; --line:#2a2f37; --accent:#3cc48d; --accent-bg:#0f271d; --warn:#f0b35a; --warn-bg:#2a2112;
+  --gnd:#c9ced6; --data:#5ea2ff; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:26px 64px}
+main{max-width:1040px;margin:0 auto;display:grid;gap:34px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(26px,4.2vw,38px)} h2{font-size:22px} h3{font-size:16px}
+p{margin:0;max-width:76ch}
+a{color:inherit;text-underline-offset:2px}
+.eyebrow{font:500 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)} .mono{font-family:var(--mono);font-size:.92em}
+section{display:grid;gap:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:3px}
+.fact b{font:600 18px/1.2 var(--body);font-variant-numeric:tabular-nums}.fact span{font-size:12.5px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;min-width:0}
+.drawing{overflow-x:auto}.drawing svg{display:block;width:100%;min-width:720px;height:auto}
+#viewer{position:relative;height:440px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+#viewer canvas{display:block;width:100%;height:100%;touch-action:none}
+#viewer .hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--muted);pointer-events:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 13.5px var(--body);padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:760px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--bg);position:sticky;top:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap} tr:last-child td{border-bottom:0}
+tr.proto td{color:var(--muted)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+.note{background:var(--warn-bg);border-left:3px solid var(--warn);padding:12px 14px;border-radius:6px;display:grid;gap:6px}.note b{color:var(--warn)}
+.ok{background:var(--accent-bg);border-left:3px solid var(--accent);padding:12px 14px;border-radius:6px;display:grid;gap:6px}
+ol.steps,ul.list{margin:0;padding-left:22px;display:grid;gap:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.src{font-size:13px;color:var(--muted);display:grid;gap:4px}.src a{word-break:break-all}
+</style>
+
+<main>
+<header style="display:grid;gap:12px">
+  <span class="eyebrow">Design package · Rev A · 27 Nov 2026</span>
+  <h1>ESL-LED6: 6-digit LED shelf label PCB</h1>
+  <p>One label: two 0.56" red 3-digit LED displays on the front, the electronics and three gold contact pads on the back. The label gets power and data from the shelf cable through a clip-on tap (3 spring pins): <b>+12 V, GND, DATA</b>. Everything below is drawn from one data file, so the drawings, tables and parts list agree.</p>
+  <div class="facts" id="facts"></div>
+</header>
+
+<section>
+  <h2>3D view</h2>
+  <div class="controls" role="group" aria-label="View">
+    <button type="button" data-view="iso" aria-pressed="true">3D</button>
+    <button type="button" data-view="front" aria-pressed="false">Front</button>
+    <button type="button" data-view="back" aria-pressed="false">Back</button>
+    <button type="button" data-view="side" aria-pressed="false">Side</button>
+    <span style="width:12px"></span>
+    <button type="button" id="bProto" aria-pressed="true">Prototype: displays in sockets</button>
+    <button type="button" id="bExplode" aria-pressed="false">Pull apart</button>
+  </div>
+  <div id="viewer"><span class="hint">Drag to turn · scroll or pinch to zoom</span></div>
+  <p class="muted" style="font-size:13px">Prototype (first 5 boards): displays plug into sockets so a bad display can be swapped by hand. Production: displays soldered straight to the board (same holes), 8.5 mm thinner.</p>
+</section>
+
+<section>
+  <h2>Front view (display side)</h2>
+  <div class="card drawing"><svg id="svgFront" viewBox="-14 -16 116 62" role="img" aria-label="Front view with dimensions"></svg></div>
+</section>
+
+<section>
+  <h2>Back view (contact side, as you look at the back)</h2>
+  <div class="card drawing"><svg id="svgBack" viewBox="-14 -16 116 62" role="img" aria-label="Back view with part placement"></svg></div>
+  <p class="muted" style="font-size:13px">Grey dashed box: keep-out where the tap presses. No parts there. Display pin tails must be trimmed to 1.5 mm or less after soldering.</p>
+</section>
+
+<section>
+  <h2>Side view and thickness</h2>
+  <div class="card drawing"><svg id="svgSide" viewBox="-8 -6 130 40" role="img" aria-label="Side view with heights"></svg></div>
+</section>
+
+<section>
+  <h2>Schematic</h2>
+  <div class="card drawing"><svg id="svgSch" viewBox="0 0 1200 860" role="img" aria-label="Full schematic" style="min-width:980px"></svg></div>
+  <p class="muted" style="font-size:13px">Wires with the same net name are connected. Full pin-by-pin list under "Netlist".</p>
+</section>
+
+<section>
+  <h2>Contact interface (for the tap design)</h2>
+  <div class="two">
+    <div class="card drawing"><svg id="svgIf" viewBox="-16 -12 32 24" role="img" aria-label="Contact pad and key hole positions" style="min-width:320px"></svg></div>
+    <div class="card"><ul class="list" id="ifList"></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Parts list (BOM)</h2>
+  <div class="tablewrap"><table><thead><tr><th>Ref</th><th>Qty</th><th>Value</th><th>Package</th><th>Side</th><th>LCSC</th><th>Maker part</th><th>5 boards (+spares)</th><th>Production</th></tr></thead><tbody id="bom"></tbody></table></div>
+  <p class="muted" style="font-size:13px" id="costline"></p>
+</section>
+
+<section>
+  <h2>Placement</h2>
+  <div class="tablewrap"><table><thead><tr><th>Ref</th><th>Side</th><th>X mm</th><th>Y mm</th><th>Rotation</th><th>Pin 1 / orientation</th></tr></thead><tbody id="place"></tbody></table></div>
+  <p class="muted" style="font-size:13px">X/Y are measured in the view of that side, origin top-left corner, Y down. Rotation 0 = long axis horizontal, pin 1 bottom-left; 90 = turned 90° anticlockwise. For CAD front-view X of a back part = 86.0 − X.</p>
+</section>
+
+<section>
+  <h2>Netlist</h2>
+  <details><summary>Every pin and its net (<span id="netcount"></span> connections)</summary><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Net</th><th>Pins</th></tr></thead><tbody id="nets"></tbody></table></div></details>
+</section>
+
+<section>
+  <h2>Notes for the PCB maker</h2>
+  <div class="two">
+    <div class="card"><h3>Board</h3><ul class="list">
+      <li>Size 86.0 × 25.0 mm, corners R1.0, 2 layers, FR-4, 1.6 mm, 1 oz copper.</li>
+      <li>Finish <b>ENIG (gold)</b>: required, the 3 contact pads are touched by spring pins.</li>
+      <li>Solder mask green both sides, white silkscreen (board name, refs, pin-1 marks, pad labels on back).</li>
+      <li>Rules: 0.2 mm track / 0.2 mm gap minimum; power nets (+12V_IN, V12_F, V12_P, +5V, GND, DIG1–6) 0.5 mm; vias 0.3 mm drill / 0.6 mm pad.</li>
+      <li>Display and socket holes: 24 × 1.0 mm plated, 1.7 mm round pads (pin 1 square).</li>
+      <li>Key holes: H1 3.0 mm and H2 2.2 mm, <b>non-plated</b>.</li>
+      <li>Contact pads P1–P3: 3.0 × 6.0 mm, no solder mask, <b>no solder paste</b>, no vias inside the pads.</li>
+      <li>GND copper pour on both layers, stitched with vias every ~5 mm. Keep pour 0.5 mm away from the contact pads.</li>
+    </ul></div>
+    <div class="card"><h3>Routing guide</h3><ul class="list">
+      <li>Back layer: power section (left end), MCU (behind DS1), TM1637 (right end) as placed.</li>
+      <li>Front layer, under the displays: the 8 segment lines (SEG_A … SEG_DP) run the full length and join the same pin of DS1 and DS2; DIG1–6 go from TM1637 to their display pins.</li>
+      <li>C5 and C4 as close as possible to TM1637 pin 16; C6 next to CH32V003 pin 9.</li>
+      <li>+12V_IN from P1 straight to F1 at 0.5 mm; DATA from P3 to R3 short.</li>
+      <li>Nothing taller than 2.6 mm on the back. Nothing inside the keep-out box.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Notes for the assembler</h2>
+  <ol class="steps">
+    <li>Machine-place and reflow all back-side parts (SMD) per BOM and placement.</li>
+    <li><b>Prototype:</b> hand-solder the 4 sockets J2–J5 on the front, then plug DS1 and DS2 in with the decimal points at the <b>bottom right</b> (pin 1 bottom-left, front view). <b>Production:</b> leave out J2–J5 and solder DS1 and DS2 straight into the same holes.</li>
+    <li>Trim every pin tail on the back to 1.5 mm or less, so the back is flat for the tap.</li>
+    <li>Do not get flux or solder on the gold pads P1–P3. Clean them with isopropyl alcohol.</li>
+    <li>Program: connect a WCH-LinkE to TP1 (SWIO) and TP3 (GND), feed 12 V to P1/P2 from a bench supply, flash the firmware.</li>
+    <li>Test: 12 V on P1, GND on P2. Current should be under 15 mA with digits off and under 100 mA with all segments lit at full brightness. TP2 must read 4.9–5.1 V.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="two">
+    <div class="card"><h3>Power</h3><p>+12 V from the cable passes a resettable fuse (F1, 200 mA), a surge clamp (D2, 15 V), a reverse-polarity diode (D1) and the 78M05 regulator (U3) to make 5 V. A 47 µF capacitor (C4) supplies the LED current pulses. The 78M05 (1 A) was chosen over the smaller 78L05 (100 mA) because lighting a full digit takes about 120–140 mA for a moment.</p></div>
+    <div class="card"><h3>Data</h3><p>One shared DATA wire, idle at 5 V (4.7 kΩ pull-up in the main box). The CH32V003 talks on its own pin PD5 in single-wire half-duplex UART mode (open-drain), 19,200 baud. R3 (470 Ω) and D3 (BAT54S) protect the chip, even if 12 V is forced onto DATA. Each label answers with the chip's factory serial number, so labels are found automatically.</p></div>
+    <div class="card"><h3>Display</h3><p>The TM1637 lights the 6 digits by itself (8 segments × 6 digits, common anode, no resistors needed per its datasheet). GRID1–3 drive DS1, GRID4–6 drive DS2. The brain sends it 6 bytes over CLK (PC2) and DIO (PC1). Brightness has 8 steps; default step 3.</p></div>
+    <div class="card"><h3>Not in this package yet</h3><ul class="list"><li>Routed copper and Gerber files: made in KiCad from this package (or by the PCB maker's layout service).</li><li>The tap (clip with 3 spring pins) and the main box: separate designs.</li><li>CH32V003 firmware.</li></ul></div>
+  </div>
+  <div class="note"><b>Check on the first boards</b><p>Socket fit of the display pins (0.51 mm round pins in square-hole sockets). The DATA wire over a real 9 m shelf cable with 10+ labels. LED brightness at step 3 under shop lights.</p></div>
+</section>
+
+<section class="src">
+  <h3 style="color:var(--fg)">Datasheets used (read 27 Nov 2026)</h3>
+  <span>SP410561N display, pinout and drawing: <a href="https://www.lcsc.com/datasheet/C98924.pdf">lcsc.com/datasheet/C98924.pdf</a></span>
+  <span>TM1637 pinout, ratings, application circuit: <a href="https://www.lcsc.com/datasheet/C5337160.pdf">lcsc.com/datasheet/C5337160.pdf</a></span>
+  <span>CH32V003 pinout (TSSOP-20): <a href="https://www.lcsc.com/datasheet/C5187096.pdf">lcsc.com/datasheet/C5187096.pdf</a></span>
+  <span>78M05 (UMW) pinout and ratings: <a href="https://www.lcsc.com/datasheet/C347278.pdf">lcsc.com/datasheet/C347278.pdf</a></span>
+  <span>Other parts: LCSC product pages for each C-number in the BOM.</span>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const D={"board": {"name": "ESL-LED6", "rev": "A", "w": 86.0, "h": 25.0, "t": 1.6, "corner": 1.0}, "parts": [["DS1", "SP410561N 0.56\" 3-digit red CA", "THT 12-pin, 15.24 mm rows", "F", 24.2, 12.5, 0, 37.6, 19.0, 8.0, "C98924", "SP410561N", "ARKLED", "Digits 1-3 (left, front view)", "fit"], ["DS2", "SP410561N 0.56\" 3-digit red CA", "THT 12-pin, 15.24 mm rows", "F", 61.8, 12.5, 0, 37.6, 19.0, 8.0, "C98924", "SP410561N", "ARKLED", "Digits 4-6 (right, front view)", "fit"], ["J2", "Socket 1x6 2.54 mm, 8.5 mm", "THT female header", "F", 24.2, 4.88, 0, 15.24, 2.54, 8.5, "C40877", "2.54-1*6P", "BOOMELE", "DS1 top row (pins 12-7)", "prototype only"], ["J3", "Socket 1x6 2.54 mm, 8.5 mm", "THT female header", "F", 24.2, 20.12, 0, 15.24, 2.54, 8.5, "C40877", "2.54-1*6P", "BOOMELE", "DS1 bottom row (pins 1-6)", "prototype only"], ["J4", "Socket 1x6 2.54 mm, 8.5 mm", "THT female header", "F", 61.8, 4.88, 0, 15.24, 2.54, 8.5, "C40877", "2.54-1*6P", "BOOMELE", "DS2 top row (pins 12-7)", "prototype only"], ["J5", "Socket 1x6 2.54 mm, 8.5 mm", "THT female header", "F", 61.8, 20.12, 0, 15.24, 2.54, 8.5, "C40877", "2.54-1*6P", "BOOMELE", "DS2 bottom row (pins 1-6)", "prototype only"], ["U1", "CH32V003F4P6 (brain)", "TSSOP-20", "B", 62.3, 12.5, 0, 6.5, 6.4, 1.2, "C5187096", "CH32V003F4P6", "WCH", "", "fit"], ["U2", "TM1637 (TA2007) LED driver", "SOP-20 (300 mil)", "B", 76.5, 12.5, 90, 12.8, 10.3, 2.6, "C5337160", "TM1637(TA2007)", "Titan Micro", "", "fit"], ["U3", "78M05 5 V regulator", "TO-252-2 (DPAK)", "B", 9.6, 12.0, 0, 6.7, 10.0, 2.4, "C347278", "78M05", "UMW", "Tab = GND", "fit"], ["F1", "PTC 200 mA hold, 30 V", "1206", "B", 4.0, 5.5, 90, 3.2, 1.6, 1.0, "C69680", "nSMD020-30V", "TECHFUSE", "", "fit"], ["D1", "B5819W Schottky 40 V 1 A", "SOD-123", "B", 4.0, 12.5, 90, 3.7, 1.6, 1.1, "C8598", "B5819W SL", "JSCJ", "Reverse-polarity block", "fit"], ["D2", "SMAJ15A TVS 15 V", "SMA (DO-214AC)", "B", 15.2, 12.5, 90, 5.2, 2.6, 2.3, "C113958", "SMAJ15A", "MDD", "Surge clamp on +12 V", "fit"], ["D3", "BAT54S dual Schottky", "SOT-23", "B", 57.0, 12.5, 90, 2.9, 2.5, 1.0, "C19726", "BAT54SLT1G", "onsemi", "Clamps DATA to 0 V / 5 V", "fit"], ["R1", "10 k\u03a9 1%", "0603", "B", 71.5, 3.5, 0, 1.6, 0.8, 0.5, "C25804", "0603WAF1002T5E", "UNI-ROYAL", "CLK pull-up", "fit"], ["R2", "10 k\u03a9 1%", "0603", "B", 74.5, 3.5, 0, 1.6, 0.8, 0.5, "C25804", "0603WAF1002T5E", "UNI-ROYAL", "DIO pull-up", "fit"], ["R3", "470 \u03a9 1% 125 mW", "0805", "B", 57.2, 8.2, 90, 2.0, 1.25, 0.5, "C17710", "0805W8F4700T5E", "UNI-ROYAL", "DATA series resistor", "fit"], ["C1", "1 \u00b5F 50 V X5R", "0603", "B", 4.0, 18.0, 90, 1.6, 0.8, 0.8, "C15849", "CL10A105KB8NNNC", "Samsung", "12 V input", "fit"], ["C2", "10 \u00b5F 25 V X5R", "0805", "B", 4.0, 21.8, 90, 2.0, 1.25, 1.25, "C15850", "CL21A106KAYNNNE", "Samsung", "12 V input", "fit"], ["C3", "10 \u00b5F 25 V X5R", "0805", "B", 10.0, 20.6, 0, 2.0, 1.25, 1.25, "C15850", "CL21A106KAYNNNE", "Samsung", "5 V output", "fit"], ["C4", "47 \u00b5F 10 V X5R", "1206", "B", 76.5, 21.3, 0, 3.2, 1.6, 1.6, "C96123", "CL31A476MPHNNNE", "Samsung", "TM1637 bulk (LED pulses)", "fit"], ["C5", "100 nF 50 V X7R", "0603", "B", 81.5, 21.3, 0, 1.6, 0.8, 0.8, "C14663", "CC0603KRX7R9BB104", "YAGEO", "TM1637 VDD, next to pin 16", "fit"], ["C6", "100 nF 50 V X7R", "0603", "B", 62.3, 17.8, 0, 1.6, 0.8, 0.8, "C14663", "CC0603KRX7R9BB104", "YAGEO", "CH32V003 VDD, next to pin 9", "fit"], ["C7", "100 pF 50 V C0G", "0603", "B", 78.5, 3.5, 0, 1.6, 0.8, 0.8, "C14858", "CL10C101JB8NNNC", "Samsung", "CLK filter", "fit"], ["C8", "100 pF 50 V C0G", "0603", "B", 81.5, 3.5, 0, 1.6, 0.8, 0.8, "C14858", "CL10C101JB8NNNC", "Samsung", "DIO filter", "fit"]], "testpads": [["TP1", "SWIO", 67.2, 9.0, 1.5], ["TP2", "+5V", 13.5, 20.8, 1.5], ["TP3", "GND", 15.6, 20.8, 1.5], ["TP4", "NRST", 67.2, 16.0, 1.5]], "contacts": [["P1", "+12V_IN", 38.0, 12.5, 3.0, 6.0], ["P2", "GND", 43.0, 12.5, 3.0, 6.0], ["P3", "DATA", 48.0, 12.5, 3.0, 6.0]], "holes": [["H1", 33.5, 12.5, 3.0, false, "Key hole A, next to +12V pad (tap peg 2.8 mm)"], ["H2", 53.5, 12.5, 2.2, false, "Key hole B, next to DATA pad (tap peg 2.0 mm)"]], "keepout": [31.5, 6.0, 55.5, 19.0], "disp_pin": {"1": "E", "2": "D", "3": "DP", "4": "C", "5": "G", "6": null, "7": "B", "8": "DIG3", "9": "DIG2", "10": "F", "11": "A", "12": "DIG1"}, "ds_pins": {"DS1": [[1, 17.85, 20.12], [2, 20.39, 20.12], [3, 22.93, 20.12], [4, 25.47, 20.12], [5, 28.01, 20.12], [6, 30.55, 20.12], [7, 30.55, 4.88], [8, 28.01, 4.88], [9, 25.47, 4.88], [10, 22.93, 4.88], [11, 20.39, 4.88], [12, 17.85, 4.88]], "DS2": [[1, 55.45, 20.12], [2, 57.99, 20.12], [3, 60.53, 20.12], [4, 63.07, 20.12], [5, 65.61, 20.12], [6, 68.15, 20.12], [7, 68.15, 4.88], [8, 65.61, 4.88], [9, 63.07, 4.88], [10, 60.53, 4.88], [11, 57.99, 4.88], [12, 55.45, 4.88]]}, "netlist": [["P1", "1", "contact", "+12V_IN"], ["P2", "1", "contact", "GND"], ["P3", "1", "contact", "DATA"], ["F1", "1", "", "+12V_IN"], ["F1", "2", "", "V12_F"], ["D2", "K", "cathode (band)", "V12_F"], ["D2", "A", "anode", "GND"], ["D1", "A", "anode", "V12_F"], ["D1", "K", "cathode (band)", "V12_P"], ["C1", "1", "", "V12_P"], ["C1", "2", "", "GND"], ["C2", "1", "", "V12_P"], ["C2", "2", "", "GND"], ["U3", "1", "INPUT", "V12_P"], ["U3", "TAB", "GND", "GND"], ["U3", "3", "OUTPUT", "+5V"], ["C3", "1", "", "+5V"], ["C3", "2", "", "GND"], ["C4", "1", "", "+5V"], ["C4", "2", "", "GND"], ["C5", "1", "", "+5V"], ["C5", "2", "", "GND"], ["C6", "1", "", "+5V"], ["C6", "2", "", "GND"], ["R3", "1", "", "DATA"], ["R3", "2", "", "DATA_MCU"], ["D3", "1", "anode D1", "GND"], ["D3", "3", "cathode D1 / anode D2", "DATA_MCU"], ["D3", "2", "cathode D2", "+5V"], ["U1", "1", "PD4", "NC"], ["U1", "2", "PD5 USART TX (single-wire)", "DATA_MCU"], ["U1", "3", "PD6", "NC"], ["U1", "4", "PD7/NRST", "NRST"], ["U1", "5", "PA1", "NC"], ["U1", "6", "PA2", "NC"], ["U1", "7", "VSS", "GND"], ["U1", "8", "PD0", "NC"], ["U1", "9", "VDD", "+5V"], ["U1", "10", "PC0", "NC"], ["U1", "11", "PC1", "TM_DIO"], ["U1", "12", "PC2", "TM_CLK"], ["U1", "13", "PC3", "NC"], ["U1", "14", "PC4", "NC"], ["U1", "15", "PC5", "NC"], ["U1", "16", "PC6", "NC"], ["U1", "17", "PC7", "NC"], ["U1", "18", "PD1/SWIO", "SWIO"], ["U1", "19", "PD2", "NC"], ["U1", "20", "PD3", "NC"], ["U2", "1", "GND", "GND"], ["U2", "2", "SEG1", "SEG_A"], ["U2", "3", "SEG2", "SEG_B"], ["U2", "4", "SEG3", "SEG_C"], ["U2", "5", "SEG4", "SEG_D"], ["U2", "6", "SEG5", "SEG_E"], ["U2", "7", "SEG6", "SEG_F"], ["U2", "8", "SEG7", "SEG_G"], ["U2", "9", "SEG8", "SEG_DP"], ["U2", "10", "GRID6", "DIG6"], ["U2", "11", "GRID5", "DIG5"], ["U2", "12", "GRID4", "DIG4"], ["U2", "13", "GRID3", "DIG3"], ["U2", "14", "GRID2", "DIG2"], ["U2", "15", "GRID1", "DIG1"], ["U2", "16", "VDD", "+5V"], ["U2", "17", "DIO", "TM_DIO"], ["U2", "18", "CLK", "TM_CLK"], ["U2", "19", "K1", "NC"], ["U2", "20", "K2", "NC"], ["R1", "1", "", "+5V"], ["R1", "2", "", "TM_CLK"], ["R2", "1", "", "+5V"], ["R2", "2", "", "TM_DIO"], ["C7", "1", "", "TM_CLK"], ["C7", "2", "", "GND"], ["C8", "1", "", "TM_DIO"], ["C8", "2", "", "GND"], ["DS1", "1", "E", "SEG_E"], ["J3", "1", "socket pos 1", "SEG_E"], ["DS1", "2", "D", "SEG_D"], ["J3", "2", "socket pos 2", "SEG_D"], ["DS1", "3", "DP", "SEG_DP"], ["J3", "3", "socket pos 3", "SEG_DP"], ["DS1", "4", "C", "SEG_C"], ["J3", "4", "socket pos 4", "SEG_C"], ["DS1", "5", "G", "SEG_G"], ["J3", "5", "socket pos 5", "SEG_G"], ["DS1", "6", "no pin", "NC"], ["J3", "6", "socket pos 6", "NC"], ["DS1", "7", "B", "SEG_B"], ["J2", "6", "socket pos 6", "SEG_B"], ["DS1", "8", "DIG3", "DIG3"], ["J2", "5", "socket pos 5", "DIG3"], ["DS1", "9", "DIG2", "DIG2"], ["J2", "4", "socket pos 4", "DIG2"], ["DS1", "10", "F", "SEG_F"], ["J2", "3", "socket pos 3", "SEG_F"], ["DS1", "11", "A", "SEG_A"], ["J2", "2", "socket pos 2", "SEG_A"], ["DS1", "12", "DIG1", "DIG1"], ["J2", "1", "socket pos 1", "DIG1"], ["DS2", "1", "E", "SEG_E"], ["J5", "1", "socket pos 1", "SEG_E"], ["DS2", "2", "D", "SEG_D"], ["J5", "2", "socket pos 2", "SEG_D"], ["DS2", "3", "DP", "SEG_DP"], ["J5", "3", "socket pos 3", "SEG_DP"], ["DS2", "4", "C", "SEG_C"], ["J5", "4", "socket pos 4", "SEG_C"], ["DS2", "5", "G", "SEG_G"], ["J5", "5", "socket pos 5", "SEG_G"], ["DS2", "6", "no pin", "NC"], ["J5", "6", "socket pos 6", "NC"], ["DS2", "7", "B", "SEG_B"], ["J4", "6", "socket pos 6", "SEG_B"], ["DS2", "8", "DIG3", "DIG6"], ["J4", "5", "socket pos 5", "DIG6"], ["DS2", "9", "DIG2", "DIG5"], ["J4", "4", "socket pos 4", "DIG5"], ["DS2", "10", "F", "SEG_F"], ["J4", "3", "socket pos 3", "SEG_F"], ["DS2", "11", "A", "SEG_A"], ["J4", "2", "socket pos 2", "SEG_A"], ["DS2", "12", "DIG1", "DIG4"], ["J4", "1", "socket pos 1", "DIG4"], ["TP1", "1", "test pad", "SWIO"], ["TP2", "1", "test pad", "+5V"], ["TP3", "1", "test pad", "GND"], ["TP4", "1", "test pad", "NRST"]], "bom": [{"refs": "DS1 DS2", "qty": 2, "value": "SP410561N 0.56\" 3-digit red CA", "package": "THT 12-pin, 15.24 mm rows", "lcsc": "C98924", "mfr_pn": "SP410561N", "maker": "ARKLED", "side": "Front", "production": "fit", "unit": 0.3099}, {"refs": "J2 J3 J4 J5", "qty": 4, "value": "Socket 1x6 2.54 mm, 8.5 mm", "package": "THT female header", "lcsc": "C40877", "mfr_pn": "2.54-1*6P", "maker": "BOOMELE", "side": "Front", "production": "prototype only", "unit": 0.0542}, {"refs": "U1", "qty": 1, "value": "CH32V003F4P6 (brain)", "package": "TSSOP-20", "lcsc": "C5187096", "mfr_pn": "CH32V003F4P6", "maker": "WCH", "side": "Back", "production": "fit", "unit": 0.1733}, {"refs": "U2", "qty": 1, "value": "TM1637 (TA2007) LED driver", "package": "SOP-20 (300 mil)", "lcsc": "C5337160", "mfr_pn": "TM1637(TA2007)", "maker": "Titan Micro", "side": "Back", "production": "fit", "unit": 0.1911}, {"refs": "U3", "qty": 1, "value": "78M05 5 V regulator", "package": "TO-252-2 (DPAK)", "lcsc": "C347278", "mfr_pn": "78M05", "maker": "UMW", "side": "Back", "production": "fit", "unit": 0.0503}, {"refs": "F1", "qty": 1, "value": "PTC 200 mA hold, 30 V", "package": "1206", "lcsc": "C69680", "mfr_pn": "nSMD020-30V", "maker": "TECHFUSE", "side": "Back", "production": "fit", "unit": 0.0298}, {"refs": "D1", "qty": 1, "value": "B5819W Schottky 40 V 1 A", "package": "SOD-123", "lcsc": "C8598", "mfr_pn": "B5819W SL", "maker": "JSCJ", "side": "Back", "production": "fit", "unit": 0.0123}, {"refs": "D2", "qty": 1, "value": "SMAJ15A TVS 15 V", "package": "SMA (DO-214AC)", "lcsc": "C113958", "mfr_pn": "SMAJ15A", "maker": "MDD", "side": "Back", "production": "fit", "unit": 0.0329}, {"refs": "D3", "qty": 1, "value": "BAT54S dual Schottky", "package": "SOT-23", "lcsc": "C19726", "mfr_pn": "BAT54SLT1G", "maker": "onsemi", "side": "Back", "production": "fit", "unit": 0.0105}, {"refs": "R1 R2", "qty": 2, "value": "10 k\u03a9 1%", "package": "0603", "lcsc": "C25804", "mfr_pn": "0603WAF1002T5E", "maker": "UNI-ROYAL", "side": "Back", "production": "fit", "unit": 0.001}, {"refs": "R3", "qty": 1, "value": "470 \u03a9 1% 125 mW", "package": "0805", "lcsc": "C17710", "mfr_pn": "0805W8F4700T5E", "maker": "UNI-ROYAL", "side": "Back", "production": "fit", "unit": 0.0024}, {"refs": "C1", "qty": 1, "value": "1 \u00b5F 50 V X5R", "package": "0603", "lcsc": "C15849", "mfr_pn": "CL10A105KB8NNNC", "maker": "Samsung", "side": "Back", "production": "fit", "unit": 0.0077}, {"refs": "C2 C3", "qty": 2, "value": "10 \u00b5F 25 V X5R", "package": "0805", "lcsc": "C15850", "mfr_pn": "CL21A106KAYNNNE", "maker": "Samsung", "side": "Back", "production": "fit", "unit": 0.0155}, {"refs": "C4", "qty": 1, "value": "47 \u00b5F 10 V X5R", "package": "1206", "lcsc": "C96123", "mfr_pn": "CL31A476MPHNNNE", "maker": "Samsung", "side": "Back", "production": "fit", "unit": 0.0479}, {"refs": "C5 C6", "qty": 2, "value": "100 nF 50 V X7R", "package": "0603", "lcsc": "C14663", "mfr_pn": "CC0603KRX7R9BB104", "maker": "YAGEO", "side": "Back", "production": "fit", "unit": 0.0023}, {"refs": "C7 C8", "qty": 2, "value": "100 pF 50 V C0G", "package": "0603", "lcsc": "C14858", "mfr_pn": "CL10C101JB8NNNC", "maker": "Samsung", "side": "Back", "production": "fit", "unit": 0.0043}], "mcu": {"1": ["PD4", null], "2": ["PD5 USART TX (single-wire)", "DATA_MCU"], "3": ["PD6", null], "4": ["PD7/NRST", "NRST"], "5": ["PA1", null], "6": ["PA2", null], "7": ["VSS", "GND"], "8": ["PD0", null], "9": ["VDD", "+5V"], "10": ["PC0", null], "11": ["PC1", "TM_DIO"], "12": ["PC2", "TM_CLK"], "13": ["PC3", null], "14": ["PC4", null], "15": ["PC5", null], "16": ["PC6", null], "17": ["PC7", null], "18": ["PD1/SWIO", "SWIO"], "19": ["PD2", null], "20": ["PD3", null]}, "tm": {"1": ["GND", "GND"], "2": ["SEG1", "SEG_A"], "3": ["SEG2", "SEG_B"], "4": ["SEG3", "SEG_C"], "5": ["SEG4", "SEG_D"], "6": ["SEG5", "SEG_E"], "7": ["SEG6", "SEG_F"], "8": ["SEG7", "SEG_G"], "9": ["SEG8", "SEG_DP"], "10": ["GRID6", "DIG6"], "11": ["GRID5", "DIG5"], "12": ["GRID4", "DIG4"], "13": ["GRID3", "DIG3"], "14": ["GRID2", "DIG2"], "15": ["GRID1", "DIG1"], "16": ["VDD", "+5V"], "17": ["DIO", "TM_DIO"], "18": ["CLK", "TM_CLK"], "19": ["K1", null], "20": ["K2", null]}, "cost_prod": 1.224, "cost_proto": 1.441};
+const B=D.board, W=B.w, H=B.h;
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const PARTS=D.parts.map(p=>({ref:p[0],val:p[1],pkg:p[2],side:p[3],x:p[4],y:p[5],rot:p[6],fw:p[7],fh:p[8],ht:p[9],lcsc:p[10],mpn:p[11],maker:p[12],note:p[13],prod:p[14]}));
+const P=r=>PARTS.find(p=>p.ref===r);
+const dims=p=>p.rot%180?[p.fh,p.fw]:[p.fw,p.fh];
+
+// ---------- facts ----------
+const thickProd=8.0+B.t+2.6, thickProto=8.0+8.5+B.t+2.6;
+$('facts').innerHTML=[
+ [`${W.toFixed(1)} × ${H.toFixed(1)} mm`,`board (${(W/10).toFixed(2)} × ${(H/10).toFixed(2)} cm), ${B.t} mm thick`],
+ [`${thickProd.toFixed(1)} mm`,`total thickness, production (displays soldered)`],
+ [`${thickProto.toFixed(1)} mm`,`total thickness, prototype (displays in sockets)`],
+ ['+12 V · GND · DATA','3 gold contact pads on the back'],
+ [`$${D.cost_prod.toFixed(2)}`,`parts per label at 1,000 pcs (production), LCSC`],
+ [`${PARTS.filter(p=>p.prod==='fit').length} parts`,`+ 4 sockets for the prototype`]
+].map(([b,s])=>`<div class="fact"><b>${b}</b><span>${s}</span></div>`).join('');
+
+// ---------- helpers for 2D drawings ----------
+const fmt=v=>(+v).toFixed(2).replace(/\.00$/,'');
+function dimH(x1,x2,y,label,col){col=col||'var(--muted)';return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width=".18" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${(x1+x2)/2}" y="${y-0.8}" font-size="1.9" text-anchor="middle" fill="${col}" font-family="IBM Plex Mono, monospace">${label}</text>`}
+function dimV(y1,y2,x,label,col){col=col||'var(--muted)';return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${col}" stroke-width=".18" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${x-0.9}" y="${(y1+y2)/2}" font-size="1.9" text-anchor="middle" fill="${col}" font-family="IBM Plex Mono, monospace" transform="rotate(-90 ${x-0.9} ${(y1+y2)/2})">${label}</text>`}
+const defs=`<defs><marker id="ar" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0,0 L6,3 L0,6 z" fill="var(--muted)"/></marker></defs>`;
+const boardRect=()=>`<rect x="0" y="0" width="${W}" height="${H}" rx="${B.corner}" fill="var(--pcb)" stroke="var(--pcb-edge)" stroke-width=".3"/>`;
+const txt=(x,y,s,size,fill,anchor)=>`<text x="${x}" y="${y}" font-size="${size||1.6}" fill="${fill||'#fff'}" text-anchor="${anchor||'middle'}" font-family="IBM Plex Mono, monospace">${s}</text>`;
+
+// ---------- front view ----------
+(function(){
+ let s=defs+boardRect();
+ for(const ds of ['DS1','DS2']){const p=P(ds);const x0=p.x-p.fw/2,y0=p.y-p.fh/2;
+  s+=`<rect x="${x0}" y="${y0}" width="${p.fw}" height="${p.fh}" rx=".5" fill="#0d0d0e" stroke="#3a3a40" stroke-width=".2" opacity=".93"/>`;
+  for(let d=0;d<3;d++){const cx=x0+12.53*(d+.5);s+=`<text x="${cx}" y="${p.y+5.2}" font-size="14" fill="#ff3b2b" text-anchor="middle" font-family="IBM Plex Mono, monospace" opacity=".85" font-style="italic">8</text><circle cx="${cx+4.6}" cy="${p.y+6.2}" r=".55" fill="#ff3b2b"/>`}
+  s+=txt(p.x,y0-1.2,`${ds}  SP410561N  (digits ${ds==='DS1'?'1–3':'4–6'})`,1.7,'var(--fg)');
+  for(const [n,x,y] of D.ds_pins[ds]){s+=n===1?`<rect x="${x-.85}" y="${y-.85}" width="1.7" height="1.7" fill="var(--copper)"/>`:`<circle cx="${x}" cy="${y}" r=".85" fill="var(--copper)"/>`;s+=`<circle cx="${x}" cy="${y}" r=".5" fill="#111"/>`;
+   const f=D.disp_pin[n];s+=txt(x,y+(n<=6?2.6:-1.6),`${n}`,1.1,'#ffd27a');}
+ }
+ s+=dimH(0,W,H+5,`${fmt(W)} mm`)+dimV(0,H,-4,`${fmt(H)} mm`);
+ const d1=P('DS1'),d2=P('DS2');
+ s+=dimH(d1.x-d1.fw/2,d2.x+d2.fw/2,H+9.5,'75.20 mm (both displays)');
+ s+=dimH(0,d1.x-d1.fw/2,-3,'5.40');
+ s+=dimV(d1.y-d1.fh/2,d1.y+d1.fh/2,W+4,'19.00');
+ s+=dimV(D.ds_pins.DS1[6][2],D.ds_pins.DS1[0][2],W+9,'15.24 rows');
+ s+=dimH(D.ds_pins.DS1[0][1],D.ds_pins.DS1[5][1],-8,'12.70 (5 × 2.54)');
+ s+=txt(W/2,-12,'FRONT VIEW · origin top-left · pin numbers in yellow · DP (decimal point) bottom-right of each digit',1.8,'var(--muted)');
+ $('svgFront').innerHTML=s;
+})();
+
+// ---------- back view ----------
+(function(){
+ let s=defs+boardRect();
+ const [kx1,ky1,kx2,ky2]=D.keepout;
+ s+=`<rect x="${kx1}" y="${ky1}" width="${kx2-kx1}" height="${ky2-ky1}" fill="none" stroke="#d9dde3" stroke-width=".25" stroke-dasharray="1 .7"/>`+txt((kx1+kx2)/2,ky1-0.8,'KEEP-OUT: tap presses here',1.3,'#e8ecf0');
+ // display pin tails (mirrored)
+ for(const ds of ['DS1','DS2'])for(const [n,x,y] of D.ds_pins[ds]){const xb=W-x;s+=`<circle cx="${xb}" cy="${y}" r=".85" fill="var(--copper)"/><circle cx="${xb}" cy="${y}" r=".45" fill="#bbb"/>`}
+ s+=txt(W-24.2,1.9,'DS1 pins (behind)',1.2,'#ffd27a')+txt(W-61.8,1.9,'DS2 pins (behind)',1.2,'#ffd27a');
+ for(const p of PARTS.filter(p=>p.side==='B')){const [w,h]=dims(p);
+  s+=`<rect x="${p.x-w/2}" y="${p.y-h/2}" width="${w}" height="${h}" rx=".25" fill="#2b2f36" stroke="#e8ecf0" stroke-width=".15"/>`;
+  s+=txt(p.x,p.y+.55,p.ref,Math.min(1.5,Math.max(.9,Math.min(w,h)*.55)),'#fff');
+  // pin-1 dot for ICs
+  if(/^U/.test(p.ref)&&p.ref!=='U3'){const [w0,h0]=[p.fw,p.fh];let px=-w0/2+.7,py=h0/2-.7;if(p.rot===90){[px,py]=[py,-px];}s+=`<circle cx="${p.x+px}" cy="${p.y+py}" r=".35" fill="#ffd27a"/>`}
+  if(p.ref==='U3'){s+=txt(p.x-2.29,p.y+4.4,'IN',.9,'#ffd27a')+txt(p.x+2.29,p.y+4.4,'OUT',.9,'#ffd27a')+txt(p.x,p.y-3,'tab=GND',.9,'#ffd27a')}
+ }
+ for(const [ref,net,x,y,w,h] of D.contacts){s+=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx=".4" fill="#d4af37" stroke="#8a6d12" stroke-width=".15"/>`+txt(x,y+h/2+1.9,net==='+12V_IN'?'+12V':net,1.4,'#fff')+txt(x,y-h/2-.6,ref,1.1,'#ffd27a')}
+ for(const [ref,x,y,d] of D.holes){s+=`<circle cx="${x}" cy="${y}" r="${d/2}" fill="var(--bg)" stroke="#e8ecf0" stroke-width=".15"/>`+txt(x,y+d/2+1.6,`${ref} Ø${d}`,1.1,'#fff')}
+ for(const [ref,net,x,y,d] of D.testpads){s+=`<circle cx="${x}" cy="${y}" r="${d/2}" fill="#d4af37"/>`+txt(x,y-1.1,`${ref}`,.9,'#ffd27a')+txt(x,y+1.9,net,.85,'#fff')}
+ s+=txt(W/2,H-1.2,'ESL-LED6 Rev A',1.3,'#e8ecf0');
+ // dimensions for pads and holes
+ const pads=D.contacts, holes=D.holes;
+ s+=dimH(0,pads[0][2],H+4,`${fmt(pads[0][2])} to +12V pad`);
+ s+=dimH(pads[0][2],pads[2][2],H+8,'2 × 5.00 pitch');
+ s+=dimH(holes[0][1],pads[0][2],-3,`${fmt(pads[0][2]-holes[0][1])}`);
+ s+=dimH(pads[2][2],holes[1][1],-3,`${fmt(holes[1][1]-pads[2][2])}`);
+ s+=dimV(pads[1][3]-pads[1][5]/2,pads[1][3]+pads[1][5]/2,W+4,'6.00');
+ s+=dimV(0,12.5,W+8.5,'12.50');
+ s+=txt(W/2,-11,'BACK VIEW · looking at the back · origin top-left · X(back) = 86.0 − X(front)',1.8,'var(--muted)');
+ $('svgBack').innerHTML=s;
+})();
+
+// ---------- side view ----------
+(function(){
+ let s=defs; const base=20;
+ // production (left half label) and prototype (right) shown as two stacks
+ const draw=(x0,label,proto)=>{let o='';const len=40;
+  o+=`<rect x="${x0}" y="${base}" width="${len}" height="${B.t}" fill="var(--pcb)"/>`;
+  const sock=proto?8.5:0;
+  if(proto)o+=`<rect x="${x0+6}" y="${base-sock}" width="2.5" height="${sock}" fill="#222"/><rect x="${x0+21.24}" y="${base-sock}" width="2.5" height="${sock}" fill="#222"/>`;
+  o+=`<rect x="${x0+3}" y="${base-sock-8}" width="${len-6}" height="8" fill="#0d0d0e"/>`;
+  o+=`<rect x="${x0+4}" y="${base+B.t}" width="6.6" height="2.4" fill="#555"/><rect x="${x0+14}" y="${base+B.t}" width="10.3" height="2.6" fill="#555"/><rect x="${x0+28}" y="${base+B.t}" width="3" height=".05" fill="#d4af37" stroke="#d4af37" stroke-width=".3"/>`;
+  const top=base-sock-8, bot=base+B.t+2.6;
+  o+=dimV(top,base,x0-2,`${(sock+8).toFixed(1)}`);
+  o+=dimV(base,base+B.t,x0+len+2,'1.6');
+  o+=dimV(top,bot,x0+len+6.5,`${(bot-top).toFixed(1)} mm total`);
+  o+=txt(x0+len/2,top-1.5,label,1.7,'var(--fg)');
+  o+=txt(x0+19,base+B.t+4.5,'back parts ≤ 2.6 mm',1.2,'var(--muted)');
+  return o};
+ s+=draw(2,'PRODUCTION: displays soldered',false)+draw(66,'PROTOTYPE: displays in 8.5 mm sockets',true);
+ $('svgSide').innerHTML=s;
+})();
+
+// ---------- contact interface ----------
+(function(){
+ const g=D.contacts[1]; let s=defs;
+ s+=`<rect x="-15" y="-7" width="30" height="14" rx="1" fill="var(--pcb)" opacity=".9"/>`;
+ for(const [ref,net,x,y,w,h] of D.contacts){const rx=x-g[2];s+=`<rect x="${rx-w/2}" y="${-h/2}" width="${w}" height="${h}" rx=".4" fill="#d4af37"/>`+txt(rx,h/2+1.6,net==='+12V_IN'?'+12V':net,1.2,'var(--fg)')}
+ for(const [ref,x,y,d] of D.holes){const rx=x-g[2];s+=`<circle cx="${rx}" cy="0" r="${d/2}" fill="var(--bg)" stroke="var(--fg)" stroke-width=".12"/>`+txt(rx,-d/2-.7,`Ø${d}`,1.1,'var(--fg)')}
+ s+=dimH(D.holes[0][1]-g[2],0,-8.5,`${fmt(g[2]-D.holes[0][1])}`)+dimH(0,D.holes[1][1]-g[2],-8.5,`${fmt(D.holes[1][1]-g[2])}`);
+ s+=txt(0,10.8,'Back view, origin = centre of GND pad',1.2,'var(--muted)');
+ $('svgIf').innerHTML=s;
+ $('ifList').innerHTML=[
+  'Three pads in a row, 5.00 mm pitch, each 3.0 × 6.0 mm, ENIG gold. Order (back view, left to right): +12V, GND, DATA.',
+  `Key hole H1 Ø3.0 mm, ${fmt(g[2]-D.holes[0][1])} mm left of GND centre. Key hole H2 Ø2.2 mm, ${fmt(D.holes[1][1]-g[2])} mm right of GND centre.`,
+  'Tap: 3 spring pins (LCSC C2826549, 2 mm, 36 V / 1.5 A) at the same 5.00 mm pitch; pegs Ø2.8 and Ø2.0 at the hole positions. Turned 180°, the pegs hit the board, so the label only fits one way.',
+  'GND is in the middle: a flipped label would only swap +12V and DATA, and D1/R3/D3 protect against that.',
+  'Pad centres are on the board centre line (12.50 mm from the top edge).'
+ ].map(t=>`<li>${t}</li>`).join('');
+})();
+
+// ---------- schematic ----------
+(function(){
+ let s=`<rect x="0" y="0" width="1200" height="860" fill="var(--surface)"/>`;
+ const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.size||12}" fill="${o.fill||'var(--fg)'}" text-anchor="${o.a||'start'}" font-family="IBM Plex Mono, monospace" font-weight="${o.w||400}">${t}</text>`;
+ const netcol=n=>/12V|V12/.test(n)?'var(--pwr)':n==='+5V'?'#d0701c':n==='GND'?'var(--gnd)':/DATA|SWIO|NRST/.test(n)?'var(--data)':'var(--accent)';
+ const L=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'var(--fg)'}" stroke-width="1.6"/>`;
+ const NL=(x,y,n,a)=>`<text x="${x}" y="${y+4}" font-size="11.5" fill="${netcol(n)}" text-anchor="${a||'start'}" font-family="IBM Plex Mono, monospace" font-weight="600">${n}</text>`;
+ const gnd=(x,y)=>`${L(x,y,x,y+8)}<line x1="${x-8}" y1="${y+8}" x2="${x+8}" y2="${y+8}" stroke="var(--fg)" stroke-width="1.6"/><line x1="${x-5}" y1="${y+11}" x2="${x+5}" y2="${y+11}" stroke="var(--fg)" stroke-width="1.6"/><line x1="${x-2}" y1="${y+14}" x2="${x+2}" y2="${y+14}" stroke="var(--fg)" stroke-width="1.6"/>`;
+ const box=(x,y,w,h,ref,val)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="var(--fg)" stroke-width="1.6" rx="3"/>`+T(x+w/2,y-16,ref,{a:'middle',w:700})+T(x+w/2,y-4,val,{a:'middle',size:10.5,fill:'var(--muted)'});
+ const two=(x,y,ref,val,vert)=>vert?`<rect x="${x-7}" y="${y}" width="14" height="30" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/>`+T(x+11,y+12,ref,{w:700,size:11})+T(x+11,y+25,val,{size:10,fill:'var(--muted)'}):`<rect x="${x}" y="${y-7}" width="30" height="14" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/>`+T(x+15,y-12,ref,{a:'middle',w:700,size:11})+T(x+15,y+22,val,{a:'middle',size:10,fill:'var(--muted)'});
+ const section=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="6 4" rx="6"/>`+T(x+10,y+18,t,{size:11,fill:'var(--muted)',w:600});
+ // --- section 1: contacts + power
+ s+=section(16,16,560,250,'1 · CONTACTS AND POWER');
+ for(const [r,n,y] of [['P1','+12V_IN',70],['P2','GND',120],['P3','DATA',170]]){s+=`<rect x="40" y="${y-10}" width="20" height="20" fill="#d4af37" stroke="#8a6d12"/>`+T(50,y-14,r,{a:'middle',size:10.5,w:700})+L(60,y,88,y)+NL(92,y,n)}
+ // row A: +12V_IN -> F1 -> V12_F (D2) -> D1 -> V12_P (C1, C2)
+ s+=NL(200,90,'+12V_IN')+L(262,90,280,90)+two(280,90,'F1','PTC 200mA')+L(310,90,350,90)+`<circle cx="350" cy="90" r="3" fill="var(--fg)"/>`+T(342,108,'V12_F',{size:10.5,fill:'var(--pwr)',a:'end',w:600});
+ s+=L(350,90,350,118)+two(350,118,'D2','SMAJ15A',true)+gnd(350,148);
+ s+=L(350,90,380,90)+`<polygon points="380,82 380,98 394,90" fill="var(--fg)"/><line x1="395" y1="82" x2="395" y2="98" stroke="var(--fg)" stroke-width="1.8"/>`+T(388,74,'D1 B5819W',{a:'middle',size:10.5,w:700})+L(395,90,520,90)+`<circle cx="440" cy="90" r="3" fill="var(--fg)"/><circle cx="500" cy="90" r="3" fill="var(--fg)"/>`+NL(528,90,'V12_P');
+ s+=L(440,90,440,116)+two(440,116,'C1','1µF 50V',true)+gnd(440,146);
+ s+=L(500,90,500,116)+two(500,116,'C2','10µF 25V',true)+gnd(500,146);
+ // row B: V12_P -> U3 78M05 -> +5V (C3)
+ s+=NL(200,204,'V12_P')+L(250,204,290,204)+box(290,184,110,44,'U3','78M05 (TO-252)')+T(296,208,'1 IN',{size:10})+T(394,208,'OUT 3',{size:10,a:'end'})+gnd(345,228)+T(352,240,'tab',{size:9.5,fill:'var(--muted)'});
+ s+=L(400,204,460,204)+`<circle cx="460" cy="204" r="3" fill="var(--fg)"/>`+L(460,204,500,204)+NL(504,204,'+5V')+L(460,204,460,214)+two(460,214,'C3','10µF',true)+gnd(460,244);
+ // --- section 2: data line
+ s+=section(16,282,560,170,'2 · DATA LINE PROTECTION');
+ s+=NL(40,340,'DATA')+L(86,340,120,340)+two(120,340,'R3','470Ω 0805')+L(150,340,300,340)+`<circle cx="220" cy="340" r="3" fill="var(--fg)"/>`+NL(304,340,'DATA_MCU');
+ s+=L(220,340,220,376)+`<rect x="194" y="376" width="52" height="40" fill="none" stroke="var(--fg)" stroke-width="1.6" rx="3"/>`+T(220,393,'D3',{a:'middle',w:700,size:11})+T(220,407,'BAT54S',{a:'middle',size:9.5,fill:'var(--muted)'})+T(226,370,'3',{size:9.5,fill:'var(--muted)'});
+ s+=L(246,396,300,396)+NL(304,396,'+5V')+T(252,391,'2',{size:9.5,fill:'var(--muted)'})+L(194,396,160,396)+gnd(160,396)+T(184,391,'1',{size:9.5,fill:'var(--muted)'});
+ s+=T(40,440,'D3 clamps DATA_MCU between 0 V and 5 V; R3 limits the current if 12 V is forced onto DATA.',{size:10.5,fill:'var(--muted)'});
+ // generic IC with pin numbers above the stubs and net labels outside
+ const ic=(x,y,h,ref,val,leftPins,rightPins,map)=>{let o=box(x,y,150,h,ref,val);
+  leftPins.forEach((p,i)=>{const yy=y+15+i*29;const [nm,net]=map[p];o+=L(x-30,yy,x,yy)+T(x+5,yy+4,nm.split(' ')[0],{size:10})+T(x-15,yy-4,`${p}`,{size:9,a:'middle',fill:'var(--muted)'})+(net?NL(x-34,yy,net,'end'):T(x-34,yy+4,'NC',{size:10,a:'end',fill:'var(--muted)'}))});
+  rightPins.forEach((p,i)=>{const yy=y+15+i*29;const [nm,net]=map[p];o+=L(x+150,yy,x+180,yy)+T(x+145,yy+4,nm.split(' ')[0],{size:10,a:'end'})+T(x+165,yy-4,`${p}`,{size:9,a:'middle',fill:'var(--muted)'})+(net?NL(x+184,yy,net):T(x+184,yy+4,'NC',{size:10,fill:'var(--muted)'}))});
+  return o};
+ // --- section 3: MCU
+ s+=section(16,468,560,376,'3 · BRAIN: CH32V003F4P6 (U1, TSSOP-20)');
+ s+=ic(170,510,300,'U1','CH32V003F4P6',[1,2,3,4,5,6,7,8,9,10],[20,19,18,17,16,15,14,13,12,11],D.mcu);
+ s+=NL(470,700,'+5V')+L(500,708,500,716)+two(500,716,'C6','100nF',true)+gnd(500,746);
+ [['TP1','SWIO',560],['TP4','NRST',590],['TP2','+5V',620],['TP3','GND',650]].forEach(([r,n,y])=>{s+=`<circle cx="452" cy="${y}" r="7" fill="#d4af37"/>`+T(464,y+4,`${r}  ${n}`,{size:10.5})});
+ s+=T(40,834,'PD5 is used in single-wire half-duplex UART mode (open-drain). Unused pins: leave unconnected.',{size:10.5,fill:'var(--muted)'});
+ // --- section 4: TM1637
+ s+=section(596,16,588,430,'4 · LED DRIVER: TM1637 (U2, SOP-20)');
+ s+=ic(820,60,300,'U2','TM1637 (TA2007)',[1,2,3,4,5,6,7,8,9,10],[20,19,18,17,16,15,14,13,12,11],D.tm);
+ s+=T(620,392,'R1 10k: +5V → TM_CLK      R2 10k: +5V → TM_DIO',{size:11});
+ s+=T(620,410,'C7 100pF: TM_CLK → GND    C8 100pF: TM_DIO → GND',{size:11});
+ s+=T(620,428,'C5 100nF + C4 47µF: +5V → GND, next to pin 16 (VDD)',{size:11});
+ // --- section 5: displays
+ s+=section(596,462,588,382,'5 · DISPLAYS: DS1 (digits 1–3), DS2 (digits 4–6), SP410561N common anode');
+ [640,920].forEach((x,k)=>{const ds=k?'DS2':'DS1',y=520;s+=box(x,y,110,290,ds,'SP410561N');
+  for(let n=1;n<=12;n++){const yy=y+14+(n-1)*23.5;const f=D.disp_pin[n];const net=f?(f.startsWith('DIG')?({DIG1:k?'DIG4':'DIG1',DIG2:k?'DIG5':'DIG2',DIG3:k?'DIG6':'DIG3'})[f]:'SEG_'+f):null;
+   s+=L(x+110,yy,x+138,yy)+T(x+105,yy+4,f||'—',{size:10,a:'end'})+T(x+124,yy-4,`${n}`,{size:9,a:'middle',fill:'var(--muted)'})+(net?NL(x+142,yy,net):T(x+142,yy+4,'no pin',{size:10,fill:'var(--muted)'}));}
+ });
+ $('svgSch').innerHTML=s;
+})();
+
+// ---------- tables ----------
+$('bom').innerHTML=D.bom.map(b=>`<tr class="${b.production==='fit'?'':'proto'}"><td class="mono">${b.refs}</td><td class="num">${b.qty}</td><td>${b.value}</td><td>${b.package}</td><td>${b.side}</td><td><a class="mono" href="https://www.lcsc.com/product-detail/${b.lcsc}.html">${b.lcsc}</a></td><td class="mono">${b.mfr_pn} <span class="muted">(${b.maker})</span></td><td class="num">${b.qty*5+(b.qty*5<20?2:10)}</td><td>${b.production==='fit'?'yes':b.production}</td></tr>`).join('')+
+ `<tr><td class="mono">P1 P2 P3</td><td class="num">3</td><td>Contact pads +12V / GND / DATA, 3.0 × 6.0 mm</td><td>PCB copper, ENIG</td><td>Back</td><td>—</td><td>part of the PCB</td><td></td><td>yes</td></tr>`+
+ `<tr><td class="mono">TP1–TP4</td><td class="num">4</td><td>Test pads SWIO, +5V, GND, NRST, Ø1.5 mm</td><td>PCB copper</td><td>Back</td><td>—</td><td>part of the PCB</td><td></td><td>yes</td></tr>`;
+$('costline').textContent=`Parts per board at 1,000 pcs (LCSC, 27 Nov 2026): $${D.cost_prod.toFixed(2)} production, $${D.cost_proto.toFixed(2)} prototype with sockets. Add PCB (~$0.09) and assembly.`;
+const orient=p=>{if(p.ref==='U3')return 'leads down, tab up; IN left, OUT right (looking at the back)';if(/^U/.test(p.ref))return p.rot===90?'pins 1–10 on the right side, pin 1 at the bottom':'pins 1–10 along the bottom, pin 1 at the left';if(p.ref.startsWith('DS'))return 'decimal points at the bottom right; pin 1 bottom-left';if(/^D[123]$/.test(p.ref))return p.ref==='D3'?'pin 1 (to GND) at the bottom':'band (cathode) at the top';if(p.ref.startsWith('J'))return 'pin 1 at the left';return '—'};
+$('place').innerHTML=PARTS.map(p=>`<tr class="${p.prod==='fit'?'':'proto'}"><td class="mono">${p.ref}</td><td>${p.side==='F'?'Front':'Back'}</td><td class="num">${p.x.toFixed(2)}</td><td class="num">${p.y.toFixed(2)}</td><td class="num">${p.rot}°</td><td>${orient(p)}</td></tr>`).join('')+
+ D.contacts.map(([r,n,x,y])=>`<tr><td class="mono">${r}</td><td>Back</td><td class="num">${x.toFixed(2)}</td><td class="num">${y.toFixed(2)}</td><td class="num">0°</td><td>contact pad ${n}</td></tr>`).join('')+
+ D.holes.map(([r,x,y,d])=>`<tr><td class="mono">${r}</td><td>Back</td><td class="num">${x.toFixed(2)}</td><td class="num">${y.toFixed(2)}</td><td class="num">—</td><td>non-plated hole Ø${d}</td></tr>`).join('')+
+ D.testpads.map(([r,n,x,y,d])=>`<tr><td class="mono">${r}</td><td>Back</td><td class="num">${x.toFixed(2)}</td><td class="num">${y.toFixed(2)}</td><td class="num">—</td><td>test pad ${n} Ø${d}</td></tr>`).join('');
+const nets={};D.netlist.forEach(([r,p,n,net])=>{(nets[net]=nets[net]||[]).push(`${r}.${p}`)});
+$('netcount').textContent=D.netlist.length;
+$('nets').innerHTML=Object.keys(nets).sort((a,b)=>a==='NC'?1:b==='NC'?-1:a.localeCompare(b)).map(n=>`<tr><td class="mono" style="white-space:nowrap">${n}</td><td class="mono">${nets[n].join('  ')}</td></tr>`).join('');
+
+// ---------- 3D ----------
+(function(){
+ const host=$('viewer');
+ if(!window.THREE||!THREE.OrbitControls){host.insertAdjacentHTML('beforeend','<p style="padding:16px" class="muted">3D view needs WebGL and the three.js library; the drawings below show the same design.</p>');return}
+ let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.insertAdjacentHTML('beforeend','<p style="padding:16px" class="muted">3D view not available on this device; the drawings below show the same design.</p>');return}
+ renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));host.prepend(renderer.domElement);
+ const scene=new THREE.Scene();
+ const cam=new THREE.PerspectiveCamera(32,1,1,2000);
+ const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.target.set(0,0,0);
+ scene.add(new THREE.AmbientLight(0xffffff,.55));const dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(60,80,120);scene.add(dl);const dl2=new THREE.DirectionalLight(0xffffff,.4);dl2.position.set(-60,-40,-120);scene.add(dl2);
+ const t=B.t;const wx=x=>x-W/2, wy=y=>H/2-y;
+ const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:.1});
+ const front=new THREE.Group(), back=new THREE.Group(), sockets=new THREE.Group(), displays=new THREE.Group();
+ // board with rounded corners
+ const sh=new THREE.Shape();const r=B.corner;sh.moveTo(-W/2+r,-H/2);sh.lineTo(W/2-r,-H/2);sh.quadraticCurveTo(W/2,-H/2,W/2,-H/2+r);sh.lineTo(W/2,H/2-r);sh.quadraticCurveTo(W/2,H/2,W/2-r,H/2);sh.lineTo(-W/2+r,H/2);sh.quadraticCurveTo(-W/2,H/2,-W/2,H/2-r);sh.lineTo(-W/2,-H/2+r);sh.quadraticCurveTo(-W/2,-H/2,-W/2+r,-H/2);
+ for(const [ref,xb,y,d] of D.holes){const h=new THREE.Path();h.absarc(wx(W-xb),wy(y),d/2,0,Math.PI*2,true);sh.holes.push(h)}
+ const bg=new THREE.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false});bg.translate(0,0,-t/2);
+ scene.add(new THREE.Mesh(bg,mat(0x1d6b3c)));
+ // display faces
+ const faceTex=(digits,dpIdx)=>{const c=document.createElement('canvas');c.width=752;c.height=380;const g=c.getContext('2d');g.fillStyle='#0b0b0c';g.fillRect(0,0,752,380);
+  const seg=(x,y,on)=>{g.fillStyle=on?'#ff3b2b':'#2a1714';};const FONT={'0':0x3F,'1':0x06,'2':0x5B,'3':0x4F,'4':0x66,'5':0x6D,'6':0x7D,'7':0x07,'8':0x7F,'9':0x6F};
+  digits.forEach((ch,i)=>{const cx=125+i*251,cy=190,hh=284,w=150,th=30;const v=FONT[ch];g.save();g.translate(cx,cy);g.transform(1,0,-0.14,1,0,0);
+   const R=(x,y,ww,hh2,b)=>{g.fillStyle=(v>>b)&1?'#ff3b2b':'#2a1714';g.fillRect(x,y,ww,hh2)};
+   R(-w/2+th*.6,-hh/2,w-th*1.2,th,0);R(w/2-th,-hh/2+th*.6,th,hh/2-th*.9,1);R(w/2-th,th*.3,th,hh/2-th*.9,2);R(-w/2+th*.6,hh/2-th,w-th*1.2,th,3);R(-w/2,th*.3,th,hh/2-th*.9,4);R(-w/2,-hh/2+th*.6,th,hh/2-th*.9,5);R(-w/2+th*.6,-th/2,w-th*1.2,th,6);
+   g.fillStyle=i===dpIdx?'#ff3b2b':'#2a1714';g.beginPath();g.arc(w/2+th*.9,hh/2-th/2,th*.55,0,7);g.fill();g.restore()});
+  const tx=new THREE.CanvasTexture(c);return tx};
+ const dsFace={DS1:faceTex(['1','2','9'],-1),DS2:faceTex(['9','5','0'],0)};
+ for(const ds of ['DS1','DS2']){const p=P(ds);const geo=new THREE.BoxGeometry(p.fw,p.fh,p.ht);
+  const mats=[mat(0x111114),mat(0x111114),mat(0x111114),mat(0x111114),new THREE.MeshStandardMaterial({map:dsFace[ds],roughness:.5}),mat(0x111114)];
+  const m=new THREE.Mesh(geo,mats);m.position.set(wx(p.x),wy(p.y),0);m.userData.base=p.ht/2;displays.add(m)}
+ for(const j of ['J2','J3','J4','J5']){const p=P(j);const m=new THREE.Mesh(new THREE.BoxGeometry(p.fw,p.fh,p.ht),mat(0x1a1a1d));m.position.set(wx(p.x),wy(p.y),t/2+p.ht/2);sockets.add(m)}
+ front.add(displays,sockets);
+ // pin tails on back
+ const pinG=new THREE.CylinderGeometry(.3,.3,1.4,10);pinG.rotateX(Math.PI/2);
+ for(const ds of ['DS1','DS2'])for(const [n,x,y] of D.ds_pins[ds]){const m=new THREE.Mesh(pinG,mat(0xc9c9c9));m.position.set(wx(x),wy(y),-t/2-.7);back.add(m);const pad=new THREE.Mesh(new THREE.CylinderGeometry(.85,.85,.04,16).rotateX(Math.PI/2),mat(0xc8a03a));pad.position.set(wx(x),wy(y),-t/2-.02);back.add(pad);const pf=pad.clone();pf.position.z=t/2+.02;scene.add(pf)}
+ // back parts
+ const colOf=p=>p.ref.startsWith('U')?0x1c1c20:p.ref.startsWith('C')?0xc9a66b:p.ref.startsWith('R')?0x222226:p.ref==='F1'?0x8a5a2b:0x2a2a2e;
+ for(const p of PARTS.filter(p=>p.side==='B')){let [w,h]=dims(p);const xf=W-p.x;
+  if(p.ref==='U3'){const tab=new THREE.Mesh(new THREE.BoxGeometry(6.6,6.1,p.ht),mat(0x1c1c20));tab.position.set(wx(xf),wy(p.y-1.2),-t/2-p.ht/2);back.add(tab);const met=new THREE.Mesh(new THREE.BoxGeometry(5.4,1.4,.3),mat(0xbfbfbf));met.position.set(wx(xf),wy(p.y-4.6),-t/2-.15);back.add(met);for(const dx of [-2.29,2.29]){const l=new THREE.Mesh(new THREE.BoxGeometry(.8,2.6,.4),mat(0xbfbfbf));l.position.set(wx(xf-dx),wy(p.y+3.6),-t/2-.2);back.add(l)}continue}
+  const body=/^U/.test(p.ref)?[p.rot?w-2.6:w,p.rot?h:h-2.6]:[w,h];
+  const m=new THREE.Mesh(new THREE.BoxGeometry(body[0],body[1],p.ht),mat(colOf(p)));m.position.set(wx(xf),wy(p.y),-t/2-p.ht/2);back.add(m);
+  if(/^U[12]$/.test(p.ref)){const n=10,pitch=p.ref==='U1'?.65:1.27;for(let i=0;i<n;i++)for(const sgn of [-1,1]){const o=(i-(n-1)/2)*pitch;const lead=new THREE.Mesh(new THREE.BoxGeometry(p.rot?1.2:.35,p.rot?.35:1.2,.25),mat(0xbfbfbf));
+   if(p.rot)lead.position.set(wx(xf)+sgn*(w/2-0.6),wy(p.y)+o,-t/2-.13);else lead.position.set(wx(xf)+o,wy(p.y)+sgn*(h/2-0.6),-t/2-.13);back.add(lead)}}}
+ for(const [ref,net,xb,y,w,h] of D.contacts){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.06),new THREE.MeshStandardMaterial({color:0xd4af37,metalness:.8,roughness:.25}));m.position.set(wx(W-xb),wy(y),-t/2-.03);back.add(m)}
+ for(const [ref,net,xb,y,d] of D.testpads){const m=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,.05,16).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0xd4af37,metalness:.8,roughness:.3}));m.position.set(wx(W-xb),wy(y),-t/2-.03);back.add(m)}
+ scene.add(front,back);
+ let proto=true,explode=false;
+ const layout=()=>{sockets.visible=proto;displays.children.forEach(m=>{m.position.z=t/2+(proto?8.5:0)+m.userData.base+(explode?18:0)});sockets.children.forEach(m=>m.position.z=t/2+P('J2').ht/2+(explode?9:0));back.position.z=explode?-10:0};
+ layout();
+ const views={iso:[70,-85,95],front:[0,0,150],back:[0,0,-150],side:[0,-150,4]};
+ const setView=v=>{const [x,y,z]=views[v];cam.position.set(x,y,z);cam.up.set(0,v==='side'?0:1,v==='side'?1:0);ctl.target.set(0,0,v==='side'?0:0);ctl.update()};
+ setView('iso');
+ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));setView(b.dataset.view)}));
+ $('bProto').addEventListener('click',e=>{proto=!proto;e.currentTarget.setAttribute('aria-pressed',String(proto));e.currentTarget.textContent=proto?'Prototype: displays in sockets':'Production: displays soldered';layout()});
+ $('bExplode').addEventListener('click',e=>{explode=!explode;e.currentTarget.setAttribute('aria-pressed',String(explode));layout()});
+ const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ new ResizeObserver(resize).observe(host);resize();
+ (function loop(){ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop)})();
+})();
+</script>

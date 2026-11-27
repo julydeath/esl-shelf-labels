@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1364" width="1200" height="1364" font-family="Helvetica,Arial,sans-serif">
+<rect width="1200" height="1364" fill="#f7f7f5"/>
+<text x="600.0" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#111">Label PCB options: same left half, different display</text>
+<text x="600.0" y="54" text-anchor="middle" font-size="13" fill="#555">Costs: parts + PCB + assembly per label at about 1,000 pcs, ₹88 = $1, rough (see docs/LABEL-OPTIONS.md). Pins are the plan; check datasheets before the real schematic.</text>
+<rect x="16" y="70" width="1168" height="300" rx="14" fill="#fff" stroke="#ddd"/>
+<text x="36" y="100" font-size="18" font-weight="700" fill="#111">1A. Cheapest: 6 LED digits (numbers only)</text>
+<text x="36" y="120" font-size="13" fill="#555">Bright, readable from far; always uses power. What the client picked for the PoC.</text>
+<text x="1164" y="100" text-anchor="end" font-size="15" font-weight="700" fill="#2f7d32">≈ ₹110–160</text>
+<rect x="36" y="140" width="150" height="92" rx="9" fill="#f3f3f0" stroke="#8a8a84" stroke-width="2"/>
+<rect x="36" y="140" width="150" height="26" rx="9" fill="#8a8a84"/><rect x="36" y="154" width="150" height="12" fill="#8a8a84"/>
+<text x="111.0" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Cable IN</text>
+<text x="46" y="184" font-size="12" fill="#222">A, B (data)</text>
+<text x="46" y="201" font-size="12" fill="#222">+12V, GND (power)</text>
+<text x="46" y="218" font-size="12" fill="#222">e.g. 4-pin JST / RJ11</text>
+<rect x="36" y="252" width="150" height="92" rx="9" fill="#f3f3f0" stroke="#8a8a84" stroke-width="2"/>
+<rect x="36" y="252" width="150" height="26" rx="9" fill="#8a8a84"/><rect x="36" y="266" width="150" height="12" fill="#8a8a84"/>
+<text x="111.0" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Cable OUT</text>
+<text x="46" y="296" font-size="12" fill="#222">same 4 wires,</text>
+<text x="46" y="313" font-size="12" fill="#222">to the next label</text>
+<text x="46" y="330" font-size="12" fill="#222">(daisy chain)</text>
+<line x1="111" y1="232" x2="111" y2="252" stroke="#111" stroke-width="2.5"/>
+<rect x="250" y="140" width="160" height="92" rx="9" fill="#fafaf8" stroke="#c62828" stroke-width="2"/>
+<rect x="250" y="140" width="160" height="26" rx="9" fill="#c62828"/><rect x="250" y="154" width="160" height="12" fill="#c62828"/>
+<text x="330.0" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Power</text>
+<text x="260" y="184" font-size="12" fill="#222">LDO 12V to 5V</text>
+<text x="260" y="201" font-size="12" fill="#222">e.g. HT7533 / HT7550</text>
+<text x="260" y="218" font-size="12" fill="#222">+ 2 caps</text>
+<line x1="186" y1="180" x2="250" y2="180" stroke="#c62828" stroke-width="2.5"/>
+<text x="218.0" y="174.0" text-anchor="middle" font-size="11" fill="#c62828" font-weight="600">+12V, GND</text>
+<rect x="250" y="252" width="160" height="92" rx="9" fill="#fafaf8" stroke="#7b1fa2" stroke-width="2"/>
+<rect x="250" y="252" width="160" height="26" rx="9" fill="#7b1fa2"/><rect x="250" y="266" width="160" height="12" fill="#7b1fa2"/>
+<text x="330.0" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">RS-485: SIT3088</text>
+<text x="260" y="296" font-size="12" fill="#222">1/8 load: 256 per cable</text>
+<text x="260" y="313" font-size="12" fill="#222">+ TVS diode on A/B</text>
+<text x="260" y="330" font-size="12" fill="#222">(120 Ω only at ends)</text>
+<line x1="186" y1="290" x2="250" y2="290" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="218.0" y="284.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">A, B</text>
+<rect x="460" y="160" width="180" height="168" rx="9" fill="#fafaf8" stroke="#1f5fbf" stroke-width="2"/>
+<rect x="460" y="160" width="180" height="26" rx="9" fill="#1f5fbf"/><rect x="460" y="174" width="180" height="12" fill="#1f5fbf"/>
+<text x="550.0" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">CH32V003F4P6</text>
+<text x="470" y="204" font-size="12" fill="#222">32-bit, 48 MHz, ₹12</text>
+<text x="470" y="221" font-size="12" fill="#222">16 KB flash, 2 KB RAM</text>
+<text x="470" y="238" font-size="12" fill="#222">runs at 5 V</text>
+<text x="470" y="255" font-size="12" fill="#222">UART: PD5 TX, PD6 RX</text>
+<text x="470" y="272" font-size="12" fill="#222">DE+RE: PD4</text>
+<text x="470" y="289" font-size="12" fill="#222">program: PD1 (SWIO)</text>
+<line x1="410" y1="270" x2="460" y2="270" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="435.0" y="264.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">RO → RX</text>
+<line x1="410" y1="290" x2="460" y2="290" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="435.0" y="305.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">DI ← TX</text>
+<line x1="410" y1="318" x2="460" y2="318" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="435.0" y="333.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">DE+RE</text>
+<line x1="410" y1="186" x2="460" y2="186" stroke="#c62828" stroke-width="2.5"/>
+<text x="435.0" y="180.0" text-anchor="middle" font-size="11" fill="#c62828" font-weight="600">5V</text>
+<rect x="745" y="160" width="185" height="168" rx="9" fill="#fafaf8" stroke="#2f7d32" stroke-width="2"/>
+<rect x="745" y="160" width="185" height="26" rx="9" fill="#2f7d32"/><rect x="745" y="174" width="185" height="12" fill="#2f7d32"/>
+<text x="837.5" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">TM1637 LED driver</text>
+<text x="755" y="204" font-size="12" fill="#222">₹10, drives 6 digits</text>
+<text x="755" y="221" font-size="12" fill="#222">built-in brightness</text>
+<text x="755" y="238" font-size="12" fill="#222">no transistors needed</text>
+<text x="755" y="255" font-size="12" fill="#222">8 SEG + 6 GRID pins</text>
+<text x="755" y="272" font-size="12" fill="#222">only 2 wires to MCU</text>
+<line x1="640" y1="220" x2="745" y2="220" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="214.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">CLK ← PC2</text>
+<line x1="640" y1="260" x2="745" y2="260" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="254.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">DIO ↔ PC1</text>
+<rect x="970" y="160" width="200" height="168" rx="9" fill="#fafaf8" stroke="#e65100" stroke-width="2"/>
+<rect x="970" y="160" width="200" height="26" rx="9" fill="#e65100"/><rect x="970" y="174" width="200" height="12" fill="#e65100"/>
+<text x="1070.0" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">6 × 0.56" LED digits</text>
+<text x="980" y="204" font-size="12" fill="#222">common anode, red</text>
+<text x="980" y="221" font-size="12" fill="#222">SEG1-8 → a..g, DP</text>
+<text x="980" y="238" font-size="12" fill="#222">  (shared by all 6)</text>
+<text x="980" y="255" font-size="12" fill="#222">GRID1-6 → COM of</text>
+<text x="980" y="272" font-size="12" fill="#222">  digit 1..6</text>
+<text x="980" y="289" font-size="12" fill="#222">or 4-digit + 2-digit parts</text>
+<line x1="930" y1="244" x2="970" y2="244" stroke="#e65100" stroke-width="2.5"/>
+<rect x="16" y="390" width="1168" height="300" rx="14" fill="#fff" stroke="#ddd"/>
+<text x="36" y="420" font-size="18" font-weight="700" fill="#111">1B. Cheapest, low power: 6-digit segment LCD glass (numbers only)</text>
+<text x="36" y="440" font-size="13" fill="#555">Like the HT1621 LCDs on the bench, but bare glass on the PCB. No backlight: needs shop light. Tiny power.</text>
+<text x="1164" y="420" text-anchor="end" font-size="15" font-weight="700" fill="#2f7d32">≈ ₹100–170</text>
+<rect x="36" y="460" width="150" height="92" rx="9" fill="#f3f3f0" stroke="#8a8a84" stroke-width="2"/>
+<rect x="36" y="460" width="150" height="26" rx="9" fill="#8a8a84"/><rect x="36" y="474" width="150" height="12" fill="#8a8a84"/>
+<text x="111.0" y="478" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Cable IN</text>
+<text x="46" y="504" font-size="12" fill="#222">A, B (data)</text>
+<text x="46" y="521" font-size="12" fill="#222">+12V, GND (power)</text>
+<text x="46" y="538" font-size="12" fill="#222">e.g. 4-pin JST / RJ11</text>
+<rect x="36" y="572" width="150" height="92" rx="9" fill="#f3f3f0" stroke="#8a8a84" stroke-width="2"/>
+<rect x="36" y="572" width="150" height="26" rx="9" fill="#8a8a84"/><rect x="36" y="586" width="150" height="12" fill="#8a8a84"/>
+<text x="111.0" y="590" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Cable OUT</text>
+<text x="46" y="616" font-size="12" fill="#222">same 4 wires,</text>
+<text x="46" y="633" font-size="12" fill="#222">to the next label</text>
+<text x="46" y="650" font-size="12" fill="#222">(daisy chain)</text>
+<line x1="111" y1="552" x2="111" y2="572" stroke="#111" stroke-width="2.5"/>
+<rect x="250" y="460" width="160" height="92" rx="9" fill="#fafaf8" stroke="#c62828" stroke-width="2"/>
+<rect x="250" y="460" width="160" height="26" rx="9" fill="#c62828"/><rect x="250" y="474" width="160" height="12" fill="#c62828"/>
+<text x="330.0" y="478" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Power</text>
+<text x="260" y="504" font-size="12" fill="#222">LDO 12V to 3.3V</text>
+<text x="260" y="521" font-size="12" fill="#222">e.g. HT7533 / HT7550</text>
+<text x="260" y="538" font-size="12" fill="#222">+ 2 caps</text>
+<line x1="186" y1="500" x2="250" y2="500" stroke="#c62828" stroke-width="2.5"/>
+<text x="218.0" y="494.0" text-anchor="middle" font-size="11" fill="#c62828" font-weight="600">+12V, GND</text>
+<rect x="250" y="572" width="160" height="92" rx="9" fill="#fafaf8" stroke="#7b1fa2" stroke-width="2"/>
+<rect x="250" y="572" width="160" height="26" rx="9" fill="#7b1fa2"/><rect x="250" y="586" width="160" height="12" fill="#7b1fa2"/>
+<text x="330.0" y="590" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">RS-485: SIT3088</text>
+<text x="260" y="616" font-size="12" fill="#222">1/8 load: 256 per cable</text>
+<text x="260" y="633" font-size="12" fill="#222">+ TVS diode on A/B</text>
+<text x="260" y="650" font-size="12" fill="#222">(120 Ω only at ends)</text>
+<line x1="186" y1="610" x2="250" y2="610" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="218.0" y="604.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">A, B</text>
+<rect x="460" y="480" width="180" height="168" rx="9" fill="#fafaf8" stroke="#1f5fbf" stroke-width="2"/>
+<rect x="460" y="480" width="180" height="26" rx="9" fill="#1f5fbf"/><rect x="460" y="494" width="180" height="12" fill="#1f5fbf"/>
+<text x="550.0" y="498" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">CH32V003F4P6</text>
+<text x="470" y="524" font-size="12" fill="#222">same as 1A</text>
+<text x="470" y="541" font-size="12" fill="#222">UART: PD5 TX, PD6 RX</text>
+<text x="470" y="558" font-size="12" fill="#222">DE+RE: PD4</text>
+<text x="470" y="575" font-size="12" fill="#222">runs at 3.3 V</text>
+<line x1="410" y1="590" x2="460" y2="590" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="435.0" y="584.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">RO → RX</text>
+<line x1="410" y1="610" x2="460" y2="610" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="435.0" y="625.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">DI ← TX</text>
+<line x1="410" y1="638" x2="460" y2="638" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="435.0" y="653.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">DE+RE</text>
+<line x1="410" y1="506" x2="460" y2="506" stroke="#c62828" stroke-width="2.5"/>
+<text x="435.0" y="500.0" text-anchor="middle" font-size="11" fill="#c62828" font-weight="600">3.3V</text>
+<rect x="745" y="480" width="185" height="168" rx="9" fill="#fafaf8" stroke="#2f7d32" stroke-width="2"/>
+<rect x="745" y="480" width="185" height="26" rx="9" fill="#2f7d32"/><rect x="745" y="494" width="185" height="12" fill="#2f7d32"/>
+<text x="837.5" y="498" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">HT1621B LCD driver</text>
+<text x="755" y="524" font-size="12" fill="#222">₹15–30</text>
+<text x="755" y="541" font-size="12" fill="#222">32 SEG × 4 COM</text>
+<text x="755" y="558" font-size="12" fill="#222">same chip as the</text>
+<text x="755" y="575" font-size="12" fill="#222">bench LCD modules</text>
+<text x="755" y="592" font-size="12" fill="#222">same code as now</text>
+<line x1="640" y1="530" x2="745" y2="530" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="524.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">CS ← PC3</text>
+<line x1="640" y1="564" x2="745" y2="564" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="558.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">WR ← PC2</text>
+<line x1="640" y1="598" x2="745" y2="598" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="592.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">DATA ← PC1</text>
+<rect x="970" y="480" width="200" height="168" rx="9" fill="#fafaf8" stroke="#e65100" stroke-width="2"/>
+<rect x="970" y="480" width="200" height="26" rx="9" fill="#e65100"/><rect x="970" y="494" width="200" height="12" fill="#e65100"/>
+<text x="1070.0" y="498" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">6-digit LCD glass</text>
+<text x="980" y="524" font-size="12" fill="#222">TN, reflective</text>
+<text x="980" y="541" font-size="12" fill="#222">zebra strip or pins</text>
+<text x="980" y="558" font-size="12" fill="#222">stock glass, or custom:</text>
+<text x="980" y="575" font-size="12" fill="#222"> add ₹, SALE, /kg icons</text>
+<text x="980" y="592" font-size="12" fill="#222"> (one-time tooling cost)</text>
+<line x1="930" y1="564" x2="970" y2="564" stroke="#e65100" stroke-width="2.5"/>
+<rect x="16" y="710" width="1168" height="300" rx="14" fill="#fff" stroke="#ddd"/>
+<text x="36" y="740" font-size="18" font-weight="700" fill="#111">2. Mid-range: 128×64 graphic LCD (name + price + icons)</text>
+<text x="36" y="760" font-size="13" fill="#555">Shows text, big price, SALE, ₹ sign, small barcode. Reflective, no burn-in, very low power.</text>
+<text x="1164" y="740" text-anchor="end" font-size="15" font-weight="700" fill="#2f7d32">≈ ₹190–280</text>
+<rect x="36" y="780" width="150" height="92" rx="9" fill="#f3f3f0" stroke="#8a8a84" stroke-width="2"/>
+<rect x="36" y="780" width="150" height="26" rx="9" fill="#8a8a84"/><rect x="36" y="794" width="150" height="12" fill="#8a8a84"/>
+<text x="111.0" y="798" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Cable IN</text>
+<text x="46" y="824" font-size="12" fill="#222">A, B (data)</text>
+<text x="46" y="841" font-size="12" fill="#222">+12V, GND (power)</text>
+<text x="46" y="858" font-size="12" fill="#222">e.g. 4-pin JST / RJ11</text>
+<rect x="36" y="892" width="150" height="92" rx="9" fill="#f3f3f0" stroke="#8a8a84" stroke-width="2"/>
+<rect x="36" y="892" width="150" height="26" rx="9" fill="#8a8a84"/><rect x="36" y="906" width="150" height="12" fill="#8a8a84"/>
+<text x="111.0" y="910" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Cable OUT</text>
+<text x="46" y="936" font-size="12" fill="#222">same 4 wires,</text>
+<text x="46" y="953" font-size="12" fill="#222">to the next label</text>
+<text x="46" y="970" font-size="12" fill="#222">(daisy chain)</text>
+<line x1="111" y1="872" x2="111" y2="892" stroke="#111" stroke-width="2.5"/>
+<rect x="250" y="780" width="160" height="92" rx="9" fill="#fafaf8" stroke="#c62828" stroke-width="2"/>
+<rect x="250" y="780" width="160" height="26" rx="9" fill="#c62828"/><rect x="250" y="794" width="160" height="12" fill="#c62828"/>
+<text x="330.0" y="798" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Power</text>
+<text x="260" y="824" font-size="12" fill="#222">LDO 12V to 3.3V</text>
+<text x="260" y="841" font-size="12" fill="#222">e.g. HT7533 / HT7550</text>
+<text x="260" y="858" font-size="12" fill="#222">+ 2 caps</text>
+<line x1="186" y1="820" x2="250" y2="820" stroke="#c62828" stroke-width="2.5"/>
+<text x="218.0" y="814.0" text-anchor="middle" font-size="11" fill="#c62828" font-weight="600">+12V, GND</text>
+<rect x="250" y="892" width="160" height="92" rx="9" fill="#fafaf8" stroke="#7b1fa2" stroke-width="2"/>
+<rect x="250" y="892" width="160" height="26" rx="9" fill="#7b1fa2"/><rect x="250" y="906" width="160" height="12" fill="#7b1fa2"/>
+<text x="330.0" y="910" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">RS-485: SIT3088</text>
+<text x="260" y="936" font-size="12" fill="#222">1/8 load: 256 per cable</text>
+<text x="260" y="953" font-size="12" fill="#222">+ TVS diode on A/B</text>
+<text x="260" y="970" font-size="12" fill="#222">(120 Ω only at ends)</text>
+<line x1="186" y1="930" x2="250" y2="930" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="218.0" y="924.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">A, B</text>
+<rect x="460" y="800" width="180" height="168" rx="9" fill="#fafaf8" stroke="#1f5fbf" stroke-width="2"/>
+<rect x="460" y="800" width="180" height="26" rx="9" fill="#1f5fbf"/><rect x="460" y="814" width="180" height="12" fill="#1f5fbf"/>
+<text x="550.0" y="818" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">CH32V003F4P6</text>
+<text x="470" y="844" font-size="12" fill="#222">1 KB screen buffer</text>
+<text x="470" y="861" font-size="12" fill="#222">  fits in its 2 KB RAM</text>
+<text x="470" y="878" font-size="12" fill="#222">UART: PD5 TX, PD6 RX</text>
+<text x="470" y="895" font-size="12" fill="#222">DE+RE: PD4</text>
+<text x="470" y="912" font-size="12" fill="#222">SPI: PC5 SCK, PC6 MOSI</text>
+<line x1="410" y1="910" x2="460" y2="910" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="435.0" y="904.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">RO → RX</text>
+<line x1="410" y1="930" x2="460" y2="930" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="435.0" y="945.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">DI ← TX</text>
+<line x1="410" y1="958" x2="460" y2="958" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="435.0" y="973.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">DE+RE</text>
+<line x1="410" y1="826" x2="460" y2="826" stroke="#c62828" stroke-width="2.5"/>
+<text x="435.0" y="820.0" text-anchor="middle" font-size="11" fill="#c62828" font-weight="600">3.3V</text>
+<rect x="745" y="800" width="185" height="168" rx="9" fill="#fafaf8" stroke="#2f7d32" stroke-width="2"/>
+<rect x="745" y="800" width="185" height="26" rx="9" fill="#2f7d32"/><rect x="745" y="814" width="185" height="12" fill="#2f7d32"/>
+<text x="837.5" y="818" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">ST7567 (on the glass)</text>
+<text x="755" y="844" font-size="12" fill="#222">COG: driver chip is</text>
+<text x="755" y="861" font-size="12" fill="#222">bonded on the LCD,</text>
+<text x="755" y="878" font-size="12" fill="#222">FPC cable to the PCB</text>
+<text x="755" y="895" font-size="12" fill="#222">+ about 5 small caps</text>
+<text x="755" y="912" font-size="12" fill="#222">for its voltage booster</text>
+<line x1="640" y1="840" x2="745" y2="840" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="834.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">SCK, MOSI</text>
+<line x1="640" y1="872" x2="745" y2="872" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="866.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">CS ← PC4</text>
+<line x1="640" y1="904" x2="745" y2="904" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="898.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">A0 ← PC3</text>
+<line x1="640" y1="936" x2="745" y2="936" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="930.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">RST ← PC2</text>
+<rect x="970" y="800" width="200" height="168" rx="9" fill="#fafaf8" stroke="#e65100" stroke-width="2"/>
+<rect x="970" y="800" width="200" height="26" rx="9" fill="#e65100"/><rect x="970" y="814" width="200" height="12" fill="#e65100"/>
+<text x="1070.0" y="818" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">0.96"–1.7" 128×64 LCD</text>
+<text x="980" y="844" font-size="12" fill="#222">black on white (FSTN)</text>
+<text x="980" y="861" font-size="12" fill="#222">₹105–175 at 100+</text>
+<text x="980" y="878" font-size="12" fill="#222">optional white</text>
+<text x="980" y="895" font-size="12" fill="#222">  backlight LED</text>
+<line x1="930" y1="884" x2="970" y2="884" stroke="#e65100" stroke-width="2.5"/>
+<rect x="16" y="1030" width="1168" height="300" rx="14" fill="#fff" stroke="#ddd"/>
+<text x="36" y="1060" font-size="18" font-weight="700" fill="#111">3. E-paper: 2.13" 250×122 raw panel (anything: text, photo, QR, barcode)</text>
+<text x="36" y="1080" font-size="13" fill="#555">Keeps its picture with no power. Same look as the Waveshare modules, but the bare panel + our own booster circuit.</text>
+<text x="1164" y="1060" text-anchor="end" font-size="15" font-weight="700" fill="#2f7d32">≈ ₹380–560</text>
+<rect x="36" y="1100" width="150" height="92" rx="9" fill="#f3f3f0" stroke="#8a8a84" stroke-width="2"/>
+<rect x="36" y="1100" width="150" height="26" rx="9" fill="#8a8a84"/><rect x="36" y="1114" width="150" height="12" fill="#8a8a84"/>
+<text x="111.0" y="1118" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Cable IN</text>
+<text x="46" y="1144" font-size="12" fill="#222">A, B (data)</text>
+<text x="46" y="1161" font-size="12" fill="#222">+12V, GND (power)</text>
+<text x="46" y="1178" font-size="12" fill="#222">e.g. 4-pin JST / RJ11</text>
+<rect x="36" y="1212" width="150" height="92" rx="9" fill="#f3f3f0" stroke="#8a8a84" stroke-width="2"/>
+<rect x="36" y="1212" width="150" height="26" rx="9" fill="#8a8a84"/><rect x="36" y="1226" width="150" height="12" fill="#8a8a84"/>
+<text x="111.0" y="1230" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Cable OUT</text>
+<text x="46" y="1256" font-size="12" fill="#222">same 4 wires,</text>
+<text x="46" y="1273" font-size="12" fill="#222">to the next label</text>
+<text x="46" y="1290" font-size="12" fill="#222">(daisy chain)</text>
+<line x1="111" y1="1192" x2="111" y2="1212" stroke="#111" stroke-width="2.5"/>
+<rect x="250" y="1100" width="160" height="92" rx="9" fill="#fafaf8" stroke="#c62828" stroke-width="2"/>
+<rect x="250" y="1100" width="160" height="26" rx="9" fill="#c62828"/><rect x="250" y="1114" width="160" height="12" fill="#c62828"/>
+<text x="330.0" y="1118" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Power</text>
+<text x="260" y="1144" font-size="12" fill="#222">LDO 12V to 3.3V</text>
+<text x="260" y="1161" font-size="12" fill="#222">e.g. HT7533 / HT7550</text>
+<text x="260" y="1178" font-size="12" fill="#222">+ 2 caps</text>
+<line x1="186" y1="1140" x2="250" y2="1140" stroke="#c62828" stroke-width="2.5"/>
+<text x="218.0" y="1134.0" text-anchor="middle" font-size="11" fill="#c62828" font-weight="600">+12V, GND</text>
+<rect x="250" y="1212" width="160" height="92" rx="9" fill="#fafaf8" stroke="#7b1fa2" stroke-width="2"/>
+<rect x="250" y="1212" width="160" height="26" rx="9" fill="#7b1fa2"/><rect x="250" y="1226" width="160" height="12" fill="#7b1fa2"/>
+<text x="330.0" y="1230" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">RS-485: SIT3088</text>
+<text x="260" y="1256" font-size="12" fill="#222">1/8 load: 256 per cable</text>
+<text x="260" y="1273" font-size="12" fill="#222">+ TVS diode on A/B</text>
+<text x="260" y="1290" font-size="12" fill="#222">(120 Ω only at ends)</text>
+<line x1="186" y1="1250" x2="250" y2="1250" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="218.0" y="1244.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">A, B</text>
+<rect x="460" y="1120" width="180" height="168" rx="9" fill="#fafaf8" stroke="#1f5fbf" stroke-width="2"/>
+<rect x="460" y="1120" width="180" height="26" rx="9" fill="#1f5fbf"/><rect x="460" y="1134" width="180" height="12" fill="#1f5fbf"/>
+<text x="550.0" y="1138" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">CH32V203C8T6</text>
+<text x="470" y="1164" font-size="12" fill="#222">₹40–48, 20 KB RAM</text>
+<text x="470" y="1181" font-size="12" fill="#222">  (CH32V003 is too small)</text>
+<text x="470" y="1198" font-size="12" fill="#222">UART: PA9 TX, PA10 RX</text>
+<text x="470" y="1215" font-size="12" fill="#222">DE+RE: PA8</text>
+<text x="470" y="1232" font-size="12" fill="#222">SPI1: PA5 SCK, PA7 MOSI</text>
+<line x1="410" y1="1230" x2="460" y2="1230" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="435.0" y="1224.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">RO → RX</text>
+<line x1="410" y1="1250" x2="460" y2="1250" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="435.0" y="1265.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">DI ← TX</text>
+<line x1="410" y1="1278" x2="460" y2="1278" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="435.0" y="1293.0" text-anchor="middle" font-size="11" fill="#7b1fa2" font-weight="600">DE+RE</text>
+<line x1="410" y1="1146" x2="460" y2="1146" stroke="#c62828" stroke-width="2.5"/>
+<text x="435.0" y="1140.0" text-anchor="middle" font-size="11" fill="#c62828" font-weight="600">3.3V</text>
+<rect x="745" y="1120" width="185" height="168" rx="9" fill="#fafaf8" stroke="#2f7d32" stroke-width="2"/>
+<rect x="745" y="1120" width="185" height="26" rx="9" fill="#2f7d32"/><rect x="745" y="1134" width="185" height="12" fill="#2f7d32"/>
+<text x="837.5" y="1138" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">E-paper booster</text>
+<text x="755" y="1164" font-size="12" fill="#222">what the Waveshare HAT</text>
+<text x="755" y="1181" font-size="12" fill="#222">has: 1 MOSFET, 1 coil,</text>
+<text x="755" y="1198" font-size="12" fill="#222">3 diodes, ~10 caps,</text>
+<text x="755" y="1215" font-size="12" fill="#222">24-pin FPC socket</text>
+<text x="755" y="1232" font-size="12" fill="#222">≈ ₹15–25 in parts</text>
+<line x1="640" y1="1156" x2="745" y2="1156" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="1150.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">CS ← PA4</text>
+<line x1="640" y1="1186" x2="745" y2="1186" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="1180.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">DC ← PB0</text>
+<line x1="640" y1="1216" x2="745" y2="1216" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="1210.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">RST ← PB1</text>
+<line x1="640" y1="1246" x2="745" y2="1246" stroke="#2f7d32" stroke-width="2.5"/>
+<text x="692.5" y="1240.0" text-anchor="middle" font-size="11" fill="#2f7d32" font-weight="600">BUSY → PB10</text>
+<rect x="970" y="1120" width="200" height="168" rx="9" fill="#fafaf8" stroke="#e65100" stroke-width="2"/>
+<rect x="970" y="1120" width="200" height="26" rx="9" fill="#e65100"/><rect x="970" y="1134" width="200" height="12" fill="#e65100"/>
+<text x="1070.0" y="1138" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2.13" e-paper (SSD1680)</text>
+<text x="980" y="1164" font-size="12" fill="#222">e.g. GDEY0213B74</text>
+<text x="980" y="1181" font-size="12" fill="#222">$3–5 per panel</text>
+<text x="980" y="1198" font-size="12" fill="#222">black/white</text>
+<text x="980" y="1215" font-size="12" fill="#222">(3-colour panels cost</text>
+<text x="980" y="1232" font-size="12" fill="#222"> more and refresh slower)</text>
+<line x1="930" y1="1204" x2="970" y2="1204" stroke="#e65100" stroke-width="2.5"/>
+</svg>

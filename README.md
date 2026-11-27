@@ -7,6 +7,7 @@ Status (18 Nov 2026): the Wi-Fi demo works end to end. Both displays are control
 📄 **Full project document, design decisions and rack plan: [docs/PROJECT.md](docs/PROJECT.md)**
 🔌 **All circuit diagrams (1 LCD, 2 LCDs, 4 LCDs, 1–2 e-papers, LCD + e-paper, RS-485): [docs/circuits/](docs/circuits/README.md)**
 🤖 **Picking this up (person or AI agent)? Start with [AGENTS.md](AGENTS.md), then log your work in [docs/LOG.md](docs/LOG.md).**
+🪟 **Running the demo on Windows? [docs/DEMO-WINDOWS.md](docs/DEMO-WINDOWS.md)** (one command: `powershell -ExecutionPolicy Bypass -File tools\windows\flash.ps1`)
 
 ---
 

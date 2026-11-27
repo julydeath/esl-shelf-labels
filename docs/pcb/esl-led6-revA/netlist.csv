@@ -1,0 +1,130 @@
+Ref,Pin,Pin name,Net
+P1,1,contact,+12V_IN
+P2,1,contact,GND
+P3,1,contact,DATA
+F1,1,,+12V_IN
+F1,2,,V12_F
+D2,K,cathode (band),V12_F
+D2,A,anode,GND
+D1,A,anode,V12_F
+D1,K,cathode (band),V12_P
+C1,1,,V12_P
+C1,2,,GND
+C2,1,,V12_P
+C2,2,,GND
+U3,1,INPUT,V12_P
+U3,TAB,GND,GND
+U3,3,OUTPUT,+5V
+C3,1,,+5V
+C3,2,,GND
+C4,1,,+5V
+C4,2,,GND
+C5,1,,+5V
+C5,2,,GND
+C6,1,,+5V
+C6,2,,GND
+R3,1,,DATA
+R3,2,,DATA_MCU
+D3,1,anode D1,GND
+D3,3,cathode D1 / anode D2,DATA_MCU
+D3,2,cathode D2,+5V
+U1,1,PD4,NC
+U1,2,PD5 USART TX (single-wire),DATA_MCU
+U1,3,PD6,NC
+U1,4,PD7/NRST,NRST
+U1,5,PA1,NC
+U1,6,PA2,NC
+U1,7,VSS,GND
+U1,8,PD0,NC
+U1,9,VDD,+5V
+U1,10,PC0,NC
+U1,11,PC1,TM_DIO
+U1,12,PC2,TM_CLK
+U1,13,PC3,NC
+U1,14,PC4,NC
+U1,15,PC5,NC
+U1,16,PC6,NC
+U1,17,PC7,NC
+U1,18,PD1/SWIO,SWIO
+U1,19,PD2,NC
+U1,20,PD3,NC
+U2,1,GND,GND
+U2,2,SEG1,SEG_A
+U2,3,SEG2,SEG_B
+U2,4,SEG3,SEG_C
+U2,5,SEG4,SEG_D
+U2,6,SEG5,SEG_E
+U2,7,SEG6,SEG_F
+U2,8,SEG7,SEG_G
+U2,9,SEG8,SEG_DP
+U2,10,GRID6,DIG6
+U2,11,GRID5,DIG5
+U2,12,GRID4,DIG4
+U2,13,GRID3,DIG3
+U2,14,GRID2,DIG2
+U2,15,GRID1,DIG1
+U2,16,VDD,+5V
+U2,17,DIO,TM_DIO
+U2,18,CLK,TM_CLK
+U2,19,K1,NC
+U2,20,K2,NC
+R1,1,,+5V
+R1,2,,TM_CLK
+R2,1,,+5V
+R2,2,,TM_DIO
+C7,1,,TM_CLK
+C7,2,,GND
+C8,1,,TM_DIO
+C8,2,,GND
+DS1,1,E,SEG_E
+J3,1,socket pos 1,SEG_E
+DS1,2,D,SEG_D
+J3,2,socket pos 2,SEG_D
+DS1,3,DP,SEG_DP
+J3,3,socket pos 3,SEG_DP
+DS1,4,C,SEG_C
+J3,4,socket pos 4,SEG_C
+DS1,5,G,SEG_G
+J3,5,socket pos 5,SEG_G
+DS1,6,no pin,NC
+J3,6,socket pos 6,NC
+DS1,7,B,SEG_B
+J2,6,socket pos 6,SEG_B
+DS1,8,DIG3,DIG3
+J2,5,socket pos 5,DIG3
+DS1,9,DIG2,DIG2
+J2,4,socket pos 4,DIG2
+DS1,10,F,SEG_F
+J2,3,socket pos 3,SEG_F
+DS1,11,A,SEG_A
+J2,2,socket pos 2,SEG_A
+DS1,12,DIG1,DIG1
+J2,1,socket pos 1,DIG1
+DS2,1,E,SEG_E
+J5,1,socket pos 1,SEG_E
+DS2,2,D,SEG_D
+J5,2,socket pos 2,SEG_D
+DS2,3,DP,SEG_DP
+J5,3,socket pos 3,SEG_DP
+DS2,4,C,SEG_C
+J5,4,socket pos 4,SEG_C
+DS2,5,G,SEG_G
+J5,5,socket pos 5,SEG_G
+DS2,6,no pin,NC
+J5,6,socket pos 6,NC
+DS2,7,B,SEG_B
+J4,6,socket pos 6,SEG_B
+DS2,8,DIG3,DIG6
+J4,5,socket pos 5,DIG6
+DS2,9,DIG2,DIG5
+J4,4,socket pos 4,DIG5
+DS2,10,F,SEG_F
+J4,3,socket pos 3,SEG_F
+DS2,11,A,SEG_A
+J4,2,socket pos 2,SEG_A
+DS2,12,DIG1,DIG4
+J4,1,socket pos 1,DIG4
+TP1,1,test pad,SWIO
+TP2,1,test pad,+5V
+TP3,1,test pad,GND
+TP4,1,test pad,NRST
