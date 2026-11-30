@@ -5,6 +5,7 @@ Self-contained pages for sharing (open in any browser). Each round is kept uncha
 | Date | Round | File | Online (private, share from its menu) | Pick |
 |---|---|---|---|---|
 | 27 Nov 2026 | 1: display-only shortlist, 6 LED layouts | [2026-11-27-round1-display-shortlist.html](2026-11-27-round1-display-shortlist.html) | https://claude.ai/artifact/6Fik7DrKRkfXvdSMq7n8rf | C: 2 × SP410561N + TM1637 |
+| 1 Dec 2026 | **KiCad PCB Rev A, ready to order**: schematic, routed board, Gerbers, JLCPCB BOM/CPL, PDFs, STEP | [../../hardware/esl-led6-revA/README.md](../../hardware/esl-led6-revA/README.md) | — | ERC/DRC zero |
 | 27 Nov 2026 | **PCB Rev A design package (ESL-LED6)**: 3D view, drawings, schematic, BOM, placement, netlist, maker notes | [../pcb/esl-led6-revA/design.html](../pcb/esl-led6-revA/design.html) | https://claude.ai/artifact/63eo8y5UV9CjjXGpeWPoTg | 2 × SP410561N + TM1637 + CH32V003 + 78M05, 3 gold pads |
 | 27 Nov 2026 | Contacts: 3-wire cable, movable clamp-on taps, 3 gold pads; label-only and wiring costs | [2026-11-27-click-on-contacts.html](2026-11-27-click-on-contacts.html) | https://claude.ai/artifact/FtsZxKwZ7TVygyWkKk8URY | 3 wires (+12 V, GND, DATA); SIT3088 removed |
 | 27 Nov 2026 | 2: whole-label cost, all display types, sizes in cm, path to $1 | [2026-11-27-round2-display-options.html](2026-11-27-round2-display-options.html) | https://claude.ai/artifact/RZaTdV5jthFSETumJ9Yfkn | Line-up: E / C / T1 / T5 / P2 |

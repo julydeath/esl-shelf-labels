@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "esl")(type "KiCad")(uri "${KIPRJMOD}/lib/esl.kicad_sym")(options "")(descr "ESL-LED6 project symbols"))
+)

@@ -24,8 +24,8 @@ C6,100 nF 50 V X7R,0603,Back,62.3,17.8,0,23.7,fit
 C7,100 pF 50 V C0G,0603,Back,78.5,3.5,0,7.5,fit
 C8,100 pF 50 V C0G,0603,Back,81.5,3.5,0,4.5,fit
 TP1,"Test pad SWIO, 1.5 mm round","pad, no part",Back,67.2,9.0,0,18.8,pad only
-TP2,"Test pad +5V, 1.5 mm round","pad, no part",Back,13.5,20.8,0,72.5,pad only
-TP3,"Test pad GND, 1.5 mm round","pad, no part",Back,15.6,20.8,0,70.4,pad only
+TP2,"Test pad +5V, 1.5 mm round","pad, no part",Back,12.8,22.9,0,73.2,pad only
+TP3,"Test pad GND, 1.5 mm round","pad, no part",Back,15.6,22.9,0,70.4,pad only
 TP4,"Test pad NRST, 1.5 mm round","pad, no part",Back,67.2,16.0,0,18.8,pad only
 P1,"Contact pad +12V_IN, 3.0 x 6.0 mm","pad, no part, NO paste",Back,38.0,12.5,0,48.0,pad only
 P2,"Contact pad GND, 3.0 x 6.0 mm","pad, no part, NO paste",Back,43.0,12.5,0,43.0,pad only

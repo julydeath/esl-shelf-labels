@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "esl")(type "KiCad")(uri "${KIPRJMOD}/lib/esl.pretty")(options "")(descr "ESL-LED6 project footprints"))
+)

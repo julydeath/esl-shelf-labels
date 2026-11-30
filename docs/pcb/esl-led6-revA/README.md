@@ -90,7 +90,7 @@ Parts per board at 1,000 pcs (LCSC, 27 Nov 2026): **$1.22 production**, $1.44 pr
 
 Contact pads (back view): P1 +12V at (38.0, 12.5), P2 GND at (43.0, 12.5), P3 DATA at (48.0, 12.5).
 Key holes (back view): H1 Ø3.0 at (33.5, 12.5), H2 Ø2.2 at (53.5, 12.5).
-Test pads (back view): TP1 SWIO (67.2, 9.0), TP2 +5V (13.5, 20.8), TP3 GND (15.6, 20.8), TP4 NRST (67.2, 16.0).
+Test pads (back view): TP1 SWIO (67.2, 9.0), TP2 +5V (12.8, 22.9), TP3 GND (15.6, 22.9), TP4 NRST (67.2, 16.0).
 
 ## Circuit
 - **Power:** P1 +12V → F1 PTC 200 mA → (D2 SMAJ15A to GND) → D1 B5819W → C1 1 µF + C2 10 µF → U3 78M05 → +5V (C3 10 µF, C4 47 µF + C5 100 nF at TM1637 pin 16, C6 100 nF at CH32V003 pin 9).
@@ -125,7 +125,7 @@ Test pads (back view): TP1 SWIO (67.2, 9.0), TP2 +5V (13.5, 20.8), TP3 GND (15.6
 - **Addressing:** each label is found by its CH32V003 factory serial number.
 
 ## Not in this package yet
-- Routed copper and Gerber files. Make them in KiCad from this package, or use the PCB maker's layout service.
+- ~~Routed copper and Gerber files~~: **done**, see [`hardware/esl-led6-revA/`](../../../hardware/esl-led6-revA/README.md) (KiCad 10 project, Gerbers, JLCPCB BOM/CPL; ERC/DRC zero).
 - The clip-on tap and the main box.
 - Firmware.
 

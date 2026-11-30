@@ -55,8 +55,8 @@ PARTS = [
  ('C8', '100 pF 50 V C0G', '0603', 'B', 81.5, 3.5, 0, 1.6, 0.8, 0.8, 'C14858', 'CL10C101JB8NNNC', 'Samsung', 'DIO filter', 'fit'),
 ]
 TESTPADS = [  # ref, net, x, y (back view), diameter
- ('TP1', 'SWIO', 67.2, 9.0, 1.5), ('TP2', '+5V', 13.5, 20.8, 1.5),
- ('TP3', 'GND', 15.6, 20.8, 1.5), ('TP4', 'NRST', 67.2, 16.0, 1.5)]
+ ('TP1', 'SWIO', 67.2, 9.0, 1.5), ('TP2', '+5V', 12.8, 22.9, 1.5),
+ ('TP3', 'GND', 15.6, 22.9, 1.5), ('TP4', 'NRST', 67.2, 16.0, 1.5)]
 CONTACTS = [  # ref, net, x, y (back view), w, h  -- bare ENIG gold, no solder mask, NO solder paste
  ('P1', '+12V_IN', 38.0, 12.5, 3.0, 6.0), ('P2', 'GND', 43.0, 12.5, 3.0, 6.0), ('P3', 'DATA', 48.0, 12.5, 3.0, 6.0)]
 HOLES = [  # ref, x, y (back view), diameter, plated, purpose
@@ -222,7 +222,7 @@ Parts per board at 1,000 pcs (LCSC, 27 Nov 2026): **${cost_prod:.2f} production*
 
 Contact pads (back view): P1 +12V at (38.0, 12.5), P2 GND at (43.0, 12.5), P3 DATA at (48.0, 12.5).
 Key holes (back view): H1 Ø3.0 at (33.5, 12.5), H2 Ø2.2 at (53.5, 12.5).
-Test pads (back view): TP1 SWIO (67.2, 9.0), TP2 +5V (13.5, 20.8), TP3 GND (15.6, 20.8), TP4 NRST (67.2, 16.0).
+Test pads (back view): TP1 SWIO (67.2, 9.0), TP2 +5V (12.8, 22.9), TP3 GND (15.6, 22.9), TP4 NRST (67.2, 16.0).
 
 ## Circuit
 - **Power:** P1 +12V → F1 PTC 200 mA → (D2 SMAJ15A to GND) → D1 B5819W → C1 1 µF + C2 10 µF → U3 78M05 → +5V (C3 10 µF, C4 47 µF + C5 100 nF at TM1637 pin 16, C6 100 nF at CH32V003 pin 9).
@@ -257,7 +257,7 @@ Test pads (back view): TP1 SWIO (67.2, 9.0), TP2 +5V (13.5, 20.8), TP3 GND (15.6
 - **Addressing:** each label is found by its CH32V003 factory serial number.
 
 ## Not in this package yet
-- Routed copper and Gerber files. Make them in KiCad from this package, or use the PCB maker's layout service.
+- ~~Routed copper and Gerber files~~: **done**, see [`hardware/esl-led6-revA/`](../../../hardware/esl-led6-revA/README.md) (KiCad 10 project, Gerbers, JLCPCB BOM/CPL; ERC/DRC zero).
 - The clip-on tap and the main box.
 - Firmware.
 
