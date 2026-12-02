@@ -45,7 +45,8 @@ Prices: LCSC unit price at about 1,000 pcs, read 2 Dec 2026 (the e-paper panel i
 | Parts fitted by hand or bought separately | 0.00 | 0 |
 | **All parts** | **0.80** | **70** |
 
-Not included above: the e-paper panel (bought separately, 2.13" about $5 for one, much less in bulk; see docs/EPAPER-SYSTEM.md),
-the bare PCB (about $0.05 at volume), JLCPCB assembly (about $0.15-0.25 at 1,000) and the plastic case.
-Cost-down options: Si1308EDL clone (TECH PUBLIC, C7603347) is not needed since AO3400A is already cheaper;
-HT7533S in SOT-23 (UMW, C347215, $0.028) instead of HT7533-1 saves about $0.05 after a footprint change.
+Not included above: the e-paper panel (bought separately; 2.13" is $5.07 for one, an estimated $2-3.50 in bulk;
+see docs/EPAPER-SYSTEM.md), the bare PCB (about $0.05-0.08), JLCPCB assembly (about $0.12-0.20) and the plastic case.
+
+Cost-down options: HT7533S in SOT-23 (UMW, C347215, $0.028) instead of HT7533-1 saves about $0.05 (footprint change);
+CH32V006F8P6 costs about the same as CH32V003F4P6 and is a drop-in (more memory) once it is back in stock.

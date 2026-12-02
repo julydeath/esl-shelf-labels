@@ -4,6 +4,32 @@ Newest entry at the top. Each entry covers: what changed, what was **tested on h
 
 ---
 
+## 2026-12-02: direction change to e-paper; label, main box and rail PCBs
+**Why**
+- LED labels rejected by the team for electricity use (20-30k labels per shop). Custom LCD (FSTN/STN) on hold until the display spec is ready. E-paper raw panels 2.13"-2.9" now; one label PCB for every size.
+
+**Repo**
+- The local folder had lost its `.git` and root `.gitignore` (the `../ESL` folder next to it is an empty, failed clone of the Azure repo). Restored the git data from GitHub with `git clone --no-checkout` + moving `.git` in (no files touched), and recreated `.gitignore` from HEAD so `secrets.h` stays ignored. User asked to commit here; nothing pushed.
+
+**Changed**
+- `hardware/common/`: shared KiCad generator (kgen.py, sch.py, check.py, pcb.py, finish.py, fab.py, build.sh). Each board keeps all data in `scripts/design.py`; build = schematic, netlist check, placement with pin-1 orientation search, Freerouting jar, zones, ERC/DRC (fails unless zero), Gerbers, JLCPCB BOM/CPL, priced BOM, generated `PARTS.md`, PDFs, renders, STEP. Derived library symbols are expanded; power flags added automatically.
+- `hardware/esl-epd-revA/`: e-paper label, 56 x 27 x 1.0 mm, all parts on the back. CH32V003F4P6 (CH32V006F8P6 is pin-compatible but out of stock), HT7533-1 (30 V, 2.5 uA), PTC + SMF15A + MBR0530 input protection, AO3400A level shifter on DATA (12 V can't reach 3.3 V side), panel booster per Good Display reference (47 uH, AO3400A, 3x MBR0530, 2.2R, 1M, 4.7 uF + 1 uF caps), AFC07-S24ECC-00 top-contact FPC, 3 SMD spring pins 4 mm apart. Parts $0.80. FPC tail wraps round the PCB edge, so **panel pin k = connector contact 25-k** (checked against the GDEY0213B74 and GDEY029T94 drawings: pin 1 at the top, tail on the left, contacts on the screen side).
+- `hardware/esl-box-revA/`: 120 x 84 mm main box. ESP32-C3-WROOM-02-N4 (KiCad footprint copied with 0.3 mm vias), TPS54202 buck (3.40 V), USB-C + USBLC6, 12 V terminal, SS34 + SMAJ15A, 8 shelf ports (KF301 terminal, 0.5 A PTC, 2x SMF15A, 2N7002 sender, 4.7k pull-up, B5819W diode-AND to RX on IO20). Parts $4.39. DC jack dropped (LCSC stock 2,290).
+- `hardware/esl-rail-revA/`: 500 x 12 mm rail strip, 3 ENIG lanes at 4 mm pitch with mask open, wiring holes at both ends (`RAIL_LEN` sets the length).
+- `docs/EPAPER-SYSTEM.md` (main doc), `docs/PARTS-GUIDE-EPAPER.md`, `docs/generate/epaper_power.py` (10,000 labels: about 45 kWh/month, 97 % main boxes), START-HERE and AGENTS updated, LED docs marked on hold.
+- Part data: two research agents read LCSC/JLCPCB pages and the Good Display, Waveshare and SSD1680 datasheets (2 Dec). 1 MOhm C22935 and 2.2 ohm C22939 checked by hand.
+
+**Tested**
+- All three boards: KiCad netlist == design.py, ERC 0, DRC 0, unconnected 0, schematic parity 0. Nothing built or tested on hardware.
+
+**Open**
+- Panel price at 10k/100k (quote needed); it is about 70 % of the label cost.
+- First boards: cable wrap and connector contact side with a real panel (bottom-contact twin C11057 fits the same footprint), booster voltages, idle current, DATA over 9 m with 30+ labels, KF301 wire opening direction on the box.
+- Firmware for the label (CH32V003) and the main box (ESP32-C3) not written. Plastic case and production rail not designed.
+- Main box power (0.6 W assumed) to be measured; it dominates the electricity bill.
+
+---
+
 ## 2026-12-01 (evening): team reading map and parts guide
 **Changed**
 - New `START-HERE.md` (repo root): status at 1 Dec, then what to read in order for founders/CTO, technicians, and PCB/enclosure designers + factory; which docs are out of date; how to open .md/.html/.pdf/KiCad files; folder map.

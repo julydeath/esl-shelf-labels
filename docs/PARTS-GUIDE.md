@@ -1,5 +1,7 @@
 # Parts guide: what each part does and what it costs
 
+> **On hold (2 Dec 2026):** the LED label was rejected for electricity use. The current e-paper label, main box and rail are in [PARTS-GUIDE-EPAPER.md](PARTS-GUIDE-EPAPER.md).
+
 _For founders, the CTO and technicians. Written 1 Dec 2026 for label **Rev A (ESL-LED6)**._
 
 This explains every part on the label PCB in plain words: what it does, why we picked it, and its price. The shelf rail and the main box (controller) are at the end; they aren't designed yet.

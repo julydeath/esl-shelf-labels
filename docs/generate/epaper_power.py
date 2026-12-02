@@ -13,15 +13,15 @@ ASSUMPTIONS = dict(
     bus_v=12.0,             # V on the shelf rail (main box supply)
     # --- one label, idle (all day): currents at 3.3 V pass straight through the linear regulator, so they are
     #     the same current at 12 V
-    ldo_iq_ua=4.0,          # µA, 3.3 V regulator quiet current (HT7533-1 class: 2.5-4 µA, datasheet)
-    mcu_sleep_ua=10.0,      # µA, CH32V00x standby with wake-up on the DATA pin (datasheet: ~9-10 µA)
-    epd_sleep_ua=1.0,       # µA, panel controller in deep sleep (SSD1680 datasheet: <= 1-2 µA)
-    leak_ua=3.0,            # µA, protection diodes, zener, capacitor leakage (estimate)
+    ldo_iq_ua=2.5,          # µA, HT7533-1 3.3 V regulator quiet current (Holtek datasheet, typ.)
+    mcu_sleep_ua=9.0,       # µA, CH32V003 standby, LSI off, 3.3 V (WCH datasheet table 3-8, typ.); wakes on DATA
+    epd_sleep_ua=1.0,       # µA, panel in deep sleep (Good Display GDEY0213B74 / GDEY029T94: 1 µA typ, 5 max)
+    leak_ua=1.5,            # µA, 2 surge clamps, level-shifter MOSFET, capacitors (estimate)
     # --- one label, one full price update
-    refresh_s=3.0,          # s, full refresh 2.13"-2.9" panels (datasheets: 2-4 s)
-    refresh_ma=6.0,         # mA at 3.3 V, panel booster + controller during refresh (datasheets: 3-8 mA typical)
-    mcu_active_ma=3.0,      # mA, MCU awake while receiving, drawing and refreshing (CH32V00x at 24-48 MHz)
-    awake_s=4.0,            # s the MCU is awake per update (refresh + receive + checks)
+    refresh_s=3.0,          # s, full refresh (Good Display 2.13"-2.9" datasheets: 3 s; fast 1.5 s, partial 0.3-0.4 s)
+    refresh_ma=3.5,         # mA at 3.3 V during refresh (datasheets: 2.13" 3.5 mA, 2.66"/2.7"/2.9" 3.0 mA)
+    mcu_active_ma=3.0,      # mA, MCU awake while receiving and drawing (CH32V003 at 24 MHz)
+    awake_s=1.5,            # s the MCU is awake per update (it sleeps while the panel refreshes)
     updates_per_day=4.0,    # full refreshes per label per day (price changes + one nightly clean refresh)
     # --- main box (controller), one per rack
     labels_per_box=100,     # labels served by one main box
@@ -69,9 +69,9 @@ def tables(a, labels):
     L.append('| Per label | Value |')
     L.append('|---|---|')
     L.append('| Idle current (all day) | %.0f µA at 12 V = %.2f mW |' % (r['idle_ua'], r['idle_mw']))
-    L.append('| Energy per full update | %.2f J (%.0f s refresh at %.0f mA + MCU %.0f mA for %.0f s, at 12 V) |' % (
+    L.append('| Energy per full update | %.2f J (%g s refresh at %g mA + MCU %g mA for %g s, at 12 V) |' % (
         r['upd_j'], a['refresh_s'], a['refresh_ma'], a['mcu_active_ma'], a['awake_s']))
-    L.append('| Energy per day | %.2f Wh (%.0f updates a day) |' % (r['label_wh_day'], a['updates_per_day']))
+    L.append('| Energy per day | %.1f mWh (idle all day + %g updates) |' % (r['label_wh_day'] * 1000, a['updates_per_day']))
     L.append('')
     L.append('| %s labels, one month | kWh | ₹ at ₹%.0f/kWh | $ |' % ('{:,}'.format(labels), a['tariff_inr']))
     L.append('|---|---|---|---|')

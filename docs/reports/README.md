@@ -5,6 +5,7 @@ Self-contained pages for sharing (open in any browser). Each round is kept uncha
 | Date | Round | File | Online (private, share from its menu) | Pick |
 |---|---|---|---|---|
 | 27 Nov 2026 | 1: display-only shortlist, 6 LED layouts | [2026-11-27-round1-display-shortlist.html](2026-11-27-round1-display-shortlist.html) | https://claude.ai/artifact/6Fik7DrKRkfXvdSMq7n8rf | C: 2 × SP410561N + TM1637 |
+| 2 Dec 2026 | **E-paper system: label, main box and rail PCBs, cost, electricity for 10,000 labels** (LED rejected for power; custom LCD on hold) | [../EPAPER-SYSTEM.md](../EPAPER-SYSTEM.md) | — | Raw 2.13"-2.9" panels, one label PCB; ≈ $4-5 per label at 1k; ≈ 45 kWh/month for 10,000 labels |
 | 1 Dec 2026 | **Wiring: slide-anywhere contact rail** (why a wire with clips can't move; rail with 3 recessed copper strips; label Rev B contacts stacked vertically) | [2026-12-01-slide-anywhere-wiring.html](2026-12-01-slide-anywhere-wiring.html) | https://claude.ai/artifact/RpegieGC9b7KBMYgQjsooV | Proposal: rail; needs label Rev B contact change |
 | 1 Dec 2026 | **KiCad PCB Rev A, ready to order**: schematic, routed board, Gerbers, JLCPCB BOM/CPL, PDFs, STEP | [../../hardware/esl-led6-revA/README.md](../../hardware/esl-led6-revA/README.md) | — | ERC/DRC zero |
 | 27 Nov 2026 | **PCB Rev A design package (ESL-LED6)**: 3D view, drawings, schematic, BOM, placement, netlist, maker notes | [../pcb/esl-led6-revA/design.html](../pcb/esl-led6-revA/design.html) | https://claude.ai/artifact/63eo8y5UV9CjjXGpeWPoTg | 2 × SP410561N + TM1637 + CH32V003 + 78M05, 3 gold pads |

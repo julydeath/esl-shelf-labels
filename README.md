@@ -1,6 +1,6 @@
 # ESL Shelf Labels – PoC
 
-> 👉 **New to the project? Read [START-HERE.md](START-HERE.md)**: who reads what (founders, technicians, PCB designers), current status and cost. Parts explained: [docs/PARTS-GUIDE.md](docs/PARTS-GUIDE.md).
+> 👉 **New to the project? Read [START-HERE.md](START-HERE.md)**: who reads what (founders, technicians, PCB designers), current status and cost. Current design (e-paper, 2 Dec 2026): [docs/EPAPER-SYSTEM.md](docs/EPAPER-SYSTEM.md).
 > The rest of this README describes the first demo (18 Nov 2026).
 
 Electronic shelf label proof of concept: **one ESP32 drives two shelf LCDs**, and a **phone on the same Wi-Fi** changes prices from a web page.
