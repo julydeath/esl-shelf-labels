@@ -4,6 +4,36 @@ Newest entry at the top. Each entry covers: what changed, what was **tested on h
 
 ---
 
+## 2026-12-01 (evening): team reading map and parts guide
+**Changed**
+- New `START-HERE.md` (repo root): status at 1 Dec, then what to read in order for founders/CTO, technicians, and PCB/enclosure designers + factory; which docs are out of date; how to open .md/.html/.pdf/KiCad files; folder map.
+- New `docs/PARTS-GUIDE.md`: every Rev A part grouped by job (display, brain + driver, power, protection, on-board pads), with what it does, why that part, LCSC number and price per label from `bom.csv`; whole-label estimate ($1.22 parts + PCB $0.09 + SMT $0.12 + hand-soldering 24 display pins $0.39 = **$1.83 / ₹161** at 1k; earlier quoted loosely as $1.81); path to $1; Rev B changes; rail and main box (not designed); glossary.
+- `README.md`, `AGENTS.md`: point to START-HERE and the parts guide. `docs/PROJECT.md`: banner saying it's the 18 Nov e-paper/RS-485 plan, kept for history.
+
+**Tested**
+- Docs only. All relative links in the new and edited files resolve; every per-part price in the guide matches `bom.csv`.
+
+**Open**
+- `docs/PARTS-GUIDE.md` is hand-written: update it when `bom.csv` changes (Rev B).
+- Rev B, rail strip, main box, CH32V003 firmware (see the entry below).
+
+---
+
+## 2026-12-01 (later): wiring idea, slide-anywhere contact rail
+**Why**
+- The user wants labels placed and moved anywhere along 1-2 m of shelf wiring, many times, no tools, nothing live exposed. An insulated cable can't be contacted without piercing, and piercing taps leave holes on every move.
+
+**Proposal (not built)**
+- A shelf-edge contact rail: plastic strip with 3 slots along its length, copper strip at the bottom of each (+12 V, GND middle, DATA). The label's spring pins dip into the slots; the label clips on and slides anywhere. This is how Pricer Avenue, RTC Industries' patents and Häfele Loox power devices along a shelf.
+- **Needs label Rev B:** the 3 contacts must be stacked top to bottom (Rev A has them side by side, fine for a fixed clip but not for sliding); spring pins go on the label; key holes go.
+- Prototype rail: long PCB strips with 3 ENIG lanes in a standard price channel. Production: extruded profile with pressed-in brass strips.
+- Explainer: `docs/reports/2026-12-01-slide-anywhere-wiring.html` (online link in docs/reports/README.md).
+
+**Open**
+- User to confirm the rail. Then: label Rev B contacts, rail PCB strip, controller box circuit.
+
+---
+
 ## 2026-12-01: KiCad PCB Rev A built and checked, ready to order
 **Changed**
 - Freed disk (npm cache, 17 GB). Installed KiCad 10.0.8 to /Applications/KiCad from the verified Homebrew download (the cask needs sudo for its demos; copied the suite instead). Installed KiCad's default global library tables in ~/Library/Preferences/kicad/10.0.

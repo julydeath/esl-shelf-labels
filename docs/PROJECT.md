@@ -2,6 +2,8 @@
 
 _Last updated: 18 Nov 2026_
 
+> **Out of date (1 Dec 2026), kept for history.** This is the 18 Nov plan: e-paper labels on an RS-485 cable. The product is now 6-digit LED labels on 3 wires (+12 V, GND, DATA) with a slide-anywhere shelf rail. Start at [START-HERE.md](../START-HERE.md) and [PARTS-GUIDE.md](PARTS-GUIDE.md).
+
 This is the single place to read before picking up the project. It covers what we're building, what works today, the design decisions with their reasons, and what comes next.
 
 ---

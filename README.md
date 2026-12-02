@@ -1,5 +1,8 @@
 # ESL Shelf Labels – PoC
 
+> 👉 **New to the project? Read [START-HERE.md](START-HERE.md)**: who reads what (founders, technicians, PCB designers), current status and cost. Parts explained: [docs/PARTS-GUIDE.md](docs/PARTS-GUIDE.md).
+> The rest of this README describes the first demo (18 Nov 2026).
+
 Electronic shelf label proof of concept: **one ESP32 drives two shelf LCDs**, and a **phone on the same Wi-Fi** changes prices from a web page.
 
 Status (18 Nov 2026): the Wi-Fi demo works end to end. Both displays are controlled from an Android phone (Chrome) over the phone's own hotspot. Next: a 4-label demo (2 LCD + 2 × 2.9" e-paper) in `firmware/esl_4labels`.

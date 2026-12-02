@@ -1,0 +1,236 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slide-Anywhere Shelf Wiring</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: explainer, one column (max 980px). Problem, the answer (big cross-section), numbered install steps, safety, label change, how to make it, sources. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --fg:#15171c; --muted:#5b616d; --line:#dcdfe5;
+  --accent:#0a7a52; --accent-bg:#e5f4ee; --warn:#9a5b00; --warn-bg:#fbf1e1; --bad:#c62828;
+  --pwr:#d62f22; --gnd:#30343c; --data:#1f6feb; --copper:#c8902e; --gold:#d4af37;
+  --plastic:#c9ced6; --plastic2:#9aa1ad; --shelf:#e4e0d8; --shelf2:#c9c2b4; --pcb:#1f6b3a;
+  --display:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1013; --surface:#16191e; --fg:#e8eaee; --muted:#9aa0ab; --line:#2a2f37; --accent:#3cc48d; --accent-bg:#0f271d;
+  --warn:#f0b35a; --warn-bg:#2a2112; --gnd:#d5d9df; --data:#5ea2ff; --plastic:#4a515c; --plastic2:#6b7380; --shelf:#3a362f; --shelf2:#55503f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1013; --surface:#16191e; --fg:#e8eaee; --muted:#9aa0ab; --line:#2a2f37; --accent:#3cc48d; --accent-bg:#0f271d;
+  --warn:#f0b35a; --warn-bg:#2a2112; --gnd:#d5d9df; --data:#5ea2ff; --plastic:#4a515c; --plastic2:#6b7380; --shelf:#3a362f; --shelf2:#55503f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15.5px/1.6 var(--body);padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 64px}
+main{max-width:980px;margin:0 auto;display:grid;gap:36px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(28px,4.6vw,42px)} h2{font-size:24px} h3{font-size:17px}
+p{margin:0;max-width:70ch}
+a{color:inherit;text-underline-offset:2px}
+.eyebrow{font:500 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+section{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0}
+.card svg{width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.verdict{font:600 14px/1.3 var(--body)}.no{color:var(--bad)}.yes{color:var(--accent)}
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:54px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;align-items:start}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font:700 20px/44px var(--display);text-align:center}
+.step .body{display:grid;gap:8px;min-width:0}
+.step svg{width:100%;height:auto;display:block}
+.callout{background:var(--accent-bg);border-left:3px solid var(--accent);padding:12px 14px;border-radius:6px;display:grid;gap:6px}
+.note{background:var(--warn-bg);border-left:3px solid var(--warn);padding:12px 14px;border-radius:6px;display:grid;gap:6px}.note b{color:var(--warn)}
+ul.list{margin:0;padding-left:22px;display:grid;gap:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0} tr.pick td{background:var(--accent-bg)}
+.src{font-size:13px;color:var(--muted);display:grid;gap:4px}
+.controls{display:flex;gap:10px;align-items:center}
+button{font:500 14px var(--body);padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion: reduce){.anim *{animation:none!important}}
+@keyframes slideA{0%,8%{transform:translateX(0)}42%,58%{transform:translateX(330px)}92%,100%{transform:translateX(0)}}
+@keyframes slideB{0%,10%{transform:translateX(0)}45%,60%{transform:translateX(-200px)}95%,100%{transform:translateX(0)}}
+@keyframes pushOn{0%,15%{transform:translateY(-46px)}40%,85%{transform:translateY(0)}100%{transform:translateY(-46px)}}
+@keyframes pinDip{0%,30%{transform:translateY(-6px)}40%,85%{transform:translateY(0)}100%{transform:translateY(-6px)}}
+@keyframes glow{0%,38%{opacity:0}45%,82%{opacity:1}90%,100%{opacity:0}}
+.slideA{animation:slideA 7s ease-in-out infinite}.slideB{animation:slideB 7s ease-in-out infinite}
+.pushOn{animation:pushOn 4s ease-in-out infinite}.glow{animation:glow 4s linear infinite}
+</style>
+
+<main class="anim" id="anim">
+<header style="display:grid;gap:12px">
+  <span class="eyebrow">Wiring idea · for discussion · 1 Dec 2026</span>
+  <h1>Labels you can slide anywhere on the shelf</h1>
+  <p>You want this: lay the wiring along a 1–2 m shelf once, then anyone can put a label <b>anywhere</b>, move it later, take it off, add 50 more, with no tools and nothing live exposed. This page shows why an ordinary insulated wire can't do that, and what does: a <b>contact rail</b>. It's how the big shelf-label and shelf-lighting companies power things along a shelf.</p>
+  <div class="controls"><button type="button" id="pp">Pause animations</button><span class="muted" style="font-size:13px">Drawings are not to scale unless they say so.</span></div>
+</header>
+
+<section>
+  <h2>Why a normal wire can't work</h2>
+  <div class="two">
+    <div class="card">
+      <svg viewBox="0 0 400 190" role="img" aria-label="Insulated wire: the spring pin presses on plastic and never reaches the copper">
+        <rect x="40" y="90" width="320" height="56" rx="28" fill="var(--plastic)" stroke="var(--plastic2)"/>
+        <circle cx="120" cy="118" r="13" fill="var(--copper)"/><circle cx="200" cy="118" r="13" fill="var(--copper)"/><circle cx="280" cy="118" r="13" fill="var(--copper)"/>
+        <rect x="190" y="30" width="20" height="56" rx="4" fill="var(--gold)"/>
+        <text x="220" y="58" font-size="13" fill="var(--fg)" font-family="IBM Plex Mono, monospace">spring pin</text>
+        <text x="200" y="176" text-anchor="middle" font-size="13" fill="var(--muted)" font-family="IBM Plex Mono, monospace">cut end view of a 3-wire cable</text>
+      </svg>
+      <p class="verdict no">✗ The pin presses on plastic. Copper is unreachable.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 400 190" role="img" aria-label="Piercing tap: blades cut through the plastic and leave holes when moved">
+        <rect x="20" y="96" width="360" height="40" rx="20" fill="var(--plastic)" stroke="var(--plastic2)"/>
+        <rect x="20" y="111" width="360" height="10" fill="var(--copper)"/>
+        <rect x="150" y="50" width="70" height="40" rx="6" fill="var(--plastic2)"/>
+        <path d="M178 90 l7 30 l7 -30 z" fill="#9aa3ad"/>
+        <g fill="var(--bad)"><circle cx="70" cy="104" r="4"/><circle cx="100" cy="104" r="4"/><circle cx="290" cy="104" r="4"/></g>
+        <text x="85" y="160" text-anchor="middle" font-size="12" fill="var(--bad)" font-family="IBM Plex Mono, monospace">old holes</text>
+        <text x="185" y="40" text-anchor="middle" font-size="13" fill="var(--fg)" font-family="IBM Plex Mono, monospace">piercing tap</text>
+      </svg>
+      <p class="verdict no">✗ Works once, but every move leaves holes in the cable. Not for "move anytime".</p>
+    </div>
+  </div>
+  <p>So for "put it anywhere, move it anytime", the copper has to be <b>reachable along the whole length</b>, but <b>only from the label's side</b>, through narrow slots that a finger can't get into.</p>
+</section>
+
+<section>
+  <h2>The answer: a contact rail</h2>
+  <div class="card">
+    <svg viewBox="0 0 900 360" role="img" aria-label="Cross-section: shelf edge, rail with three grooves and copper strips at the bottom, label with three spring pins dipping into the grooves">
+      <!-- shelf -->
+      <rect x="20" y="40" width="250" height="40" fill="var(--shelf)" stroke="var(--shelf2)"/><text x="40" y="66" font-size="14" fill="var(--fg)" font-family="IBM Plex Mono, monospace">shelf</text>
+      <rect x="250" y="40" width="30" height="280" fill="var(--shelf)" stroke="var(--shelf2)"/>
+      <!-- rail profile (cross section), shelf edge on the left, label side on the right -->
+      <path d="M280 70 h70 v-14 h14 v22 h-14 v194 h14 v22 h-14 v-14 h-70 z" fill="var(--plastic)" stroke="var(--plastic2)" stroke-width="2"/>
+      <!-- three slots open toward the label, copper strip at the bottom of each -->
+      <g>
+        <rect x="318" y="122" width="32" height="14" fill="var(--bg)" stroke="var(--plastic2)"/><rect x="318" y="122" width="6" height="14" fill="var(--pwr)"/>
+        <rect x="318" y="172" width="32" height="14" fill="var(--bg)" stroke="var(--plastic2)"/><rect x="318" y="172" width="6" height="14" fill="var(--gnd)"/>
+        <rect x="318" y="222" width="32" height="14" fill="var(--bg)" stroke="var(--plastic2)"/><rect x="318" y="222" width="6" height="14" fill="var(--data)"/>
+      </g>
+      <!-- label: PCB with spring pins pointing left into the grooves, display facing the shopper on the right -->
+      <g class="pushOnX">
+        <rect x="400" y="80" width="12" height="200" fill="var(--pcb)"/>
+        <rect x="412" y="96" width="44" height="168" rx="3" fill="#0c0c0d"/>
+        <text x="434" y="188" text-anchor="middle" font-size="13" fill="#ff3b2b" font-family="IBM Plex Mono, monospace" transform="rotate(-90 434 188)">display</text>
+        <g fill="var(--gold)"><rect x="326" y="125" width="74" height="8" rx="3"/><rect x="326" y="175" width="74" height="8" rx="3"/><rect x="326" y="225" width="74" height="8" rx="3"/></g>
+        <rect x="372" y="80" width="28" height="200" rx="4" fill="none" stroke="var(--plastic2)" stroke-dasharray="4 3"/>
+        <text x="386" y="300" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="IBM Plex Mono, monospace">label case</text>
+      </g>
+      <g class="glow"><circle cx="322" cy="129" r="9" fill="none" stroke="var(--pwr)" stroke-width="3"/><circle cx="322" cy="179" r="9" fill="none" stroke="var(--gnd)" stroke-width="3"/><circle cx="322" cy="229" r="9" fill="none" stroke="var(--data)" stroke-width="3"/></g>
+      <!-- finger -->
+      <ellipse cx="600" cy="180" rx="46" ry="26" fill="#e3b38f" opacity=".85"/><text x="600" y="226" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="IBM Plex Mono, monospace">a finger (≈15 mm)</text>
+      <text x="600" y="246" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="IBM Plex Mono, monospace">can't enter a 2 mm slot</text>
+      <!-- labels -->
+      <g font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--fg)">
+        <text x="700" y="110">+12 V copper strip</text><line x1="696" y1="106" x2="330" y2="129" stroke="var(--pwr)" stroke-width="1.2"/>
+        <text x="700" y="140">GND copper strip (middle)</text><line x1="696" y1="136" x2="330" y2="179" stroke="var(--gnd)" stroke-width="1.2"/>
+        <text x="700" y="170">DATA copper strip</text><line x1="696" y1="166" x2="330" y2="229" stroke="var(--data)" stroke-width="1.2"/>
+        <text x="700" y="290">rail (plastic), clipped</text><text x="700" y="306">onto the shelf front</text><line x1="696" y1="290" x2="300" y2="280" stroke="var(--plastic2)" stroke-width="1.2"/>
+      </g>
+      <text x="450" y="30" text-anchor="middle" font-size="14" fill="var(--muted)" font-family="IBM Plex Mono, monospace">cut through the shelf edge (side view)</text>
+    </svg>
+    <ul class="list">
+      <li>The <b>rail</b> is a plastic strip as long as the shelf, clipped or stuck onto the shelf front, where the paper price strip goes today.</li>
+      <li>It has <b>three narrow slots</b> running its full length. At the bottom of each slot is a <b>copper strip</b>: +12 V, GND (middle), DATA.</li>
+      <li>The label carries <b>three spring pins</b> that dip into the slots and press on the copper, <b>anywhere along the rail</b>.</li>
+      <li>Everything a hand can touch is plastic. The copper sits 2 mm deep in slots narrower than a fingertip.</li>
+    </ul>
+  </div>
+  <div class="callout"><b>Think of the rail as your "wire with rings"</b><p>It's the same thing, except the "rings" (labels) can slide forever without damaging anything. One rail per shelf floor, cut to any length, plugged into the controller box.</p></div>
+</section>
+
+<section>
+  <h2>Step by step</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div class="body">
+      <h3>Cut the rail to the shelf length</h3>
+      <svg viewBox="0 0 800 90" role="img" aria-label="Rail being cut to length"><rect x="20" y="30" width="700" height="30" rx="4" fill="var(--plastic)" stroke="var(--plastic2)"/><g stroke="var(--copper)" stroke-width="3"><line x1="20" y1="38" x2="720" y2="38"/><line x1="20" y1="45" x2="720" y2="45"/><line x1="20" y1="52" x2="720" y2="52"/></g><line x1="600" y1="15" x2="600" y2="75" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 4"/><text x="610" y="20" font-size="12" fill="var(--bad)" font-family="IBM Plex Mono, monospace">cut here</text><text x="310" y="84" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="IBM Plex Mono, monospace">1–2 m per shelf floor, like cutting a curtain track</text></svg>
+      <p>The rail comes in long pieces. Cut it to the shelf width. An end cap closes the cut end.</p>
+    </div></div>
+    <div class="step"><div class="n">2</div><div class="body">
+      <h3>Clip it on the shelf and plug its lead into the controller</h3>
+      <svg viewBox="0 0 800 140" role="img" aria-label="Rail on the shelf front with a lead to the controller box"><rect x="20" y="20" width="560" height="40" fill="var(--shelf)" stroke="var(--shelf2)"/><rect x="20" y="60" width="560" height="34" rx="3" fill="var(--plastic)" stroke="var(--plastic2)"/><g stroke="var(--copper)" stroke-width="2.5"><line x1="20" y1="68" x2="580" y2="68"/><line x1="20" y1="77" x2="580" y2="77"/><line x1="20" y1="86" x2="580" y2="86"/></g><path d="M580 77 C 630 77 640 110 690 110" stroke="var(--fg)" stroke-width="3" fill="none"/><rect x="690" y="88" width="90" height="44" rx="6" fill="var(--surface)" stroke="var(--fg)"/><text x="735" y="114" text-anchor="middle" font-size="12" fill="var(--fg)" font-family="IBM Plex Mono, monospace">controller</text><text x="300" y="120" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="IBM Plex Mono, monospace">one short lead per floor; the controller has a fuse on each lead</text></svg>
+      <p>Each shelf floor gets one rail and one lead. The controller box (one per rack) feeds all of them.</p>
+    </div></div>
+    <div class="step"><div class="n">3</div><div class="body">
+      <h3>Push a label on anywhere: click</h3>
+      <svg viewBox="0 0 800 150" role="img" aria-label="Label pushed onto the rail"><rect x="20" y="96" width="760" height="34" rx="3" fill="var(--plastic)" stroke="var(--plastic2)"/><g stroke="var(--copper)" stroke-width="2.5"><line x1="20" y1="104" x2="780" y2="104"/><line x1="20" y1="113" x2="780" y2="113"/><line x1="20" y1="122" x2="780" y2="122"/></g>
+        <g class="pushOn"><rect x="330" y="48" width="140" height="48" rx="5" fill="#141416" stroke="var(--plastic2)"/><text x="400" y="80" text-anchor="middle" font-size="22" fill="#ff3b2b" font-family="IBM Plex Mono, monospace">1299.50</text></g>
+        <text x="400" y="146" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="IBM Plex Mono, monospace">snaps onto the rail's lips; the spring pins touch the copper; the label shows its price within a second</text></svg>
+    </div></div>
+    <div class="step"><div class="n">4</div><div class="body">
+      <h3>Slide to move, pull to remove</h3>
+      <svg viewBox="0 0 800 120" role="img" aria-label="Labels sliding along the rail"><rect x="20" y="66" width="760" height="34" rx="3" fill="var(--plastic)" stroke="var(--plastic2)"/><g stroke="var(--copper)" stroke-width="2.5"><line x1="20" y1="74" x2="780" y2="74"/><line x1="20" y1="83" x2="780" y2="83"/><line x1="20" y1="92" x2="780" y2="92"/></g>
+        <g class="slideA"><rect x="40" y="20" width="120" height="46" rx="5" fill="#141416"/><text x="100" y="51" text-anchor="middle" font-size="20" fill="#ff3b2b" font-family="IBM Plex Mono, monospace">49.50</text></g>
+        <g class="slideB"><rect x="600" y="20" width="120" height="46" rx="5" fill="#141416"/><text x="660" y="51" text-anchor="middle" font-size="20" fill="#ff3b2b" font-family="IBM Plex Mono, monospace">12.99</text></g></svg>
+      <p>No tools, no damage. Move it 1,000 times; nothing wears except the spring-pin tips (rated 10,000 presses).</p>
+    </div></div>
+    <div class="step"><div class="n">5</div><div class="body">
+      <h3>Add as many as fit</h3>
+      <p>A label is 8.6 cm wide, so up to <b>11 labels per metre</b> side by side, <b>23 on a 2 m shelf</b>. The controller finds new labels by their serial numbers. Nobody types an address.</p>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Why it's safe</h2>
+  <ul class="list">
+    <li><b>12 V</b>: the same low-voltage class as a laptop charger. Touching it does nothing.</li>
+    <li><b>Copper is recessed</b> in 2 mm slots facing the shelf, not the shopper.</li>
+    <li>If a coin or key bridges two strips, the <b>fuse on that floor's lead</b> in the controller trips and resets by itself. Other floors keep working.</li>
+    <li>The rail shape is <b>one-way</b> (one lip differs), so a label can't go on upside down. GND is the middle strip anyway.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>One change this needs on the label</h2>
+  <div class="two">
+    <div class="card">
+      <svg viewBox="0 0 400 170" role="img" aria-label="Rev A: three pads side by side along the label"><rect x="20" y="20" width="360" height="104" rx="6" fill="var(--pcb)"/><g fill="var(--gold)"><rect x="150" y="45" width="22" height="54" rx="3"/><rect x="189" y="45" width="22" height="54" rx="3"/><rect x="228" y="45" width="22" height="54" rx="3"/></g><path d="M40 150 h320" stroke="var(--bad)" stroke-width="2" marker-end="url(#a1)"/><text x="200" y="166" text-anchor="middle" font-size="12" fill="var(--bad)" font-family="IBM Plex Mono, monospace">sliding this way drags each pin across the others</text><defs><marker id="a1" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="var(--bad)"/></marker></defs></svg>
+      <p class="verdict no">Rev A (built today): 3 pads <b>side by side</b>. Right for a fixed clip, wrong for a rail.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 400 170" role="img" aria-label="Rev B: three contacts stacked top to bottom"><rect x="20" y="20" width="360" height="104" rx="6" fill="var(--pcb)"/><g fill="var(--gold)"><circle cx="200" cy="40" r="9"/><circle cx="200" cy="72" r="9"/><circle cx="200" cy="104" r="9"/></g><g font-size="11" fill="#fff" font-family="IBM Plex Mono, monospace"><text x="216" y="44">+12V</text><text x="216" y="76">GND</text><text x="216" y="108">DATA</text></g><path d="M40 150 h320" stroke="var(--accent)" stroke-width="2" marker-end="url(#a2)"/><text x="200" y="166" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="IBM Plex Mono, monospace">each pin stays on its own strip while sliding</text><defs><marker id="a2" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="var(--accent)"/></marker></defs></svg>
+      <p class="verdict yes">Rev B: 3 spring pins <b>stacked top to bottom</b>, soldered on the label. The label clips straight onto the rail, so there's no separate clip part.</p>
+    </div>
+  </div>
+  <div class="note"><b>Before ordering Rev A</b><p>If we go with the rail, the label needs this small change first: the 3 contacts turn from a row into a column, the spring pins move onto the label, and the key holes go. Everything else (displays, chips, circuit) stays the same.</p></div>
+</section>
+
+<section>
+  <h2>How the rail gets made</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Way</th><th>What it is</th><th>Good for</th><th>Cost (estimate)</th></tr></thead>
+    <tbody>
+      <tr class="pick"><td><b>PCB rail strips</b></td><td>Long thin circuit boards (e.g. 50 cm × 12 mm) with 3 gold copper lanes, slid into a standard plastic price channel; pieces joined end to end. We can design it in KiCad today, the same way as the label.</td><td><b>First prototypes</b>: fast, no tooling</td><td>A few dollars per metre in small batches</td></tr>
+      <tr><td><b>Extruded plastic profile with copper strips</b></td><td>The rail's plastic shape made by extrusion (like curtain or lighting track) with brass or copper strips pressed into the slots. Like Häfele's Loox bus bar.</td><td><b>Mass production</b>: cheapest per metre</td><td>One-time die cost, then cents per metre (needs a quote)</td></tr>
+      <tr><td>Piercing taps on flat cable</td><td>The earlier clip-on idea.</td><td>Labels that never move</td><td>Cheapest, but not "move anytime"</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Who already does this</h2>
+  <ul class="list">
+    <li><b>Pricer Avenue</b>: a powered shelf-edge rail for electronic shelf labels.</li>
+    <li><b>RTC Industries</b>: patent for a shelf-front rail with conductive strips that powers devices <i>at any point along the rail</i>, under 24 V.</li>
+    <li><b>Häfele Loox</b> and <b>aspectLED</b>: 12/24 V bus bars and power strips for shelf lighting, where lights clip on anywhere.</li>
+  </ul>
+</section>
+
+<section class="src">
+  <h3 style="color:var(--fg)">Sources</h3>
+  <span><a href="https://www.pricer.com/products/pricer-avenue">Pricer Avenue</a> · <a href="https://patents.google.com/patent/US10631635">US10631635B2 low-voltage power system for a merchandise display</a> · <a href="https://patents.google.com/patent/US9225131">US9225131B2 low-voltage supply with magnetic connections</a></span>
+  <span><a href="https://www.cabinetparts.com/p/hafele-lighting-for-cabinets-and-furniture-led-cabinet-lighting-HAF83374996-p141838">Häfele Loox bus bar</a> · <a href="https://www.aspectled.com/products/power-distribution-strip-track-for-universal-wired-low-voltage-retail-shelf-lighting-system">aspectLED power distribution strip</a> · <a href="https://hl-display.com/our-offer/price-communication/shelf-edge-carrier-rails">HL Display shelf-edge rails</a></span>
+</section>
+</main>
+<script>
+const b=document.getElementById('pp'),m=document.getElementById('anim');
+b.addEventListener('click',()=>{const p=m.classList.toggle('paused');b.textContent=p?'Play animations':'Pause animations'});
+</script>
