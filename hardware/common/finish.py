@@ -8,8 +8,9 @@ import pcbnew as P
 d = kgen.load_design(sys.argv[1])
 pcb = os.path.join(d.PROJ, d.NAME + '.kicad_pcb')
 board = P.LoadBoard(pcb)
-if getattr(d, 'ROUTE', True):
-    if not P.ImportSpecctraSES(board, os.path.join(d.PROJ, 'route', d.NAME + '.ses')):
+ses = os.path.join(d.PROJ, 'route', d.NAME + '.ses')
+if getattr(d, 'ROUTE', True) and os.environ.get('SKIP_ROUTE') != '1':
+    if not os.path.exists(ses) or not P.ImportSpecctraSES(board, ses):
         raise SystemExit('SES import failed')
 W, H = d.BOARD['w'], d.BOARD['h']
 for z in getattr(d, 'ZONES', []):
@@ -17,9 +18,10 @@ for z in getattr(d, 'ZONES', []):
         zone = P.ZONE(board)
         zone.SetLayer({'F.Cu': P.F_Cu, 'B.Cu': P.B_Cu}[layer]); zone.SetNet(board.FindNet(z['net'])); zone.SetIsFilled(False)
         zone.SetLocalClearance(P.FromMM(z.get('clearance', 0.3))); zone.SetMinThickness(P.FromMM(0.25))
-        zone.SetPadConnection(P.ZONE_CONNECTION_THERMAL)
+        zone.SetPadConnection(P.ZONE_CONNECTION_THT_THERMAL)
         zone.SetThermalReliefGap(P.FromMM(0.3)); zone.SetThermalReliefSpokeWidth(P.FromMM(0.4))
         zone.SetAssignedPriority(z.get('priority', 0))
+        zone.SetIslandRemovalMode(P.ISLAND_REMOVAL_MODE_ALWAYS)   # no floating copper islands
         zone.SetZoneName('%s_%s' % (z['net'], layer[0]))
         ol = zone.Outline(); ol.NewOutline()
         x1, y1, x2, y2 = z.get('rect', (0.2, 0.2, W - 0.2, H - 0.2))

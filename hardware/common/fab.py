@@ -11,10 +11,10 @@ d = kgen.load_design(sys.argv[1])
 FAB = os.path.join(d.PROJ, 'fab')
 base = '%s-rev%s' % (d.NAME, d.REV)
 
-def groups(parts):
+def groups(parts, by_purpose=True):
     out = []
     for p in parts:
-        key = (p['value'], p['fp'], p['lcsc'], p['purpose'])
+        key = (p['value'], p['fp'], p['lcsc']) + ((p['purpose'],) if by_purpose else ())
         for g in out:
             if g['key'] == key:
                 g['refs'].append(p['ref']); break
@@ -25,7 +25,7 @@ def groups(parts):
 jlc = [p for p in d.PARTS if p['bom'] and p['jlc'] and p['lcsc']]
 with open(os.path.join(FAB, base + '-BOM-JLCPCB.csv'), 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['Comment', 'Designator', 'Footprint', 'JLCPCB Part #'])
-    for g in groups(jlc):
+    for g in groups(jlc, by_purpose=False):
         w.writerow([g['p']['value'], ','.join(g['refs']), g['p']['fp'].split(':')[1], g['p']['lcsc']])
 jrefs = {p['ref'] for p in jlc}
 with open(os.path.join(FAB, base + '-CPL-JLCPCB.csv'), 'w', newline='') as f:
@@ -63,4 +63,4 @@ L += ['', '| Total | $ | ₹ |', '|---|---|---|',
 L += getattr(d, 'COST_NOTES', [])
 open(os.path.join(d.PROJ, 'PARTS.md'), 'w').write('\n'.join(L) + '\n')
 print('JLCPCB BOM (%d lines), CPL, priced BOM and PARTS.md written; parts per board $%.2f (machine $%.2f + hand $%.2f)'
-      % (len(groups(jlc)), tot_m + tot_h, tot_m, tot_h))
+      % (len(groups(jlc, False)), tot_m + tot_h, tot_m, tot_h))

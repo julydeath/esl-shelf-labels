@@ -5,6 +5,8 @@ set -euo pipefail
 B="$(cd "$1" && pwd)"; C="$(cd "$(dirname "$0")" && pwd)"
 NAME=$(sed -n "s/^NAME *= *'\(.*\)'.*/\1/p" "$B/scripts/design.py"); REV=$(sed -n "s/^REV *= *'\(.*\)'.*/\1/p" "$B/scripts/design.py")
 ROUTE=$(grep -q "^ROUTE *= *False" "$B/scripts/design.py" && echo 0 || echo 1)
+ISO_SIDE=$(sed -n "s/^ISO_SIDE *= *'\(.*\)'.*/\1/p" "$B/scripts/design.py"); ISO_SIDE=${ISO_SIDE:-top}
+ISO_ROT=$(sed -n "s/^ISO_ROT *= *'\(.*\)'.*/\1/p" "$B/scripts/design.py"); ISO_ROT=${ISO_ROT:--35,0,25}
 KC=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 KP=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3
 JAVA=${JAVA:-/opt/homebrew/opt/openjdk/bin/java}   # Java 25+; the native freerouting-cli 2.5.0 crashes on macOS
@@ -47,6 +49,6 @@ python3 "$C/fab.py" "$B"
 RW=${RENDER_W:-1800}; RH=${RENDER_H:-900}
 "$KC" pcb render --side top --width $RW --height $RH --quality high -o "fab/render/$NAME-front.png" "$NAME.kicad_pcb" 2>&1 | quiet >/dev/null
 "$KC" pcb render --side bottom --width $RW --height $RH --quality high -o "fab/render/$NAME-back.png" "$NAME.kicad_pcb" 2>&1 | quiet >/dev/null
-"$KC" pcb render --side ${ISO_SIDE:-top} --perspective --rotate "${ISO_ROT:--35,0,25}" --width $RW --height $RH --quality high -o "fab/render/$NAME-3d.png" "$NAME.kicad_pcb" 2>&1 | quiet >/dev/null || true
+"$KC" pcb render --side "$ISO_SIDE" --perspective --rotate "$ISO_ROT" --width $RW --height $RH --quality high -o "fab/render/$NAME-3d.png" "$NAME.kicad_pcb" 2>&1 | quiet >/dev/null || true
 "$KC" pcb export step --subst-models -o "fab/$NAME-rev$REV.step" "$NAME.kicad_pcb" 2>&1 | quiet >/dev/null || true
 echo "fab/: gerbers zip, JLCPCB BOM + CPL, priced BOM, schematic + assembly PDFs, renders, STEP; PARTS.md"

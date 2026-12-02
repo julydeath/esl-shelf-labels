@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/manoj/Developer/github/julydeath/esl-shelf-labels/hardware/esl-rail-revA/esl-rail.kicad_sch")
-		(date "2026-12-02T13:16:08")
+		(date "2026-12-02T13:40:02")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")

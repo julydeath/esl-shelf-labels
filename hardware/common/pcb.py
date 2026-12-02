@@ -94,6 +94,8 @@ for part in d.PARTS:
             f = fp.GetField(k)
             if f is not None: f.SetVisible(False)
     fp.SetExcludedFromBOM(not part['bom'])
+    if ref in getattr(d, 'SOLID_ZONE', ()):
+        fp.SetLocalZoneConnection(P.ZONE_CONNECTION_FULL)   # e.g. connector shells: solid to the ground pour
     board.Add(fp)
     x, y = bx(part['x'], part['side']), part['y']
     fp.SetPosition(V(x, y))
@@ -153,7 +155,5 @@ if getattr(d, 'ROUTE', True):
     dsn = os.path.join(d.PROJ, 'route', d.NAME + '.dsn')
     if not P.ExportSpecctraDSN(board, dsn): raise SystemExit('DSN export failed')
 print('board: %d footprints, %d nets' % (len(board.GetFootprints()), len(netinfo)))
-for part in d.PARTS:
-    if part['orient']:
-        fp = board.FindFootprintByReference(part['ref'])
-        print('  %-5s %s %3d deg' % (part['ref'], 'back ' if fp.IsFlipped() else 'front', fp.GetOrientationDegrees()))
+print('  orientation: ' + ', '.join('%s %s%d' % (p['ref'], 'B' if p['side'] == 'B' else '', board.FindFootprintByReference(p['ref']).GetOrientationDegrees())
+                                    for p in d.PARTS if p['orient'] and p['ref'][0] in 'UQJ'))
