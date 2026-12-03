@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/manoj/Developer/github/julydeath/esl-shelf-labels/hardware/esl-box-revA/esl-box.kicad_sch")
-		(date "2026-12-02T13:40:42")
+		(date "2026-12-03T17:22:39")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
