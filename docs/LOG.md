@@ -4,6 +4,33 @@ Newest entry at the top. Each entry covers: what changed, what was **tested on h
 
 ---
 
+## 2026-12-03: Nitin's POC brief rev 2; P1 bus test software; LCD tag board
+**Why**
+- The team's brief (copied to `docs/POC-BRIEF-rev2.md`): Tag A segment LCD + Tag B e-paper on one rail, locate light, QR, location; eight POCs (P1-P8). The user asked to start with P1 (bus on dev boards) and the LCD tag. Status map: `docs/POC-PLAN.md`.
+
+**Changed**
+- `firmware/bus_proto/esl_bus_proto.h`: frame format (0x55 preamble, SOF 0xA5, LEN, 32-bit addr, cmd, payload <= 32, CRC-16/CCITT-FALSE), parser with 5 ms gap reset, commands PING/INFO/ECHO/SET_TEXT/FLASH/GET_TEXT/DISCOVER/REGISTER/FORGET_ALL/SET_BAUD. Host test `test_proto.c` (round trip all lengths, every 1-bit error caught, gaps, back-to-back).
+- `firmware/bus_tag_ch32`: bare-metal CH32V003 tag (own startup, linker script, register map, libgcc helpers), USART1 single-wire half-duplex on PD5, polled at 24 MHz, random-slot discovery, keeps registration 60 s, baud fallback, locate light on PC3/PC4/PD2 with software PWM and self time-out. `build.py` uses the Arduino ESP32 core's riscv32-esp-elf-gcc with -march=rv32ec_zicsr -mabi=ilp32e -nostdlib (checked: entry 0x0, RVE flag, no M instructions, no x16-x31). 2,330 B flash, 192 B RAM.
+- `firmware/bus_gateway`: ESP32-C3, GPIO4 open-drain TX + GPIO5 RX, JSON-lines USB commands (scan, list, ping, tinfo, text, gettext, flash, stress, baud, set name/aisle/side), hot-plug discovery every 3 s, keep-alive pings, lost-tag events, Preferences for name/aisle/side.
+- `tools/esl_bus.py`: laptop tool for several gateways (auto-detects Espressif USB), bind by QR link, price by product, where, qr, stress with pass/fail per 1,000, full logging; `--sim GxT` simulated gateways. `tools/bus_selftest.py` runs everything without hardware.
+- `hardware/esl-lcd-revA`: LCD tag POC, 64 x 40 mm. HT1621 SSOP-48 (MSKSEMI C20627217; pin-out read from its datasheet), 2x20 glass socket (SEG0-31 on 1-32, COM0-3 on 33-36, 2 ID lines), bench-module header in PDC-6X1 order, VLCD trimmer, XL-5050RGBC locate light driven from 12 V via AO3400A, 5.00 mm combined pogo/stamped contact pads, UMW HT7533-1, AO3400A DATA level shifter. Parts $1.06. ERC/DRC 0.
+- `hardware/common`: post-route widening of necked tracks to the minimum width (DRC then confirms clearance); docs BUS-PROTOCOL, P1-BUS-TEST, POC-PLAN; START-HERE and AGENTS updated.
+
+**Findings**
+- 24-pin HT1621 (C20627216) brings out only SEG9-SEG22 (14 lines): max 56 segments at 4-way; the brief's middle layout (57) doesn't fit.
+- XL-5050RGBC green/blue Vf 2.8-3.4 V: locate light must run from 12 V, not 3.3 V.
+- The brief's BAT54S + resistor DATA clamp can't meet "12 V forever" and "unpowered doesn't load the bus" on a 3.3 V tag; level shifter used instead.
+
+**Tested**
+- Software only: protocol host test, tag build, gateway compile, laptop tool vs simulated gateways (bus_selftest: ALL PASSED). All four boards ERC/DRC 0. **Nothing run on hardware.**
+
+**Open**
+- Run P1 on the bench (docs/P1-BUS-TEST.md); buy 9 more CH32V003 dev boards.
+- Update ESL-EPD (locate light, 5 mm contacts, stamped pads, both booster FETs), ESL-RAIL (15-20 mm, 5 mm pitch, 3 mm lanes, 30 cm, gold + tin) and ESL-BOX / gateway adapter (3.3/5 V pull-up select) to the brief; then one JLCPCB order.
+- Firmware v2: HT1621 LCD driving (L1-L6), e-paper pass-through drawing, sleep. Glass adapter boards once glass pin-outs are known.
+
+---
+
 ## 2026-12-02: direction change to e-paper; label, main box and rail PCBs
 **Why**
 - LED labels rejected by the team for electricity use (20-30k labels per shop). Custom LCD (FSTN/STN) on hold until the display spec is ready. E-paper raw panels 2.13"-2.9" now; one label PCB for every size.

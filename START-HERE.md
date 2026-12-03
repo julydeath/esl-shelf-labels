@@ -1,6 +1,8 @@
 # Start here
 
-_Reading map for the team. Updated 2 Dec 2026._
+_Reading map for the team. Updated 3 Dec 2026._
+
+> **New (3 Dec): Nitin's POC brief rev 2** ([docs/POC-BRIEF-rev2.md](docs/POC-BRIEF-rev2.md)): two tags on one rail. **Tag A is LCD** (low cost), **Tag B is e-paper**, and both get a locate light, a QR code and a location. **Status per POC:** [docs/POC-PLAN.md](docs/POC-PLAN.md). Built so far for it: the LCD tag board ([hardware/esl-lcd-revA](hardware/esl-lcd-revA/README.md)) and the P1 bus test (firmware + laptop tool, [docs/P1-BUS-TEST.md](docs/P1-BUS-TEST.md)).
 
 Find your role below and read the files in order. Each line says what you get from it.
 
@@ -42,7 +44,8 @@ About 45 minutes in total.
 | # | Read | You get |
 |---|---|---|
 | 1 | This page, "Where we are" | Status and next steps |
-| 2 | [docs/EPAPER-SYSTEM.md](docs/EPAPER-SYSTEM.md) | **The main document:** why e-paper, supported panel sizes, the 3 boards, cost per label, electricity for 10,000 labels, speed, risks, first order |
+| 2 | [docs/POC-BRIEF-rev2.md](docs/POC-BRIEF-rev2.md) and [docs/POC-PLAN.md](docs/POC-PLAN.md) | **Nitin's plan** (LCD tag + e-paper tag, eight POCs, cost targets) and where each POC stands |
+| 2b | [docs/EPAPER-SYSTEM.md](docs/EPAPER-SYSTEM.md) | **The main document:** why e-paper, supported panel sizes, the 3 boards, cost per label, electricity for 10,000 labels, speed, risks, first order |
 | 3 | [docs/PARTS-GUIDE-EPAPER.md](docs/PARTS-GUIDE-EPAPER.md) | Every part on the label and main box by job, in plain words, with prices |
 | 4 | [docs/reports/2026-12-01-slide-anywhere-wiring.html](docs/reports/2026-12-01-slide-anywhere-wiring.html) | How labels get power and data on the shelf, and why it has to be a rail |
 | 5 | [docs/reports/README.md](docs/reports/README.md) | List of every decision so far, with dates and private online links |
@@ -58,7 +61,12 @@ About 45 minutes in total.
 
 **First, what the parts are:** [docs/PARTS-GUIDE-EPAPER.md](docs/PARTS-GUIDE-EPAPER.md). It has a jargon table at the bottom.
 
-### The e-paper boards
+### Run the P1 bus test now (no PCB needed)
+[docs/P1-BUS-TEST.md](docs/P1-BUS-TEST.md): wiring, building and flashing, the laptop tool, the tests to record. The protocol is in [docs/BUS-PROTOCOL.md](docs/BUS-PROTOCOL.md).
+
+### The e-paper and LCD boards
+- **LCD tag (Tag A):** [hardware/esl-lcd-revA/README.md](hardware/esl-lcd-revA/README.md). Glass socket pin-out, bench LCD header, contrast trimmer, ordering.
+
 | # | Read | You get |
 |---|---|---|
 | 1 | [hardware/esl-epd-revA/README.md](hardware/esl-epd-revA/README.md) | The label: how the panel and its cable go on, the panel size jumpers, ordering, programming, first checks |
@@ -91,7 +99,7 @@ About 45 minutes in total.
 
 | # | Share | What it is |
 |---|---|---|
-| 1 | [hardware/esl-epd-revA/](hardware/esl-epd-revA/README.md), [hardware/esl-box-revA/](hardware/esl-box-revA/README.md), [hardware/esl-rail-revA/](hardware/esl-rail-revA/README.md) | KiCad 10 projects: schematic, board, project symbols and footprints, README |
+| 1 | [hardware/esl-lcd-revA/](hardware/esl-lcd-revA/README.md), [hardware/esl-epd-revA/](hardware/esl-epd-revA/README.md), [hardware/esl-box-revA/](hardware/esl-box-revA/README.md), [hardware/esl-rail-revA/](hardware/esl-rail-revA/README.md) | KiCad 10 projects: schematic, board, project symbols and footprints, README |
 | 2 | `hardware/<board>/fab/` | Factory files: Gerbers zip, JLCPCB BOM + CPL, priced BOM, PDFs, **STEP 3D model** for the case |
 | 3 | [docs/EPAPER-SYSTEM.md](docs/EPAPER-SYSTEM.md) | Panel sizes and outlines the case must fit, the system, the risks |
 | 4 | [docs/reports/2026-12-01-slide-anywhere-wiring.html](docs/reports/2026-12-01-slide-anywhere-wiring.html) | The rail and label contact idea |
@@ -130,11 +138,12 @@ About 45 minutes in total.
 
 | Folder | What's in it |
 |---|---|
-| `hardware/esl-epd-revA/`, `esl-box-revA/`, `esl-rail-revA/` | **Current:** e-paper label, main box, rail (KiCad + factory files) |
+| `hardware/esl-lcd-revA/`, `esl-epd-revA/`, `esl-box-revA/`, `esl-rail-revA/` | **Current:** LCD tag, e-paper tag, main box, rail (KiCad + factory files) |
 | `hardware/common/` | The shared generator that builds those projects |
 | `hardware/esl-led6-revA/` | LED label (on hold) |
 | `docs/` | System document, parts guides, log, decision reports |
 | `docs/generate/` | Scripts that make diagrams, packages and the power model. Edit these, not their output. |
-| `firmware/` | ESP32 programs for the bench demos |
+| `firmware/` | ESP32 bench demos; **`bus_tag_ch32`** (tag firmware), **`bus_gateway`** (gateway), **`bus_proto`** (shared protocol) |
+| `tools/esl_bus.py`, `tools/bus_selftest.py` | Laptop tool for the bus tests; self-test without hardware |
 | `docs/circuits/` | Bench wiring diagrams |
 | `tools/` | Serial log viewer, Windows flash script, RS-485 test sender |

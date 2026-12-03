@@ -4,7 +4,17 @@
 
 Read this first. Then read [`START-HERE.md`](START-HERE.md) (current status, reading map by role) and [`docs/PARTS-GUIDE.md`](docs/PARTS-GUIDE.md) (every label part: purpose, price), and [`docs/circuits/README.md`](docs/circuits/README.md) for the bench wiring. [`docs/PROJECT.md`](docs/PROJECT.md) is the 18 Nov e-paper/RS-485 plan, kept for history.
 
-**Current direction (2 Dec 2026): wired e-paper labels.**
+**Current plan (3 Dec 2026): Nitin's POC brief rev 2** ([`docs/POC-BRIEF-rev2.md`](docs/POC-BRIEF-rev2.md)). There are two tags on one rail: Tag A (segment LCD) and Tag B (e-paper). Status per POC is in [`docs/POC-PLAN.md`](docs/POC-PLAN.md); keep it updated.
+- **LCD tag board:** [`hardware/esl-lcd-revA/`](hardware/esl-lcd-revA/README.md). Built with the same generator as the other boards.
+- **Bus:** protocol [`docs/BUS-PROTOCOL.md`](docs/BUS-PROTOCOL.md).
+  - Tag firmware: `firmware/bus_tag_ch32`, bare-metal CH32V003. Build with `python3 firmware/bus_tag_ch32/build.py`; it uses the Arduino ESP32 core's RISC-V GCC with `-nostdlib`, so nothing else needs installing.
+  - Gateway: `firmware/bus_gateway` (ESP32-C3).
+  - Shared code: `firmware/bus_proto/esl_bus_proto.h`. **Copy it to `firmware/bus_gateway/` whenever it changes.**
+  - Laptop tool: `tools/esl_bus.py`.
+  - Self-test: `python3 tools/bus_selftest.py --gateway`. It must say ALL PASSED before you commit bus changes.
+- **Bench guide for P1:** [`docs/P1-BUS-TEST.md`](docs/P1-BUS-TEST.md).
+
+**Direction (2 Dec 2026): wired e-paper labels.**
 - **Why:** LED digits were rejected for electricity use (20-30k labels per shop). A custom LCD (FSTN/STN) is on hold.
 - **The boards**, all ERC/DRC zero:
   - [`hardware/esl-epd-revA/`](hardware/esl-epd-revA/README.md): label, one PCB for raw 2.13"-2.9" SSD1680-family panels.
@@ -78,6 +88,8 @@ arduino-cli lib install "HT1621" "GxEPD2" "Adafruit GFX Library"   # tested: HT1
 | `firmware/led_direct_test` | 13–14 | ⚠️ 1 digit ✅; 5 digits: digit 3 dark (open). QUICK test, digits wired straight to the ESP32; `ALL_ON` switch |
 | `firmware/esl_led_direct` | 14 | ⚠️ Compiles, not built yet: **QUICK phone app**, one 5-digit label, only wires, multiplexed |
 | `firmware/rs485_label` + `tools/send_price.py` | 7 | ⚠️ Untested on hardware |
+| `firmware/bus_tag_ch32` | P1 bench / ESL-LCD / ESL-EPD | ⚠️ Builds (2.3 KB); not run on hardware. Tag side of the single-wire bus: discovery, ping, echo, text, locate light |
+| `firmware/bus_gateway` | P1 bench (GPIO4 TX open-drain + GPIO5 RX, 4.7k to 3V3) | ⚠️ Compiles; not run on hardware. USB JSON commands; `tools/esl_bus.py` drives it |
 
 ### esl_4labels quick facts
 - Labels 1–2 are LCDs, labels 3–4 are e-papers.
