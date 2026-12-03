@@ -2,6 +2,8 @@
 
 _Written 2 Dec 2026. The current direction; it replaces the LED label for now._
 
+> **3 Dec 2026:** the POC brief rev 2 ([POC-BRIEF-rev2.md](POC-BRIEF-rev2.md)) now defines two tags, LCD and 2.13" e-paper. The boards below were updated to Rev B for it: [esl-epd-revB](../hardware/esl-epd-revB/README.md), [esl-box-revB](../hardware/esl-box-revB/README.md), [esl-rail-revB](../hardware/esl-rail-revB/README.md). Status: [POC-PLAN.md](POC-PLAN.md). The costs and electricity figures here still hold.
+
 **In one line:** wired e-paper labels that click onto a shelf rail anywhere. One label PCB fits every raw 2.13" to 2.9" panel; one main box per rack runs about 100 labels from the shop's Wi-Fi. For 10,000 labels the electricity is about **45 kWh a month (≈ ₹450)**, and almost all of that is the main boxes.
 
 ---

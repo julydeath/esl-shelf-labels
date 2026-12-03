@@ -4,6 +4,25 @@ Newest entry at the top. Each entry covers: what changed, what was **tested on h
 
 ---
 
+## 2026-12-03 (later): e-paper tag, rail and main box updated to the POC brief (Rev B)
+**Changed** (new folders; Rev A kept and marked superseded)
+- `hardware/esl-epd-revB`: 68 x 27 x 1.0 mm, 2.13" panel. XL-5050RGBC locate light on a front tab past the panel, driven from 12 V (1 k + AO3400A x 3); 5.00 mm combined pogo / stamped contact pads; booster switch in SOT-323 (TECH PUBLIC SI1308EDL C7603347 fitted, Vishay C469327 for E5); 200 mA PTC; UMW HT7533-1; panel pins moved (CS PC0, D/C PC1, RES PC2, BUSY PD4) so the light uses PC3/PC4/PD2 like the LCD tag and firmware. Parts $0.95. ERC/DRC 0.
+- `hardware/esl-rail-revB`: 300 x 16 mm, 3.2 mm lanes on 5.00 mm pitch, 1.2 mm end holes; order ENIG and HASL batches (C7). ERC/DRC 0.
+- `hardware/esl-box-revB`: J4 jumper selects the DATA pull-up 3.3 V or 5 V for all shelves (C3), U4 UMW HT7550-1 (C347189) makes the 5 V; input caps 10 uF 50 V (C13585) so the 24 V test (C2) only needs 26 V clamps. Parts $4.52. ERC/DRC 0.
+- READMEs for the three Rev B boards; POC-PLAN, START-HERE, AGENTS, EPAPER-SYSTEM updated.
+
+**Findings**
+- The brief's low-cost Si1308EDL, VBsemi SI1308EDL-VB (C4355112), is a 20 V part. The booster switch node reaches about 20 V (datasheets ask >= 30 V), so it is not used; TECH PUBLIC C7603347 is 30 V.
+- Locate lights: up to 27 mA per tag (all colours). With the 0.5 A port fuses, firmware should light at most about 15 tags per shelf at once.
+
+**Tested**
+- All boards ERC/DRC 0 (generator checks). Nothing built or run on hardware.
+
+**Open**
+- One JLCPCB order (list in docs/POC-PLAN.md); stamped spring contact part (C6); gateway firmware port to ESL-BOX; LCD and e-paper display firmware.
+
+---
+
 ## 2026-12-03: Nitin's POC brief rev 2; P1 bus test software; LCD tag board
 **Why**
 - The team's brief (copied to `docs/POC-BRIEF-rev2.md`): Tag A segment LCD + Tag B e-paper on one rail, locate light, QR, location; eight POCs (P1-P8). The user asked to start with P1 (bus on dev boards) and the LCD tag. Status map: `docs/POC-PLAN.md`.

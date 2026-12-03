@@ -5,7 +5,12 @@
 Read this first. Then read [`START-HERE.md`](START-HERE.md) (current status, reading map by role) and [`docs/PARTS-GUIDE.md`](docs/PARTS-GUIDE.md) (every label part: purpose, price), and [`docs/circuits/README.md`](docs/circuits/README.md) for the bench wiring. [`docs/PROJECT.md`](docs/PROJECT.md) is the 18 Nov e-paper/RS-485 plan, kept for history.
 
 **Current plan (3 Dec 2026): Nitin's POC brief rev 2** ([`docs/POC-BRIEF-rev2.md`](docs/POC-BRIEF-rev2.md)). There are two tags on one rail: Tag A (segment LCD) and Tag B (e-paper). Status per POC is in [`docs/POC-PLAN.md`](docs/POC-PLAN.md); keep it updated.
-- **LCD tag board:** [`hardware/esl-lcd-revA/`](hardware/esl-lcd-revA/README.md). Built with the same generator as the other boards.
+- **Current boards, all to the brief:**
+  - LCD tag: [`hardware/esl-lcd-revA/`](hardware/esl-lcd-revA/README.md).
+  - E-paper tag: [`hardware/esl-epd-revB/`](hardware/esl-epd-revB/README.md).
+  - Main box / gateway: [`hardware/esl-box-revB/`](hardware/esl-box-revB/README.md).
+  - Rail: [`hardware/esl-rail-revB/`](hardware/esl-rail-revB/README.md).
+  - The Rev A e-paper, box and rail folders are superseded; keep them, don't order them.
 - **Bus:** protocol [`docs/BUS-PROTOCOL.md`](docs/BUS-PROTOCOL.md).
   - Tag firmware: `firmware/bus_tag_ch32`, bare-metal CH32V003. Build with `python3 firmware/bus_tag_ch32/build.py`; it uses the Arduino ESP32 core's RISC-V GCC with `-nostdlib`, so nothing else needs installing.
   - Gateway: `firmware/bus_gateway` (ESP32-C3).

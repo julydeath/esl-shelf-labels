@@ -1,5 +1,7 @@
 # ESL-EPD Rev A: e-paper shelf label PCB
 
+> **Superseded on 3 Dec 2026 by [Rev B](../esl-epd-revB/README.md) (locate light, 5 mm contacts, SOT-323 booster switch, 2.13" only)**, for the POC brief rev 2. Kept for reference; order Rev B.
+
 One PCB for every raw 2.13" to 2.9" e-paper panel with the standard 24-pin flat cable (SSD1680 family). It clicks onto the shelf rail ([ESL-RAIL](../esl-rail-revA/README.md)) and is run by the main box ([ESL-BOX](../esl-box-revA/README.md)). The system overview, costs and power are in [docs/EPAPER-SYSTEM.md](../../docs/EPAPER-SYSTEM.md).
 
 | Check | Result |

@@ -1,5 +1,7 @@
 # ESL-BOX Rev A: main box (rack controller)
 
+> **Superseded on 3 Dec 2026 by [Rev B](../esl-box-revB/README.md) (3.3 / 5 V pull-up jumper, 50 V input capacitors)**, for the POC brief rev 2. Kept for reference; order Rev B.
+
 One per rack. It joins the shop's Wi-Fi, serves the price page and API (like the bench demos), and runs up to **8 shelf rails** of e-paper labels ([ESL-EPD](../esl-epd-revA/README.md)) over 3 wires each. The system overview is in [docs/EPAPER-SYSTEM.md](../../docs/EPAPER-SYSTEM.md).
 
 | Check | Result |

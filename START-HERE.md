@@ -2,7 +2,9 @@
 
 _Reading map for the team. Updated 3 Dec 2026._
 
-> **New (3 Dec): Nitin's POC brief rev 2** ([docs/POC-BRIEF-rev2.md](docs/POC-BRIEF-rev2.md)): two tags on one rail. **Tag A is LCD** (low cost), **Tag B is e-paper**, and both get a locate light, a QR code and a location. **Status per POC:** [docs/POC-PLAN.md](docs/POC-PLAN.md). Built so far for it: the LCD tag board ([hardware/esl-lcd-revA](hardware/esl-lcd-revA/README.md)) and the P1 bus test (firmware + laptop tool, [docs/P1-BUS-TEST.md](docs/P1-BUS-TEST.md)).
+> **New (3 Dec): Nitin's POC brief rev 2** ([docs/POC-BRIEF-rev2.md](docs/POC-BRIEF-rev2.md)): two tags on one rail. **Tag A is LCD** (low cost), **Tag B is e-paper**, and both get a locate light, a QR code and a location. **Status per POC:** [docs/POC-PLAN.md](docs/POC-PLAN.md). Built for it so far:
+> - **Boards, all to the brief and ready to order:** LCD tag ([esl-lcd-revA](hardware/esl-lcd-revA/README.md)), e-paper tag ([esl-epd-revB](hardware/esl-epd-revB/README.md)), main box / gateway ([esl-box-revB](hardware/esl-box-revB/README.md)) and rail ([esl-rail-revB](hardware/esl-rail-revB/README.md)).
+> - **The P1 bus test:** firmware + laptop tool, [docs/P1-BUS-TEST.md](docs/P1-BUS-TEST.md).
 
 Find your role below and read the files in order. Each line says what you get from it.
 
@@ -99,7 +101,7 @@ About 45 minutes in total.
 
 | # | Share | What it is |
 |---|---|---|
-| 1 | [hardware/esl-lcd-revA/](hardware/esl-lcd-revA/README.md), [hardware/esl-epd-revA/](hardware/esl-epd-revA/README.md), [hardware/esl-box-revA/](hardware/esl-box-revA/README.md), [hardware/esl-rail-revA/](hardware/esl-rail-revA/README.md) | KiCad 10 projects: schematic, board, project symbols and footprints, README |
+| 1 | [hardware/esl-lcd-revA/](hardware/esl-lcd-revA/README.md), [hardware/esl-epd-revB/](hardware/esl-epd-revB/README.md), [hardware/esl-box-revB/](hardware/esl-box-revB/README.md), [hardware/esl-rail-revB/](hardware/esl-rail-revB/README.md) (the Rev A e-paper, box and rail folders are superseded) | KiCad 10 projects: schematic, board, project symbols and footprints, README |
 | 2 | `hardware/<board>/fab/` | Factory files: Gerbers zip, JLCPCB BOM + CPL, priced BOM, PDFs, **STEP 3D model** for the case |
 | 3 | [docs/EPAPER-SYSTEM.md](docs/EPAPER-SYSTEM.md) | Panel sizes and outlines the case must fit, the system, the risks |
 | 4 | [docs/reports/2026-12-01-slide-anywhere-wiring.html](docs/reports/2026-12-01-slide-anywhere-wiring.html) | The rail and label contact idea |
@@ -138,7 +140,7 @@ About 45 minutes in total.
 
 | Folder | What's in it |
 |---|---|
-| `hardware/esl-lcd-revA/`, `esl-epd-revA/`, `esl-box-revA/`, `esl-rail-revA/` | **Current:** LCD tag, e-paper tag, main box, rail (KiCad + factory files) |
+| `hardware/esl-lcd-revA/`, `esl-epd-revB/`, `esl-box-revB/`, `esl-rail-revB/` | **Current:** LCD tag, e-paper tag, main box / gateway, rail (KiCad + factory files). The Rev A e-paper, box and rail folders are superseded |
 | `hardware/common/` | The shared generator that builds those projects |
 | `hardware/esl-led6-revA/` | LED label (on hold) |
 | `docs/` | System document, parts guides, log, decision reports |

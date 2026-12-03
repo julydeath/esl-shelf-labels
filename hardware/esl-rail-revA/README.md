@@ -1,5 +1,7 @@
 # ESL-RAIL Rev A: shelf contact rail strip
 
+> **Superseded on 3 Dec 2026 by [Rev B](../esl-rail-revB/README.md) (16 mm strip, 3.2 mm lanes on 5 mm pitch, 300 mm)**, for the POC brief rev 2. Kept for reference; order Rev B.
+
 The copper "track" that runs along the shelf edge. Labels click on anywhere and slide along it; their 3 spring pins press on the 3 gold lanes. This is the **prototype rail**: a long, thin PCB that slides into a standard plastic price channel. Production would use an extruded plastic profile with brass strips pressed in (see [the wiring page](../../docs/reports/2026-12-01-slide-anywhere-wiring.html)).
 
 | Check | Result |

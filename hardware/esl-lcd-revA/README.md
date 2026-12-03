@@ -33,7 +33,7 @@ The POC board for Tag A in the POC brief ([docs/POC-BRIEF-rev2.md](../../docs/PO
   - **Why 12 V:** green and blue need 2.8–3.4 V, so the LED runs from the 12 V side through 1 kΩ (about 8–9 mA each) and three AO3400A switches.
   - **Brightness:** set by PWM on PC3 / PC4 / PD2.
   - **Off:** draws nothing.
-- **Rail contacts:** 3 on the back in a vertical line, **5.00 mm apart**: +12 V, GND, DATA from the top.
+- **Rail contacts:** 3 on the back in a vertical line, **5.00 mm apart**: +12 V, GND, DATA from the top. They match [ESL-RAIL Rev B](../esl-rail-revB/README.md).
   - Each pad takes the SMD pogo pin (fitted) on its left part, or a stamped spring contact on its right part (config C6).
 - **Protection:**
   - 200 mA resettable fuse, 15 V surge clamp, wrong-way diode, HT7533-1 3.3 V regulator (UMW).
