@@ -39,6 +39,8 @@ Find your role below and read the files in order. Each line says what you get fr
 
 ---
 
+> **Looking at the boards in KiCad:** [docs/KICAD-GUIDE.md](docs/KICAD-GUIDE.md) shows how to open each board, find any part, follow a connection and see it in 3D, with a "where is what" table for every board.
+
 ## Founders and CTO: what we're building, why, and what it costs
 
 About 45 minutes in total.
@@ -133,7 +135,7 @@ About 45 minutes in total.
 | `.md` | Click it on GitHub (or Azure DevOps); it shows as a formatted page. |
 | `.html` | Download it and double-click to open in a browser. The decision pages also have private online links in [docs/reports/README.md](docs/reports/README.md). |
 | `.pdf`, `.csv`, `.png` | Any PDF reader; Excel or Google Sheets; any image viewer. |
-| `.kicad_pro` | KiCad 10 (free, kicad.org). Look, but don't save changes (see the PCB section). |
+| `.kicad_pro` | KiCad 10 (free, kicad.org). Look, but don't save changes. Walk-through: [docs/KICAD-GUIDE.md](docs/KICAD-GUIDE.md). |
 | `.step` | Any CAD program (Fusion, FreeCAD, SolidWorks), for the case design. |
 
 ## Folder map
