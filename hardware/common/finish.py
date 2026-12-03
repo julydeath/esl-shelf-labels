@@ -13,6 +13,15 @@ if getattr(d, 'ROUTE', True) and os.environ.get('SKIP_ROUTE') != '1':
     if not os.path.exists(ses) or not P.ImportSpecctraSES(board, ses):
         raise SystemExit('SES import failed')
 W, H = d.BOARD['w'], d.BOARD['h']
+# The autorouter sometimes necks a track below the minimum width where it passes a pad. Widen those to the
+# minimum; DRC (clearance) then confirms the wider track still fits.
+mt = P.FromMM(d.MIN_TRACK)
+widened = 0
+for t in board.GetTracks():
+    if t.GetClass() == 'PCB_TRACK' and t.GetWidth() < mt:
+        t.SetWidth(mt); widened += 1
+if widened:
+    print('widened %d necked-down track segments to %.2f mm' % (widened, d.MIN_TRACK))
 for z in getattr(d, 'ZONES', []):
     for layer in z['layers']:
         zone = P.ZONE(board)

@@ -1,0 +1,31 @@
+Designators,Qty,Value,Footprint,LCSC,MPN,Manufacturer,Assembly,Unit USD,Per board USD,Purpose
+P1,1,Pogo pin,RailContact_Pogo_or_Spring,C2826549,BWCD-L5.0W2.0H2.5,BAT WIRELESS,JLCPCB SMT,0.0464,0.0464,Rail contact +12 V (top lane)
+P2,1,Pogo pin,RailContact_Pogo_or_Spring,C2826549,BWCD-L5.0W2.0H2.5,BAT WIRELESS,JLCPCB SMT,0.0464,0.0464,Rail contact GND (middle lane)
+P3,1,Pogo pin,RailContact_Pogo_or_Spring,C2826549,BWCD-L5.0W2.0H2.5,BAT WIRELESS,JLCPCB SMT,0.0464,0.0464,Rail contact DATA (bottom lane)
+F1,1,200mA PTC,Fuse_1206_3216Metric,C69680,nSMD020-30V,TECHFUSE,JLCPCB SMT,0.0298,0.0298,Resettable fuse (200 mA: room for the locate light)
+D1,1,SMF15A,D_SOD-123F,C19077509,SMF15A,R+O,JLCPCB SMT,0.0177,0.0177,"Surge clamp on +12 V (fit SMF26A for the 24 V rail test, config C2)"
+D2,1,MBR0530,D_SOD-123,C7436545,MBR0530T1G,FUXINSEMI,JLCPCB SMT,0.0114,0.0114,Wrong-way diode: +12 V only flows in
+C1,1,1uF 50V,C_0603_1608Metric,C15849,CL10A105KB8NNNC,Samsung,JLCPCB SMT,0.0068,0.0068,Regulator input capacitor
+U3,1,HT7533-1,SOT-89-3,C347186,HT7533-1,UMW,JLCPCB SMT,0.0264,0.0264,"3.3 V regulator, 30 V in, 3 uA idle"
+C2,1,10uF 25V,C_0805_2012Metric,C15850,CL21A106KAYNNNE,Samsung,JLCPCB SMT,0.0193,0.0193,3.3 V output capacitor
+Q4,1,AO3400A,SOT-23,C20917,AO3400A,AOS,JLCPCB SMT,0.0463,0.0463,"DATA level shifter: 0/3.3 V both ways, blocks 12 V; unpowered = off"
+R4,1,10k,R_0603_1608Metric,C25804,0603WAF1002T5E,UNI-ROYAL,JLCPCB SMT,0.0011,0.0011,Pull-up on the MCU side of the level shifter
+D3,1,SMF15A,D_SOD-123F,C19077509,SMF15A,R+O,JLCPCB SMT,0.0177,0.0177,Surge / static clamp on DATA
+U1,1,CH32V003F4P6,TSSOP-20_4.4x6.5mm_P0.65mm,C5187096,CH32V003F4P6,WCH,JLCPCB SMT,0.1733,0.1733,"The tag brain: bus, LCD driver, locate light"
+C6,1,100nF,C_0603_1608Metric,C14663,CC0603KRX7R9BB104,YAGEO,JLCPCB SMT,0.0040,0.0040,MCU supply decoupling
+U2,1,HT1621,SSOP-48_7.5x15.9mm_P0.635mm,C20627217,HT1621(SSOP48),MSKSEMI,JLCPCB SMT,0.1978,0.1978,"LCD driver: 32 segment lines x 4 commons, holds the picture by itself"
+C7,1,100nF,C_0603_1608Metric,C14663,CC0603KRX7R9BB104,YAGEO,JLCPCB SMT,0.0040,0.0040,LCD driver decoupling
+C8,1,10uF 25V,C_0805_2012Metric,C15850,CL21A106KAYNNNE,Samsung,JLCPCB SMT,0.0193,0.0193,LCD driver supply reservoir (datasheet: 47 uF suggested; 10 uF ceramic here)
+RV1,1,10k trim,Potentiometer_Bourns_3386P_Vertical,,3386P-1-103,Bourns (or any 3386P clone),by hand / separate,0.0500,0.0500,Contrast: sets the LCD voltage VLCD (POC only; production uses a fixed resistor)
+J2,1,GLASS 2x20,PinSocket_2x20_P2.54mm_Vertical,,2x20 female header 2.54 mm,,by hand / separate,0.1000,0.1000,"Glass adapter socket: SEG0-31, COM0-3, 2 ID lines, GND, 3V3 (glass samples plug in on their own boards)"
+J3,1,BENCH LCD,PinHeader_1x06_P2.54mm_Vertical,,1x6 male header 2.54 mm,,by hand / separate,0.0200,0.0200,"Bench LCD module (PDC-6X1) plugs in straight: CS, WR, DATA, GND, VCC, LED+ (unpowered)"
+D20,1,XL-5050RGBC,LED_RGB_5050_6P,C2843868,XL-5050RGBC,XINGLIGHT,by hand / separate,0.0314,0.0314,"Locate light, front-facing RGB (hand-soldered on the POC; machine-placed in production)"
+Q1,1,AO3400A,SOT-23,C20917,AO3400A,AOS,JLCPCB SMT,0.0463,0.0463,"Locate light switch, red"
+R5,1,1k,R_0805_2012Metric,C17513,0805W8F1001T5E,UNI-ROYAL,JLCPCB SMT,0.0020,0.0020,"Locate light current, R (about 8-9 mA from 12 V)"
+R11,1,100k,R_0603_1608Metric,C25803,0603WAF1003T5E,UNI-ROYAL,JLCPCB SMT,0.0011,0.0011,Keeps the R switch off while the MCU starts
+Q2,1,AO3400A,SOT-23,C20917,AO3400A,AOS,JLCPCB SMT,0.0463,0.0463,"Locate light switch, green"
+R6,1,1k,R_0805_2012Metric,C17513,0805W8F1001T5E,UNI-ROYAL,JLCPCB SMT,0.0020,0.0020,"Locate light current, G (about 8-9 mA from 12 V)"
+R12,1,100k,R_0603_1608Metric,C25803,0603WAF1003T5E,UNI-ROYAL,JLCPCB SMT,0.0011,0.0011,Keeps the G switch off while the MCU starts
+Q3,1,AO3400A,SOT-23,C20917,AO3400A,AOS,JLCPCB SMT,0.0463,0.0463,"Locate light switch, blue"
+R7,1,1k,R_0805_2012Metric,C17513,0805W8F1001T5E,UNI-ROYAL,JLCPCB SMT,0.0020,0.0020,"Locate light current, B (about 8-9 mA from 12 V)"
+R13,1,100k,R_0603_1608Metric,C25803,0603WAF1003T5E,UNI-ROYAL,JLCPCB SMT,0.0011,0.0011,Keeps the B switch off while the MCU starts
