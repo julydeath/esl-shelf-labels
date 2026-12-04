@@ -8,3 +8,5 @@ build/
 *.bin
 *.elf
 .DS_Store
+# KiCad 10 local history (its own git repo, per board folder)
+.history/
